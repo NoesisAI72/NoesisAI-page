@@ -716,6 +716,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://noesisai.fr/blog/serveur-mcp</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://noesisai.fr/blog/skills-claude</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
