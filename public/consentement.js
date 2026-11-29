@@ -112,12 +112,13 @@
     var c = ecrire(choix);
     signalerGoogle(c);
     fermer();
-    var retraitMesure = !!(avant && avant.mesure && !c.mesure);
-    var retraitPub = !!(avant && avant.pub && !c.pub);
-    if (retraitMesure) effacerCookies(["_ga", "_gid", "_gat"]);
-    if (retraitPub) effacerCookies(["_fbp", "_fbc", "_gcl"]);
-    // Un script déjà chargé ne se décharge pas : on recharge la page sans lui.
-    if (retraitMesure || retraitPub) return location.reload();
+    // Refus : on efface aussi les cookies laissés par une visite antérieure (avant le bandeau,
+    // le pixel Meta se chargeait sans accord), pas seulement ceux de cette session.
+    if (!c.mesure) effacerCookies(["_ga", "_gid", "_gat"]);
+    if (!c.pub) effacerCookies(["_fbp", "_fbc", "_gcl"]);
+    // Un script déjà chargé ne se décharge pas : après un retrait, on recharge la page sans lui.
+    var retrait = !!(avant && ((avant.mesure && !c.mesure) || (avant.pub && !c.pub)));
+    if (retrait) return location.reload();
     if (c.pub) chargerPub();
   }
 
