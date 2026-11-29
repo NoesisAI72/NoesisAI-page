@@ -83,6 +83,16 @@ Titre, description, canonical, aperçus et données structurées passent par le 
 `src/components/Seo.tsx` (une seule source par page) ; `index.html` n'en contient plus. Les images
 d'aperçu des pages sont dans `public/og/` (générées par le même script).
 
+## Google Tag Manager (GTM-WWWDS7TL)
+
+Une seule balise par page, juste après `<head>` :
+- pages React : dans `index.html` (gabarit de toutes les routes pré-rendues) ;
+- ressources statiques : bloc `<!-- gtm:debut -->` … `<!-- gtm:fin -->`, posé par
+  `scripts/balise_gtm.py` et réécrit par `seo_ressources.py` à chaque passage. Une nouvelle
+  ressource le reçoit donc à l'étape 4 ; ne pas le recopier à la main.
+Les autres mesures (pixel Meta, Plausible, Leadsy) restent codées en dur dans `index.html` : si on
+les passe un jour dans GTM, les retirer du code pour ne pas compter deux fois.
+
 ## Liens vers les ressources depuis le site React
 
 `/ressources` est servi en statique : un `<Link>` du routeur afficherait la 404 du site.

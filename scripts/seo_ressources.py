@@ -12,7 +12,8 @@
      (og:image, og:url, twitter:*) et les données structurées Article + fil d'Ariane ;
   4. régénère public/llms.txt (sommaire du site pour les assistants IA) ;
   5. blog (content/blog/*.md publiés) : image d'aperçu public/og/blog/<slug>.jpg et entrées du
-     plan du site entre <!-- blog:debut --> et <!-- blog:fin --> dans public/sitemap.xml.
+     plan du site entre <!-- blog:debut --> et <!-- blog:fin --> dans public/sitemap.xml ;
+  6. pose la balise Google Tag Manager juste après <head> (scripts/balise_gtm.py).
 
 Ne touche ni au <title> (il sert d'étiquette aux prospects dans Notion), ni au texte, ni au
 script du formulaire.
@@ -30,6 +31,8 @@ import subprocess
 import sys
 from datetime import date
 from pathlib import Path
+
+from balise_gtm import poser_gtm  # balise Google Tag Manager après <head>
 
 RACINE = Path(__file__).resolve().parent.parent
 RESS = RACINE / "public" / "ressources"
@@ -452,6 +455,7 @@ def main(argv: list) -> None:
         if "--sans-images-og" not in argv:
             image_og(slug, "Toutes les ressources IA gratuites" if hub else titre, forcer="--forcer-og" in argv)
         h = bloc_head(h, slug, url, titre, description, noindex, hub)
+        h = poser_gtm(h)
         f.write_text(h, encoding="utf-8")
         apres += len(h.encode())
         pages.append({"slug": slug, "titre": titre, "description": description, "url": url, "noindex": noindex, "hub": hub})
