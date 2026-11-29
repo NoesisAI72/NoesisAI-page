@@ -72,6 +72,16 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                {/* Ouvre le bandeau cookies (public/consentement.js écoute les clics sur [data-cookies]) */}
+                <button
+                  type="button"
+                  data-cookies=""
+                  className="text-left text-sm text-slate-600 transition-colors hover:text-[#0b0b0f]"
+                >
+                  Gérer les cookies
+                </button>
+              </li>
             </ul>
           </div>
         </div>

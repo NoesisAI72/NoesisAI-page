@@ -26,9 +26,21 @@ export function Confidentialite() {
       </LegalBlock>
       <LegalBlock heading="Mesure d'audience et traceurs">
         <p>
-          Nous utilisons Plausible Analytics (mesure d'audience respectueuse de la vie privée) et le
-          Meta Pixel à des fins statistiques et publicitaires. Vous pouvez gérer vos préférences via
-          les réglages de votre navigateur.
+          Plausible Analytics mesure l'audience sans cookie ni donnée personnelle : il est toujours
+          actif.
+        </p>
+        <p className="mt-3">
+          Uniquement avec votre accord : les outils Google de mesure d'audience et de publicité
+          (via Google Tag Manager), le pixel Meta (publicité) et Leadsy (identification des
+          entreprises qui visitent le site). Aucun de ces traceurs n'est déposé avant votre choix.
+        </p>
+        <p className="mt-3">
+          Votre choix est conservé 6 mois. Vous pouvez le modifier à tout moment depuis le lien
+          « Gérer les cookies » en bas de page, ou ici :{" "}
+          <button type="button" data-cookies="" className="underline">
+            gérer les cookies
+          </button>
+          .
         </p>
       </LegalBlock>
     </LegalLayout>

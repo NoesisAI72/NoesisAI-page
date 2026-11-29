@@ -83,15 +83,24 @@ Titre, description, canonical, aperçus et données structurées passent par le 
 `src/components/Seo.tsx` (une seule source par page) ; `index.html` n'en contient plus. Les images
 d'aperçu des pages sont dans `public/og/` (générées par le même script).
 
-## Google Tag Manager (GTM-WWWDS7TL)
+## Cookies et Google Tag Manager (GTM-WWWDS7TL)
 
-Une seule balise par page, juste après `<head>` :
-- pages React : dans `index.html` (gabarit de toutes les routes pré-rendues) ;
-- ressources statiques : bloc `<!-- gtm:debut -->` … `<!-- gtm:fin -->`, posé par
-  `scripts/balise_gtm.py` et réécrit par `seo_ressources.py` à chaque passage. Une nouvelle
-  ressource le reçoit donc à l'étape 4 ; ne pas le recopier à la main.
-Les autres mesures (pixel Meta, Plausible, Leadsy) restent codées en dur dans `index.html` : si on
-les passe un jour dans GTM, les retirer du code pour ne pas compter deux fois.
+Chaque page porte, juste après `<meta charset>` : le consentement Google par défaut (refusé, sauf
+choix gardé), la balise GTM, puis `public/consentement.js` (bandeau cookies, règles CNIL).
+- Pages React : dans `index.html`. Ressources statiques : bloc `<!-- gtm:debut -->` …
+  `<!-- gtm:fin -->`, posé par `scripts/balise_gtm.py` et réécrit par `seo_ressources.py` à chaque
+  passage (une nouvelle ressource le reçoit à l'étape 4 ; ne pas le recopier à la main).
+- **Aucun traceur en dur dans `index.html`** : le pixel Meta et Leadsy sont chargés par
+  `consentement.js` après accord « Publicité », seulement là où `data-pub` les liste (le site React,
+  pas les ressources). Plausible (sans cookie, exempté) reste chargé sans condition.
+- Choix dans localStorage `noesis_consentement` = `{v, t, mesure, pub}`, gardé 6 mois. Le lien
+  « Gérer les cookies » est tout élément `[data-cookies]` : pied de page (`Footer.tsx`, `Cadre.tsx`),
+  page /confidentialite, et ajouté par le script dans le `<footer>` des ressources.
+- Dans GTM : les balises Google suivent le mode consentement d'elles-mêmes. Une balise d'un autre
+  éditeur (LinkedIn, TikTok…) doit exiger le consentement `ad_storage` (paramètres de consentement de
+  la balise) ou se déclencher sur l'événement `cookie_consent_update`, sinon elle tourne sans accord.
+- Changer le format du choix : passer `VERSION` à 2 dans `consentement.js` **et** `c.v === 2` dans
+  les deux copies du défaut (index.html, `BLOC` de balise_gtm.py) : tout le monde revoit le bandeau.
 
 ## Liens vers les ressources depuis le site React
 

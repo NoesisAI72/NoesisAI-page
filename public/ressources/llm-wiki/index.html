@@ -1,15 +1,29 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta charset="UTF-8">
 <!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<script defer src="/consentement.js"></script>
 <!-- gtm:fin -->
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://noesisai.fr/ressources/llm-wiki">
 <title>Le LLM Wiki : arrête de faire relire les mêmes fichiers à ton IA - NoesisAI</title>

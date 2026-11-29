@@ -1,7 +1,27 @@
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-    <!-- Google Tag Manager (GTM-WWWDS7TL) : même balise sur les ressources statiques, posée par scripts/balise_gtm.py -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Consentement cookies (mode consentement Google v2) : refusé par défaut, sauf choix déjà
+         gardé. Bandeau, pixel Meta et Leadsy : public/consentement.js. Même bloc sur les ressources,
+         posé par scripts/balise_gtm.py. Ne pas coder un traceur en dur ici. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var c = null;
+        try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+        var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+        var m = ok && c.mesure ? "granted" : "denied";
+        var p = ok && c.pub ? "granted" : "denied";
+        gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+        gtag("set", "ads_data_redaction", true);
+      })();
+    </script>
+
+    <!-- Google Tag Manager (GTM-WWWDS7TL) -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -10,31 +30,7 @@
     </script>
     <!-- End Google Tag Manager -->
 
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- Meta Pixel Code -->
-    <script>
-      !(function (f, b, e, v, n, t, s) {
-        if (f.fbq) return;
-        n = f.fbq = function () {
-          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = !0;
-        n.version = "2.0";
-        n.queue = [];
-        t = b.createElement(e);
-        t.async = !0;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
-      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-      fbq("init", "1469298988158446");
-      fbq("track", "PageView");
-    </script>
-    <!-- End Meta Pixel Code -->
+    <script defer src="/consentement.js" data-pub="meta,leadsy"></script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/logos/noesis-mark.png" />
@@ -50,27 +46,10 @@
       rel="stylesheet"
     />
 
-    <!-- Plausible Analytics -->
+    <!-- Plausible Analytics : sans cookie, exempté de consentement -->
     <script defer data-domain="noesisai.fr" src="https://plausible.io/js/script.js"></script>
-
-    <!-- Leadsy AI Tracking -->
-    <script
-      id="vtag-ai-js"
-      async
-      src="https://r2.leadsy.ai/tag.js"
-      data-pid="1atX11afL2XP3sVsZ"
-      data-version="062024"
-    ></script>
   </head>
   <body>
-    <noscript>
-      <img
-        height="1"
-        width="1"
-        style="display: none"
-        src="https://www.facebook.com/tr?id=1469298988158446&ev=PageView&noscript=1"
-      />
-    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -43,7 +43,10 @@ export function CadreRessource({
         <div className="mx-auto w-full max-w-3xl px-5 text-center sm:px-8">
           <p className="text-xs text-slate-500">
             © {new Date().getFullYear()} NoesisAI · {piedDePage ? `${piedDePage} · ` : ""}
-            {CONTACT_EMAIL}
+            {CONTACT_EMAIL} ·{" "}
+            <button type="button" data-cookies="" className="underline underline-offset-2 hover:text-[#0b0b0f]">
+              Gérer les cookies
+            </button>
           </p>
         </div>
       </footer>
