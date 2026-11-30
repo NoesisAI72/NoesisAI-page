@@ -26,7 +26,7 @@ CLUSTERS = {
     "usage": ["5-reglages-claude", "choisir-modele-claude", "18-fonctions-claude", "claude-vs-cowork", "plugins-claude",
               "prompt-claude-honnete", "10-projets-claude", "llm-council", "loop-claude-3-prompts", "audit-historique-claude",
               "claude-duet", "claude-regarde-videos", "claude-seo-10-outils", "skills-sh-trouver-skill-claude",
-              "scanner-skills-ia"],
+              "scanner-skills-ia", "claude-apps"],
     "memoire": ["10-niveaux-memoire-entreprise", "memoire-entreprise", "memoire-ia", "5-etages-contexte-claude",
                 "llm-wiki", "second-cerveau-claude", "claude-obsidian-boucles", "agent-curator"],
     "dev": ["claude-code-bonnes-pratiques", "10-non-negociables-claude", "memo-claude-code", "prompts-claude-code", "unlazy-claude-code", "unslop-claude-code",

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/claude-apps">
+<title>Claude Apps : 10 idées d'apps à te construire dès aujourd'hui - NoesisAI</title>
+<meta name="description" content="Claude Apps : installe un outil fait par Claude comme une vraie app Mac ou Windows. Installation en 4 clics, offres compatibles, 10 idées d&#x27;apps avec la phrase à copier.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Apps : 10 apps à te construire dès aujourd&#x27;hui, avec la phrase à donner à Claude">
+<meta property="og:description" content="Claude Apps : installe un outil fait par Claude comme une vraie app Mac ou Windows. Installation en 4 clics, offres compatibles, 10 idées d&#x27;apps avec la phrase à copier.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#21B6FF;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(33,182,255,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(33,182,255,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Space Grotesk';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(33,182,255,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Space Grotesk';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(33,182,255,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(33,182,255,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(33,182,255,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/claude-apps">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/claude-apps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Claude Apps : 10 idées d&#x27;apps à te construire dès aujourd&#x27;hui">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Apps : 10 idées d&#x27;apps à te construire dès aujourd&#x27;hui">
+<meta name="twitter:description" content="Claude Apps : installe un outil fait par Claude comme une vraie app Mac ou Windows. Installation en 4 clics, offres compatibles, 10 idées d&#x27;apps avec la phrase à copier.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/claude-apps.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://noesisai.fr/ressources/claude-apps#article", "headline": "Claude Apps : 10 idées d'apps à te construire dès aujourd'hui", "description": "Claude Apps : installe un outil fait par Claude comme une vraie app Mac ou Windows. Installation en 4 clics, offres compatibles, 10 idées d'apps avec la phrase à copier.", "image": "https://noesisai.fr/ressources/og/claude-apps.jpg", "url": "https://noesisai.fr/ressources/claude-apps", "mainEntityOfPage": "https://noesisai.fr/ressources/claude-apps", "inLanguage": "fr-FR", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "Ugo Sartini", "url": "https://noesisai.fr/a-propos", "sameAs": ["https://www.linkedin.com/in/ugo-sartini-automatisation-ia/", "https://www.instagram.com/ugoia2025/"]}, "publisher": {"@type": "Organization", "name": "NoesisAI", "url": "https://noesisai.fr/", "logo": {"@type": "ImageObject", "url": "https://noesisai.fr/logos/noesis-mark.png", "width": 350, "height": 350}}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noesisai.fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://noesisai.fr/ressources"}, {"@type": "ListItem", "position": 3, "name": "Claude Apps : 10 idées d'apps à te construire dès aujourd'hui", "item": "https://noesisai.fr/ressources/claude-apps"}]}]}</script>
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Claude Apps : 10 idées d'apps à te construire dès aujourd'hui</h1>
+    <p class="sub">Ce que change l'installation d'un outil Claude en vraie app Mac ou Windows, l'installation en 4 clics, ce qui marche sur l'offre gratuite, 10 apps avec la phrase exacte à donner à Claude, et les règles de prudence. À jour au 30 novembre 2026.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource (scoping local) --- */
+      main.resource .wrap p a,main.resource .callout a,main.resource td a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2{scroll-margin-top:24px}
+      .resource .promesse{font-size:18px;color:var(--ink);margin:0 0 12px}
+      .resource .plus{font-size:14.5px;line-height:1.65}
+      .resource p.credit{font-size:13.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.55}
+      .som{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+      .som>div{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.3}
+      .som b{flex:0 0 30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:14px}
+      .som small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:2px}
+      .partie{margin:58px 0 -6px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+      .partie span{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:var(--accent-a)}
+      .etapes{display:grid;gap:10px;margin:18px 0}
+      .etape{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px}
+      .etape-n{width:32px;height:32px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--ink)}
+      .resource .etape h3{margin:4px 0 3px;font-size:16.5px}
+      .resource .etape p{margin:0;font-size:15px;line-height:1.6;min-width:0}
+      .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+      .chip{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+      .chip.gratuit{color:var(--green);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
+      .chip.payant{color:var(--accent-a);border-color:rgba(33,182,255,.35);background:rgba(33,182,255,.08)}
+      table.autos td,table.offres td{vertical-align:top}
+      table.autos td:first-child{width:30%}
+      table.offres td:first-child{width:52%}
+      table.offres td+td{text-align:center}
+      .oui{color:var(--green);font-weight:700}
+      .non{color:var(--ink-3)}
+      .prompt{background:#0a0f1e;border:1px solid var(--line);border-radius:13px;margin:12px 0 20px;overflow:hidden;box-shadow:0 18px 44px -30px rgba(0,0,0,.85)}
+      .prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;background:var(--card-2);border-bottom:1px solid var(--line-soft)}
+      .prompt-tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .prompt-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--grad)}
+      .prompt .copy{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;transition:color .15s,border-color .15s,background .15s;white-space:nowrap}
+      .prompt .copy:hover{color:var(--ink);border-color:var(--ink-3)}
+      .prompt .copy.done{color:var(--green);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.10)}
+      .prompt pre{margin:0;padding:16px 16px 18px;font-family:ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace;font-size:13.5px;line-height:1.62;color:#d8dff0;white-space:pre-wrap;overflow-wrap:anywhere}
+      @media(max-width:600px){
+        .som{grid-template-columns:1fr;gap:8px}
+        table.autos,table.autos tbody,table.autos tr{display:block;width:auto}
+        table.autos thead{display:none}
+        table.autos tr{padding:12px 0;border-bottom:1px solid var(--line-soft)}
+        .resource table.autos td{display:block;width:auto;border:0;padding:0}
+        table.autos td:first-child{color:var(--ink);font-weight:600}
+        table.autos td+td{margin-top:4px}
+        table.offres td:first-child{width:auto}
+      }
+    </style>
+    <p class="lead reveal">Depuis le 24 novembre 2026, ce que Claude te fabrique dans une conversation peut en sortir. Un clic droit sur l'outil, «&nbsp;Installer en tant qu&#x27;application&nbsp;», et il devient une vraie app sur ton Mac ou ton PC : sa propre icône, sa propre fenêtre, rangée avec tes autres logiciels.</p>
+    <p class="reveal">Anthropic parle d'installer un artefact en tant qu'application. Sur ton ordinateur, tes apps arrivent dans un dossier nommé <strong>Claude Apps</strong>. Cette page t'explique ce que ça change vraiment, comment l'installer, ce qui marche sur quelle offre, puis te donne 10 idées d'apps avec la phrase exacte à donner à Claude.</p>
+    <div class="callout reveal"><b>Un artefact, c'est quoi ?</b> Tout ce que Claude fabrique pour toi et qui s'ouvre à côté de la conversation : un tableau de bord, un calculateur, un petit outil interactif. Jusqu'ici, il restait dans Claude. Maintenant, il peut s'installer comme un logiciel.</div>
+    <div class="som reveal" aria-label="Les 10 apps de cette page">
+      <div><b>1</b><span>Ton suivi clients et relances<small>Clients, devis, relances</small></span></div>
+      <div><b>2</b><span>La réponse express à un mail<small>Un raccourci, une réponse</small></span></div>
+      <div><b>3</b><span>Le brief de tes rendez-vous<small>Prêt avant chaque rendez-vous</small></span></div>
+      <div><b>4</b><span>Le calculateur de devis<small>Ta grille de prix, en un clic</small></span></div>
+      <div><b>5</b><span>Le relanceur de factures<small>Plus d'impayé oublié</small></span></div>
+      <div><b>6</b><span>Le rangement de tes factures PDF<small>Fini le dossier Téléchargements</small></span></div>
+      <div><b>7</b><span>Le compteur de temps par client<small>Tes heures, prêtes à facturer</small></span></div>
+      <div><b>8</b><span>Tes 3 priorités, toujours à l'écran<small>Le cap de la journée</small></span></div>
+      <div><b>9</b><span>Le pense-bête des échéances<small>Contrats, assurances, abonnements</small></span></div>
+      <div><b>10</b><span>Le minuteur de concentration<small>Travailler sans être coupé</small></span></div>
+    </div>
+    <h2 class="reveal" id="changement">Ce qui change par rapport à un outil dans Claude</h2>
+    <p class="reveal">Une app installée reste le même artefact : quand tu demandes une modification à Claude, l'app se met à jour toute seule. Rien à empaqueter, aucune clé d'accès à créer, pas de compte en plus : elle utilise ton compte Claude.</p>
+    <p class="reveal">Ce qu'elle gagne, ce sont des pouvoirs qu'un onglet de navigateur n'a pas. L'app doit demander chacun d'eux, et tu réponds «&nbsp;Autoriser&nbsp;» ou «&nbsp;Ne pas autoriser&nbsp;» :</p>
+    <table class="matrix autos reveal">
+      <thead><tr><th>Autorisation</th><th>Ce que ça permet</th><th>Exemple concret</th></tr></thead>
+      <tbody>
+        <tr><td>Notifications</td><td>T'alerter pendant que tu travailles dans une autre app</td><td>« 3 relances prévues aujourd'hui »</td></tr>
+        <tr><td>Raccourcis clavier</td><td>Réagir à une combinaison de touches, même quand tu es dans une autre app</td><td>Ouvrir ta liste du jour d'une touche</td></tr>
+        <tr><td>Flotter au-dessus des autres fenêtres</td><td>Rester visible par-dessus ta messagerie ou ton tableur</td><td>Tes priorités toujours dans un coin de l'écran</td></tr>
+        <tr><td>Barre de menu (Mac) ou barre d'état système (Windows)</td><td>Une petite icône en haut ou en bas de l'écran. L'app continue de tourner fenêtre fermée</td><td>Un compteur de temps toujours sous la main</td></tr>
+        <tr><td>Accès complet à l'ordinateur</td><td>Ouvrir des programmes, lire, modifier ou supprimer tes fichiers sans redemander</td><td>Ranger tes factures PDF dans les bons dossiers</td></tr>
+      </tbody>
+    </table>
+    <div class="callout win reveal"><b>À retenir :</b> sans aucune autorisation, une app installée fait exactement ce que fait l'outil dans Claude. Chaque pouvoir en plus, c'est toi qui le donnes, app par app.</div>
+    <h2 class="reveal" id="installer">L'installer en 4 clics</h2>
+    <div class="callout reveal"><b>Ce qu'il te faut :</b> l'application Claude sur Mac ou sur Windows, en version 6.28899.0 ou plus récente. Pas de Linux, pas de navigateur, pas de téléphone pour l'instant. Nouveau sur Claude ? Commence par ma vidéo <a href="https://www.loom.com/share/9eb106a73a1c4600b21f505b1fbeab23" target="_blank" rel="noopener">Introduction à Claude</a>.</div>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Demande ton outil à Claude</h3><p>Décris-le dans une conversation, comme tu l'expliquerais à un collègue. Teste-le à côté de la conversation et fais-le corriger jusqu'à ce qu'il te plaise.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Ouvre-le dans la fenêtre principale</h3><p>Dans l'application Claude de ton ordinateur, pas dans ton navigateur.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Clic droit, puis «&nbsp;Installer en tant qu&#x27;application&nbsp;»</h3><p>Clic droit sur l'outil, ou clic sur son titre. Tu trouves aussi cette option dans le menu «&nbsp;Partager&nbsp;».</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Confirme avec «&nbsp;Installer&nbsp;»</h3><p>C'est fait. Claude te demande toujours cette confirmation, quel que soit le chemin.</p></div></div>
+    </div>
+    <p class="reveal"><strong>Où la retrouver ensuite.</strong> Sur Mac : dossier Applications, puis Claude Apps, ou tape son nom dans Spotlight. Pour la garder dans le Dock : clic droit sur son icône, Options, puis Conserver dans le Dock. Sur Windows : menu Démarrer, dossier Claude Apps, ou le raccourci posé sur ton bureau.</p>
+    <div class="callout reveal"><b>Tu ne vois pas l'option ?</b> Mets Claude à jour : menu Claude puis Vérifier les mises à jour sur Mac, bouton ☰ puis Aide, Vérifier les mises à jour sur Windows. Avec une offre Team ou Enterprise, demande à ton administrateur si la fonction est activée.</div>
+    <p class="plus reveal">Attention : «&nbsp;Ajouter au Dock&nbsp;» ou «&nbsp;Ajouter à l&#x27;écran d&#x27;accueil&nbsp;» depuis ton navigateur ne crée qu'un raccourci, sans notifications ni raccourcis clavier. Ce n'est pas la même chose.</p>
+    <h2 class="reveal" id="offres">Gratuit ou payant : ce qui marche où</h2>
+    <p class="reveal">L'installation est en bêta sur toutes les offres, gratuite comprise. Mais deux briques dont dépendent beaucoup d'apps utiles demandent une offre payante (Pro, Max, Ultra, Team ou Enterprise) :</p>
+    <table class="matrix offres reveal">
+      <thead><tr><th></th><th>Gratuit</th><th>Payant</th></tr></thead>
+      <tbody>
+        <tr><td>Installer un outil comme app</td><td><span class="oui">Oui</span></td><td><span class="oui">Oui</span></td></tr>
+        <tr><td>Notifications, raccourcis clavier, fenêtre flottante, barre de menu</td><td><span class="oui">Oui</span></td><td><span class="oui">Oui</span></td></tr>
+        <tr><td>Accès complet à l'ordinateur, pour les apps que tu as faites toi-même</td><td><span class="oui">Oui</span></td><td><span class="oui">Oui</span></td></tr>
+        <tr><td>Claude qui travaille à l'intérieur de l'app</td><td><span class="oui">Oui</span></td><td><span class="oui">Oui</span></td></tr>
+        <tr><td>Garder tes données d'une fois sur l'autre (ta liste de clients, tes devis)</td><td><span class="non">Non</span></td><td><span class="oui">Oui</span></td></tr>
+        <tr><td>Brancher tes outils (agenda, messagerie, Slack, Asana…)</td><td><span class="non">Non</span></td><td><span class="oui">Oui</span></td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn reveal"><b>Le piège du fichier clients.</b> Un outil de suivi clients doit se souvenir de tes clients d'un jour à l'autre. Cette mémoire intégrée n'existe que sur les offres payantes. Sur l'offre gratuite, l'app s'installe, mais sans elle. Chaque idée ci-dessous t'indique l'offre qu'il lui faut.</div>
+    <p class="reveal">Autre point : construire l'app, puis chaque fois que l'app fait travailler Claude, compte dans les limites d'utilisation de ton offre. Sur l'offre Team, la fonction est activée d'office mais l'accès complet reste coupé tant qu'un administrateur ne l'active pas. Sur l'offre Enterprise, tout est coupé tant qu'un propriétaire ne l'active pas. Pour choisir ton offre : <a href="/blog/prix-claude">Prix de Claude Pro, Max et Claude Code : l'offre à choisir</a>.</p>
+    <div class="partie reveal"><span>Avec la phrase à copier</span>Les 10 apps à te construire</div>
+    <p class="reveal">Pour chaque app : ce qu'elle fait, l'offre qu'il lui faut, les autorisations qu'elle te demandera, et la phrase à coller dans Claude. Remplace ce qui est entre crochets, puis installe l'app quand le résultat te plaît.</p>
+    <h2 class="reveal" id="clients"><span class="numtag">1</span>Ton suivi clients et relances</h2>
+    <p class="promesse reveal">Tes clients, tes devis envoyés et la date de la prochaine relance, au même endroit. Chaque matin, l'app te dit qui relancer.</p>
+    <div class="chips reveal"><span class="chip payant">Offre payante</span><span class="chip">Notifications</span><span class="chip">Barre de menu</span></div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée-moi un outil de suivi clients pour mon activité de [ton métier].
+Pour chaque client : nom, entreprise, téléphone, email, devis envoyés (montant, date, statut : envoyé, accepté, refusé) et date de la prochaine relance.
+En haut, une liste « À relancer aujourd'hui ».
+Garde mes données d'une fois sur l'autre.
+Je veux l'installer comme app : ajoute une icône dans la barre de menu et envoie-moi une notification chaque matin à 9 h avec les relances du jour.</pre>
+    </div>
+    <p class="plus reveal">La notification n'arrive que si l'app tourne : c'est pour ça qu'on lui demande une icône dans la barre de menu, qui la garde active même fenêtre fermée. Il faut aussi que l'ordinateur soit allumé, connecté à internet et à Claude.</p>
+    <h2 class="reveal" id="mail"><span class="numtag">2</span>La réponse express à un mail</h2>
+    <p class="promesse reveal">Un raccourci clavier, une petite fenêtre par-dessus ta messagerie : tu colles le mail reçu, Claude te propose la réponse.</p>
+    <div class="chips reveal"><span class="chip gratuit">Toutes les offres</span><span class="chip">Raccourci clavier</span><span class="chip">Fenêtre flottante</span><span class="chip">Barre de menu</span></div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée une petite app de réponse aux mails.
+Quand j'appuie sur un raccourci clavier, une petite fenêtre s'ouvre par-dessus mes autres fenêtres.
+J'y colle un mail reçu, je choisis le ton (cordial, ferme ou bref) et tu me proposes une réponse en français, que je copie d'un clic.
+Je vouvoie mes clients et je signe « [ton prénom] ».
+Je veux l'installer comme app, avec une icône dans la barre de menu pour qu'elle reste prête.</pre>
+    </div>
+    <p class="plus reveal">Tu gardes la main : l'app propose, c'est toi qui copies, relis et envoies depuis ta messagerie.</p>
+    <h2 class="reveal" id="rdv"><span class="numtag">3</span>Le brief de tes rendez-vous</h2>
+    <p class="promesse reveal">Avant chaque rendez-vous, une fiche d'une page : qui tu vois, vos derniers échanges, ce qui est en suspens.</p>
+    <div class="chips reveal"><span class="chip payant">Offre payante</span><span class="chip">Notifications</span></div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée un outil de préparation de rendez-vous, branché sur mon agenda et ma messagerie.
+Pour chaque rendez-vous de la journée : qui je vois, son entreprise, le résumé de nos 3 derniers échanges par mail et les points en suspens.
+Envoie-moi une notification 15 minutes avant chaque rendez-vous.
+Je veux l'installer comme app.</pre>
+    </div>
+    <p class="plus reveal">Branche d'abord ton agenda et ta messagerie dans les connecteurs de Claude. C'est l'un des exemples cités par Anthropic dans son annonce : une page de préparation qui puise dans l'agenda et les mails.</p>
+    <h2 class="reveal" id="devis"><span class="numtag">4</span>Le calculateur de devis</h2>
+    <p class="promesse reveal">Ta grille de prix dans une petite app : tu coches les prestations, elle calcule le total et te prépare le récapitulatif.</p>
+    <div class="chips reveal"><span class="chip gratuit">Toutes les offres</span><span class="chip">Aucune autorisation</span></div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée un calculateur de devis pour mon activité de [ton métier].
+Voici ma grille de prix : [colle ta grille : prestations, unités, prix HT].
+Je coche les prestations, j'indique les quantités, et tu calcules le total HT, la TVA à [ton taux] % et le total TTC.
+Ajoute un bouton qui copie un récapitulatif propre, à coller dans mon devis.
+Je veux l'installer comme app.</pre>
+    </div>
+    <p class="plus reveal">Aucune autorisation à donner : c'est l'app la plus sûre de la liste. Pour changer un prix, tu le demandes à Claude, et l'app installée se met à jour.</p>
+    <h2 class="reveal" id="factures"><span class="numtag">5</span>Le relanceur de factures</h2>
+    <p class="promesse reveal">Tes factures envoyées avec leur échéance. Le jour où l'une passe en retard, tu es prévenu, et le mail de relance est déjà rédigé.</p>
+    <div class="chips reveal"><span class="chip payant">Offre payante</span><span class="chip">Notifications</span><span class="chip">Barre de menu</span></div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée un outil de suivi de mes factures clients.
+Pour chaque facture : numéro, client, montant, date d'envoi, date d'échéance, payée ou non.
+Mets en rouge celles qui sont en retard et envoie-moi une notification le jour où une facture passe en retard.
+Ajoute un bouton « Préparer la relance » : tu rédiges un mail de relance poli et ferme, que je relis et que j'envoie moi-même.
+Garde mes données d'une fois sur l'autre.
+Je veux l'installer comme app, avec une icône dans la barre de menu.</pre>
+    </div>
+    <p class="plus reveal">L'app ne touche pas à ton logiciel de facturation : c'est toi qui y notes tes factures, ou qui demandes à Claude de t'ajouter un bouton pour importer un export de ton logiciel.</p>
+    <h2 class="reveal" id="rangement"><span class="numtag">6</span>Le rangement de tes factures PDF</h2>
+    <p class="promesse reveal">Un bouton, et les factures qui traînent dans ton dossier Téléchargements sont renommées et classées par mois.</p>
+    <div class="chips reveal"><span class="chip gratuit">Toutes les offres</span><span class="chip">Accès complet</span></div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée une app pour [Mac ou Windows] qui range mes factures.
+Quand je clique sur « Ranger », elle regarde les PDF de mon dossier Téléchargements, repère les factures, les renomme « année-mois fournisseur » et les déplace dans Documents, Factures, puis un dossier par année et par mois.
+Avant de déplacer quoi que ce soit, montre-moi la liste de ce que tu vas faire et attends mon accord.
+Ne supprime jamais aucun fichier.
+Je veux l'installer comme app, avec l'accès complet.</pre>
+    </div>
+    <p class="plus reveal">C'est l'exemple type de l'accès complet : l'app doit lire et déplacer tes fichiers. Le bouton, la liste à valider et l'interdiction de supprimer évitent les mauvaises surprises. Anthropic montre une app de ce genre dans son annonce, qui range des dossiers selon des règles.</p>
+    <h2 class="reveal" id="temps"><span class="numtag">7</span>Le compteur de temps par client</h2>
+    <p class="promesse reveal">Un chrono dans la barre de menu : tu choisis le client, tu lances, tu arrêtes. En fin de semaine, tes heures sont prêtes à facturer.</p>
+    <div class="chips reveal"><span class="chip payant">Offre payante</span><span class="chip">Barre de menu</span><span class="chip">Raccourci clavier</span></div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée un compteur de temps qui vit dans ma barre de menu.
+Je choisis un client dans ma liste et je lance ou j'arrête le chrono, aussi avec un raccourci clavier que tu me proposes.
+À la fin de la semaine, affiche le total d'heures par client, prêt à recopier sur ma facture.
+Garde l'historique d'une semaine sur l'autre.
+Je veux l'installer comme app.</pre>
+    </div>
+    <p class="plus reveal">Sur l'offre gratuite, le chrono fonctionne, mais sans l'historique des semaines passées.</p>
+    <h2 class="reveal" id="priorites"><span class="numtag">8</span>Tes 3 priorités, toujours à l'écran</h2>
+    <p class="promesse reveal">Une petite fenêtre dans un coin de l'écran avec tes 3 priorités du jour, et un rappel en fin d'après-midi.</p>
+    <div class="chips reveal"><span class="chip gratuit">Toutes les offres</span><span class="chip">Fenêtre flottante</span><span class="chip">Notifications</span></div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée une petite fenêtre « Mes 3 priorités du jour ».
+Le matin, j'écris mes 3 priorités. La fenêtre reste par-dessus mes autres fenêtres, en petit dans un coin, et je coche au fur et à mesure.
+À 17 h, envoie-moi une notification s'il reste une priorité non cochée.
+Je veux l'installer comme app.</pre>
+    </div>
+    <p class="plus reveal">Sur l'offre gratuite, ne compte pas sur elle pour garder ta liste d'un jour à l'autre : c'est une liste du jour, à réécrire chaque matin.</p>
+    <h2 class="reveal" id="echeances"><span class="numtag">9</span>Le pense-bête des échéances</h2>
+    <p class="promesse reveal">Renouvellements de contrats, assurances, abonnements, déclarations : l'app te prévient une semaine avant, puis la veille.</p>
+    <div class="chips reveal"><span class="chip payant">Offre payante</span><span class="chip">Notifications</span><span class="chip">Barre de menu</span></div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée un pense-bête de mes échéances administratives : renouvellements de contrats, assurances, abonnements, déclarations.
+Pour chacune : nom, date, montant si besoin, et ce qu'il faut faire.
+Envoie-moi une notification 7 jours avant, puis la veille.
+Garde mes données d'une fois sur l'autre.
+Je veux l'installer comme app, avec une icône dans la barre de menu.</pre>
+    </div>
+    <p class="plus reveal">C'est toi qui saisis les dates : l'app ne connaît pas tes obligations à ta place.</p>
+    <h2 class="reveal" id="concentration"><span class="numtag">10</span>Le minuteur de concentration</h2>
+    <p class="promesse reveal">Des plages de travail sans interruption, avec le temps restant affiché en haut de l'écran.</p>
+    <div class="chips reveal"><span class="chip gratuit">Toutes les offres</span><span class="chip">Barre de menu</span><span class="chip">Notifications</span><span class="chip">Raccourci clavier</span></div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée un minuteur de concentration qui vit dans ma barre de menu.
+Il affiche le temps restant : 50 minutes de travail, puis 10 minutes de pause.
+Envoie-moi une notification à chaque changement, et ajoute un raccourci clavier pour lancer ou mettre en pause.
+Je veux l'installer comme app.</pre>
+    </div>
+    <p class="plus reveal">C'est l'un des exemples donnés par Anthropic dans son centre d'aide : un minuteur qui vit dans la barre de menu.</p>
+    <h2 class="reveal" id="prudence">4 règles avant de cliquer sur « Autoriser »</h2>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>L'accès complet, seulement pour tes propres apps</h3><p>Une app qui l'a peut ouvrir n'importe quel programme et modifier ou supprimer tes fichiers. Anthropic ne vérifie pas les apps avant que tu les installes. Sur les offres individuelles, Claude refuse en général l'accès complet à une app écrite, même en partie, par quelqu'un d'autre que toi.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Chaque modification redemande ton accord</h3><p>Ton accord vaut pour une version de l'app. Après chaque changement, même demandé par toi, Claude te redemande. Seule exception : une partie que l'app charge depuis un autre site web peut changer sans nouvelle demande.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Une app reçue d'un autre : prudence</h3><p>Tu peux partager tes apps et en recevoir. Si l'app vient de l'extérieur de ton entreprise, ou si Claude ne sait pas qui l'a faite, sa demande d'autorisation affiche un avertissement.</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Tu peux tout reprendre</h3><p>Sur Mac, app ouverte : clic sur son nom dans la barre de menu, puis Autorisations. Sur Windows : clic droit sur sa barre de titre, puis Autorisations. Pour la désinstaller : dans Claude, Fichier, Applications, choisis l'app, puis Désinstaller. L'outil, lui, reste dans Claude.</p></div></div>
+    </div>
+    <div class="callout warn reveal"><b>Les limites de la bêta.</b> Il faut être connecté à internet et à Claude pour ouvrir une app. Retirer l'accès complet n'annule pas ce que l'app a déjà fait. Les documents, présentations et tableurs faits avec les modèles Docs, Slides et Sheets ne s'installent pas, ni les outils créés avant le 16 septembre 2026.</div>
+    <div class="callout win reveal"><b>Ce que tu pilotes seul :</b> les 10 apps de cette page, en décrivant ce que tu veux et en testant. <b>Ce qui se délègue à un technicien :</b> une app qui doit parler à ton logiciel métier sans connecteur, une app utilisée par toute une équipe sur les mêmes données, ou une app qui manipule des données sensibles de clients. Pour te faire une idée du budget : <a href="/blog/prix-logiciel-sur-mesure">le prix d'un logiciel sur mesure</a>.</div>
+    <p class="credit reveal">Sources : <a href="https://support.claude.com/fr/articles/18516354-installer-un-artefact-en-tant-qu-application" target="_blank" rel="noopener">centre d&#x27;aide Claude, Installer un artefact en tant qu&#x27;application</a>, <a href="https://support.claude.com/fr/articles/17153992-que-sont-les-artefacts-et-comment-les-utiliser" target="_blank" rel="noopener">Que sont les artefacts</a> et <a href="https://claude.com/resources/articles/install-as-app" target="_blank" rel="noopener">l&#x27;annonce d&#x27;Anthropic du 24 novembre 2026</a>. Vérifié le 30 novembre 2026 : la fonction est en bêta, ses libellés et ses limites peuvent encore changer.</p>
+    <script>
+      (function(){
+        document.querySelectorAll('.prompt .copy').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var pre = btn.closest('.prompt').querySelector('pre');
+            var text = pre.innerText;
+            var done = function(){ var old = btn.textContent; btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1700); };
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); }); }
+            else { fallback(text, done); }
+          });
+        });
+        function fallback(text, done){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+      })();
+    </script>
+
+    <!-- lien service noesisai.fr -->
+    <div class="callout reveal"><b>Envie d'aller plus loin ?</b> On forme les dirigeants et leurs équipes à Claude, ChatGPT et Gemini, directement sur leurs propres cas. <a href="/formation-ia" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Découvrir la formation IA NoesisAI</a>.</div>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/5-reglages-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Les 5 réglages à faire en premier sur Claude</a></li>
+    <li><a href="/ressources/choisir-modele-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Quel modèle Claude choisir ? Le guide PME, tâche par tâche</a></li>
+    <li><a href="/ressources/18-fonctions-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">18 fonctions de Claude que presque personne n'utilise</a></li>
+    <li><a href="/ressources/claude-vs-cowork" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Claude vs Claude Cowork : le chatbot et l'agent, enfin clairs</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>
