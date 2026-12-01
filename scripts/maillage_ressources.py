@@ -22,7 +22,7 @@ CLUSTERS = {
                "claude-balance-comptable", "paperasse-claude", "claude-legifrance", "effacer-donnees-google-claude", "analyse-cctp-claude",
                "btp-metre-devis-appel-offres", "tri-cv-claude-cowork", "agent-immo-claude", "agent-finances-finary",
                "claude-logiciels-sans-api", "sources-branchees-claude", "markitdown", "skills-claude-pme", "claude-gestion-de-projet",
-               "claude-transport-clients-a-perte"],
+               "claude-transport-clients-a-perte", "claude-metre-plan-dwg"],
     "usage": ["5-reglages-claude", "choisir-modele-claude", "18-fonctions-claude", "claude-vs-cowork", "plugins-claude",
               "prompt-claude-honnete", "10-projets-claude", "llm-council", "loop-claude-3-prompts", "audit-historique-claude",
               "claude-duet", "claude-regarde-videos", "claude-seo-10-outils", "skills-sh-trouver-skill-claude",
