@@ -714,18 +714,18 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://noesisai.fr/ressources/crm-gratuit-twenty</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
   <!-- blog:debut -->
   <url>
     <loc>https://noesisai.fr/blog</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noesisai.fr/blog/crm-gratuit</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://noesisai.fr/blog/prix-claude</loc>
