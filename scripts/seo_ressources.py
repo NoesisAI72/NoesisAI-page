@@ -191,31 +191,76 @@ def police_og(taille: int, index: int = 0):
              "uv run --with pillow --with matplotlib python3 scripts/seo_ressources.py")
 
 
+# Thème clair des ressources (03/12/2026) : le design des articles du blog, comme
+# public/ressources/theme.css. Titres en Poppins : police libre (licence OFL,
+# scripts/polices/Poppins-OFL.txt), sous-ensemble latin de Fontsource converti en TTF.
+POLICES_POPPINS = {500: "Poppins-Medium.ttf", 600: "Poppins-SemiBold.ttf", 700: "Poppins-Bold.ttf"}
+INDEX_AVENIR = {500: 5, 600: 2, 700: 0}  # repli : graisse Poppins -> index dans Avenir Next.ttc
+ENCRE, VIOLET, GRIS = (11, 11, 15), (124, 58, 237), (107, 114, 128)
+
+
+def police_poppins(taille: int, graisse: int = 600):
+    from PIL import ImageFont
+    try:
+        return ImageFont.truetype(str(Path(__file__).resolve().parent / "polices" / POLICES_POPPINS[graisse]), taille)
+    except OSError:
+        return police_og(taille, INDEX_AVENIR[graisse])
+
+
 def image_og(slug: str, titre: str, forcer: bool = False, dossier: Path = DOSSIER_OG,
-             etiquette: str = "RESSOURCE GRATUITE", pied: str = "noesisai.fr/ressources") -> None:
+             etiquette: str = "RESSOURCE GRATUITE", pied: str = "noesisai.fr/ressources",
+             clair: bool = False) -> None:
+    """Image d'aperçu 1200 x 630. clair=True : design du blog (ressources) ; sinon l'ancien
+    fond sombre à halo bleu-violet, encore utilisé par le blog et les pages du site."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     cible = dossier / f"{slug}.jpg"
     manifeste_path = dossier / "manifeste.json"
     manifeste = json.loads(manifeste_path.read_text()) if manifeste_path.exists() else {}
-    empreinte = hashlib.md5((titre + etiquette + pied).encode()).hexdigest()
+    empreinte = hashlib.md5((titre + etiquette + pied + ("|clair-1" if clair else "")).encode()).hexdigest()
     if cible.exists() and manifeste.get(slug) == empreinte and not forcer:
         return
     W, H = 1200, 630
-    img = Image.new("RGB", (W, H), (7, 10, 18))
-    halo = Image.new("RGB", (W, H), (0, 0, 0))
-    d = ImageDraw.Draw(halo)
-    d.ellipse((760, -260, 1460, 420), fill=(33, 120, 255))
-    d.ellipse((900, 260, 1500, 860), fill=(139, 92, 246))
-    halo = halo.filter(ImageFilter.GaussianBlur(170))
-    img = Image.blend(img, halo, 0.42)
-    d = ImageDraw.Draw(img)
-    logo = Image.open(LOGO).convert("RGBA").resize((76, 76), Image.LANCZOS)
-    img.paste(logo, (64, 52), logo)
-    d.text((156, 66), "NoesisAI", font=police_og(36, 2), fill=(234, 238, 247))
-    d.text((64, 172), etiquette, font=police_og(24, 2), fill=(139, 160, 255))
+    if clair:
+        # fond blanc + halo violet très doux (rgba(167,139,250) des pages)
+        img = Image.new("RGB", (W, H), (255, 255, 255))
+        halo = Image.new("RGB", (W, H), (255, 255, 255))
+        d = ImageDraw.Draw(halo)
+        d.ellipse((640, -320, 1480, 380), fill=(167, 139, 250))
+        d.ellipse((-260, 420, 420, 900), fill=(167, 139, 250))
+        halo = halo.filter(ImageFilter.GaussianBlur(160))
+        img = Image.blend(img, halo, 0.30)
+        d = ImageDraw.Draw(img)
+        logo = Image.open(LOGO).convert("RGBA").resize((72, 72), Image.LANCZOS)
+        img.paste(logo, (64, 54), logo)
+        f_logo = police_poppins(34, 600)
+        d.text((152, 90), "Noesis", font=f_logo, fill=ENCRE, anchor="lm")
+        d.text((152 + d.textlength("Noesis", font=f_logo), 90), "AI", font=f_logo, fill=VIOLET, anchor="lm")
+        # étiquette en pastille, comme l'eyebrow des pages
+        f_etq = police_poppins(22, 500)
+        texte_etq = etiquette.capitalize()
+        larg = int(d.textlength(texte_etq, font=f_etq))
+        d.rounded_rectangle((64, 168, 64 + 58 + larg, 214), radius=23, fill=(255, 255, 255),
+                            outline=(226, 226, 231), width=2)
+        d.ellipse((86, 186, 96, 196), fill=VIOLET)
+        d.text((110, 191), texte_etq, font=f_etq, fill=ENCRE, anchor="lm")
+        police_titre, y_titre, interligne, couleur_titre = (lambda t: police_poppins(t, 600)), 250, 1.16, ENCRE
+    else:
+        img = Image.new("RGB", (W, H), (7, 10, 18))
+        halo = Image.new("RGB", (W, H), (0, 0, 0))
+        d = ImageDraw.Draw(halo)
+        d.ellipse((760, -260, 1460, 420), fill=(33, 120, 255))
+        d.ellipse((900, 260, 1500, 860), fill=(139, 92, 246))
+        halo = halo.filter(ImageFilter.GaussianBlur(170))
+        img = Image.blend(img, halo, 0.42)
+        d = ImageDraw.Draw(img)
+        logo = Image.open(LOGO).convert("RGBA").resize((76, 76), Image.LANCZOS)
+        img.paste(logo, (64, 52), logo)
+        d.text((156, 66), "NoesisAI", font=police_og(36, 2), fill=(234, 238, 247))
+        d.text((64, 172), etiquette, font=police_og(24, 2), fill=(139, 160, 255))
+        police_titre, y_titre, interligne, couleur_titre = (lambda t: police_og(t, 0)), 214, 1.18, (255, 255, 255)
 
     def lignes(taille: int):
-        f = police_og(taille, 0)
+        f = police_titre(taille)
         res = []
         # Retour à la ligne après les deux-points : « Métré, devis, appel d'offres : » / « le guide BTP »
         morceaux = [p.strip() for p in re.split(r"(?<= :)\s+", titre) if p.strip()]
@@ -236,16 +281,20 @@ def image_og(slug: str, titre: str, forcer: bool = False, dossier: Path = DOSSIE
     while (len(ls) > 4 or (len(ls) > 3 and taille > 52)) and taille > 44:
         taille -= 4
         f, ls = lignes(taille)
-    y = 214
+    y = y_titre
     for l in ls[:4]:
-        d.text((64, y), l, font=f, fill=(255, 255, 255))
-        y += int(taille * 1.18)
-    d.text((64, 556), pied, font=police_og(26, 5), fill=(154, 166, 190))
-    barre = Image.new("RGB", (W, 8))
-    for x in range(W):
-        t = x / (W - 1)
-        barre.paste((int(33 + (139 - 33) * t), int(182 + (92 - 182) * t), int(255 + (246 - 255) * t)), (x, 0, x + 1, 8))
-    img.paste(barre, (0, H - 8))
+        d.text((64, y), l, font=f, fill=couleur_titre)
+        y += int(taille * interligne)
+    if clair:
+        d.text((64, 570), pied, font=police_poppins(24, 500), fill=GRIS, anchor="lm")
+        d.rectangle((0, H - 8, W, H), fill=VIOLET)
+    else:
+        d.text((64, 556), pied, font=police_og(26, 5), fill=(154, 166, 190))
+        barre = Image.new("RGB", (W, 8))
+        for x in range(W):
+            t = x / (W - 1)
+            barre.paste((int(33 + (139 - 33) * t), int(182 + (92 - 182) * t), int(255 + (246 - 255) * t)), (x, 0, x + 1, 8))
+        img.paste(barre, (0, H - 8))
     dossier.mkdir(parents=True, exist_ok=True)
     img.save(cible, "JPEG", quality=84, optimize=True, progressive=True)
     manifeste[slug] = empreinte
@@ -453,7 +502,8 @@ def main(argv: list) -> None:
         h, n = sortir_images(h)
         n_img += n
         if "--sans-images-og" not in argv:
-            image_og(slug, "Toutes les ressources IA gratuites" if hub else titre, forcer="--forcer-og" in argv)
+            image_og(slug, "Toutes les ressources IA gratuites" if hub else titre, forcer="--forcer-og" in argv,
+                     clair=True)
         h = bloc_head(h, slug, url, titre, description, noindex, hub)
         h = poser_gtm(h)
         f.write_text(h, encoding="utf-8")

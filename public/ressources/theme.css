@@ -1,0 +1,161 @@
+/* =============================================================
+   Thème des ressources NoesisAI = le design des articles du blog
+   -------------------------------------------------------------
+   Fond blanc, halo violet léger, titres en Poppins, texte en Inter,
+   accent violet #7c3aed, cartes gris clair, boutons noirs.
+   Mêmes valeurs que src/index.css, tailwind.config.js et
+   src/pages/blog/BlogArticle.tsx.
+
+   Chargé par toutes les pages de /ressources juste après leur
+   <style> d'origine (ancien thème sombre à dégradé cyan → violet) :
+   il le remplace sans toucher au contenu. Modifier ce fichier
+   change toutes les ressources d'un coup.
+
+   « html body » devant les règles : elles doivent passer devant les
+   petits <style> propres à chaque ressource, placés plus bas dans
+   la page.
+   ============================================================= */
+
+html:root{
+  --accent-a:#7c3aed;
+  --accent-b:#6d28d9;
+  --violet:#7c3aed;
+  --grad:#7c3aed;
+  --bg:#ffffff;
+  --bg-soft:#ffffff;
+  --card:#f7f6fb;
+  --card-2:#ffffff;
+  --line:rgba(11,11,15,.10);
+  --line-soft:rgba(11,11,15,.07);
+  --ink:#0b0b0f;
+  --ink-2:#374151;
+  --ink-3:#6b7280;
+  --green:#047857;
+  --cyan:#0e7490;
+  --rose:#e11d48;
+}
+
+/* ---------- fond : blanc + halo violet du blog ---------- */
+html body{
+  background-color:#fff;
+  background-image:
+    radial-gradient(560px 320px at 50% 110px,rgba(167,139,250,.17),rgba(167,139,250,0)),
+    radial-gradient(380px 270px at 160px 460px,rgba(167,139,250,.11),rgba(167,139,250,0));
+  background-repeat:no-repeat;
+  color:var(--ink);
+}
+html body ::selection{background:#7c3aed;color:#fff}
+html body h1,html body h2,html body h3,html body h4{
+  font-family:'Poppins','Inter',sans-serif;font-weight:600;letter-spacing:-0.03em;color:var(--ink)
+}
+html body .grad-text{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:var(--accent-a);-webkit-text-fill-color:currentColor
+}
+
+/* ---------- barre du haut : la barre flottante du blog ---------- */
+html body .topbar{padding:14px 0 0;border-bottom:0}
+html body .topbar .wide{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:calc(100% - 32px);max-width:1032px;margin:0 auto;padding:9px 16px 9px 12px;
+  background:rgba(255,255,255,.9);border:1px solid rgba(11,11,15,.06);border-radius:16px;
+  box-shadow:0 12px 32px -14px rgba(0,0,0,.28);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
+}
+html body .brand-link{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#0b0b0f;
+  font-family:'Poppins','Inter',sans-serif;font-weight:600;font-size:19px;letter-spacing:-0.04em
+}
+html body .brand-link img{width:32px;height:32px}
+html body .brand-link b{color:#7c3aed;font-weight:600}
+html body .topbar .back{font-family:'Poppins','Inter',sans-serif;font-weight:500;font-size:14px;color:#6b7280}
+html body .topbar .back:hover{color:#0b0b0f}
+@media(max-width:420px){
+  html body .brand-link{font-size:17px;gap:8px}
+  html body .brand-link img{width:28px;height:28px}
+  html body .topbar .back{font-size:13px}
+}
+
+/* ---------- en-tête de la ressource ---------- */
+html body .head{padding:56px 0 30px}
+html body .head::before{display:none}
+html body .doc-ico{background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}
+html body .doc-ico svg{stroke:var(--accent-a)}
+html body .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;
+  font-size:14px;font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)
+}
+html body .eyebrow::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--accent-a)}
+html body .head h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-0.045em}
+html body .head .sub{color:#4b5563;line-height:1.6}
+html body .byline .av{
+  width:40px;height:40px;background:#fff url(/equipe/ugo-sartini.jpg) center/cover no-repeat;
+  border:1px solid var(--line);color:transparent;font-size:0
+}
+
+/* ---------- texte de la ressource (comme .article-corps) ---------- */
+html body .resource p{line-height:1.75}
+html body .resource h2{font-size:28px;letter-spacing:-0.03em}
+html body .resource ul li::before{background:var(--accent-a)}
+html body main.resource a[href]:not(.cta-btn){text-decoration-color:rgba(124,58,237,.4);text-decoration-thickness:2px;text-underline-offset:4px}
+html body main.resource a[href]:not(.cta-btn):hover{text-decoration-color:#7c3aed}
+html body .callout{background:var(--card);border:0;border-left:4px solid #8b5cf6;border-radius:0 16px 16px 0;color:var(--ink-2)}
+html body .callout.warn{border-left-color:var(--rose)}
+html body .callout.win{border-left-color:var(--green)}
+html body table.matrix{border:1px solid var(--line)}
+html body table.matrix th{background:var(--card);color:var(--ink);text-transform:none;letter-spacing:0;font-size:14px}
+html body table.matrix td{color:var(--ink-2)}
+
+/* phrases à copier, blocs de code : clairs comme dans le blog */
+html body .prompt,html body .pbox,html body .code-card{
+  background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px -26px rgba(17,24,39,.35)
+}
+html body .prompt-bar{background:var(--card)}
+html body .prompt pre,html body .pbox pre,html body .code-body{color:#1f2937}
+
+/* ---------- séparation ressource / suite ---------- */
+html body .seam{height:1px;background:var(--line);opacity:1}
+html body .seam::after{display:none}
+
+/* ---------- visuels ---------- */
+html body .platform-glow{display:none}
+html body .shot{box-shadow:0 30px 60px -32px rgba(17,24,39,.35)}
+html body .tcard,html body .vid{box-shadow:0 20px 44px -28px rgba(17,24,39,.35)}
+html body .vid-play{background:#0b0b0f}
+
+/* ---------- boutons : les boutons noirs du blog ---------- */
+html body .cta-btn,html body .gate-submit{
+  background:#0b0b0f;color:#fff;font-family:'Poppins','Inter',sans-serif;font-weight:600;
+  border-radius:12px;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)
+}
+html body .cta-btn:hover,html body .gate-submit:hover{background:#000;box-shadow:0 14px 28px -12px rgba(0,0,0,.6)}
+html body .cta-btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+
+/* ---------- offre, prix, FAQ, appel final ---------- */
+html body .price.feature{background:var(--card);border:1.5px solid var(--accent-a)}
+html body .faq details{border-radius:16px}
+html body .final{
+  background:linear-gradient(135deg,#f5f3ff 0%,#ffffff 50%,#eef2ff 100%);
+  border:1px solid #ddd6fe;border-radius:24px
+}
+
+/* ---------- expertises et logos clients ---------- */
+html body .expertise .eyebrow-pill{background:#fff;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}
+html body .logo-chip img{filter:brightness(0)}
+
+/* ---------- formulaire (lead gate) ---------- */
+html body #lead-gate{background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.78) 12%,#fff 34%,#fff 100%)}
+html body .gate-card{background:#fff;box-shadow:0 -10px 50px -24px rgba(17,24,39,.22),0 30px 60px -30px rgba(17,24,39,.3)}
+html body .gate-lock{background:#f5f3ff;border:1px solid #ddd6fe;box-shadow:none}
+html body .gate-field input:focus{border-color:var(--accent-a);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+
+/* ---------- page d'accueil des ressources (/ressources) ---------- */
+html body .hero::before{display:none}
+html body .brand .mark,html body .foot .sig .mark{
+  background:url(/logos/noesis-mark.png) center/contain no-repeat;box-shadow:none;border-radius:0
+}
+html body .block-num.g{background:#0b0b0f;box-shadow:none}
+html body .block .grid .card{background:#fff;border-color:var(--line);box-shadow:0 1px 2px rgba(17,24,39,.04),0 8px 24px -12px rgba(17,24,39,.12)}
+html body .block .grid .card:hover{background:#fff;box-shadow:0 2px 4px rgba(17,24,39,.06),0 24px 48px -16px rgba(17,24,39,.18)}
+html body .toc a{background:#fff}
