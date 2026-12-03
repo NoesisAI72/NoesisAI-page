@@ -4,7 +4,6 @@ import { Section, SectionHeading, Reveal } from "../components/ui/Section";
 import {
   LightPage,
   PageHero,
-  MethodSection,
   TestimonialsSection,
   GuidesSection,
   FaqSection,
@@ -14,7 +13,7 @@ import { filled } from "../components/page/ToFill";
 import { ScreenshotFrame } from "../components/ui/ScreenshotFrame";
 import { AutomationNetwork } from "../components/page/AutomationNetwork";
 import { BeforeAfterPreview } from "../components/ui/BeforeAfter";
-import { Projets } from "../components/Projets";
+import { Projets, ProjetsPhares } from "../components/Projets";
 import { VideoPresentation } from "../components/ui/VideoPresentation";
 import { FAQ, FINAL_CTA, GUIDES, HERO, HOME, SERVICES_MENU } from "../data/content";
 
@@ -112,7 +111,7 @@ export function Home() {
         visual={<VideoPresentation />}
       />
       <ServicesGrid />
-      <MethodSection />
+      <ProjetsPhares badge={HOME.phares.badge} title={HOME.phares.title} />
       <Projets badge="Projets" title={HOME.projectsTitle} limit={6} showAllLink />
       <TestimonialsSection />
       <GuidesSection

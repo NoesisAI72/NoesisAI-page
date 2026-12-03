@@ -63,7 +63,7 @@ export const PORTFOLIO = {
   },
   cta: "Réserver un appel découverte",
   chiffres: [
-    { valeur: "+30", label: "entreprises accompagnées" },
+    { valeur: "+40", label: "projets IA livrés" },
     // le nombre de cas détaillés est calculé à partir de CAS_CLIENTS
     { valeur: "4", label: "marchés francophones" },
   ],
@@ -818,6 +818,7 @@ export const CAS_CLIENTS: CasClient[] = [
         outils: [{ nom: "Twilio" }, { nom: "OpenAI" }, { nom: "N8N" }],
       },
     ],
+    captures: [{ src: "/projets/hohiohen-dashboard.webp", alt: "Logiciel de suivi : appels, demandes de pièces et rappels" }],
   },
   {
     slug: "shoptacrea",

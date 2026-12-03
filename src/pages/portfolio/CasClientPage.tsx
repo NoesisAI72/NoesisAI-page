@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Seo } from "../../components/Seo";
 import { LightPage, HeroBackground, CtaSection } from "../../components/page/Blocks";
@@ -9,7 +9,20 @@ import { BoutonDemande } from "../../components/DemandeInfos";
 import { cn } from "../../components/ui/cn";
 import { FlecheRonde, IconeOutil, PastilleStatut, PlaqueLogo, Puce, Riche, Scene, typo } from "../../components/portfolio/Elements";
 import { CAS_CLIENTS, PORTFOLIO, moisLivraison, type CasClient, type Partie } from "../../data/portfolio";
+import { TESTIMONIALS } from "../../data/content";
 import { NotFound } from "../NotFound";
+
+/** Où mène le lien de retour : /projets si l'on vient de là (état passé par le lien), sinon le portfolio. */
+function lienRetour(state: unknown) {
+  const depuisProjets = (state as { retour?: string } | null)?.retour === "/projets";
+  return depuisProjets
+    ? { to: "/projets", libelle: "Tous les projets clients", state: { retour: "/projets" } }
+    : { to: "/portfolio#cas-clients", libelle: "Tous les cas clients", state: undefined };
+}
+
+const TITRE_PARTIE = "flex items-baseline gap-3 font-display text-2xl font-semibold tracking-[-0.03em] text-[#0b0b0f] sm:text-[1.75rem]";
+const NUMERO = "font-display text-sm font-semibold tabular-nums text-brand-600";
+const numero = (n: number) => String(n).padStart(2, "0");
 
 /** Puce de liste : point violet (neutre), gris (problème) ou coche dégradée (résultat). */
 function Marque({ ton }: { ton?: "probleme" | "resultat" | "neutre" }) {
@@ -130,7 +143,7 @@ function ContenuPartie({ partie }: { partie: Partie }) {
 }
 
 /** Cas précédent / suivant, en boucle. */
-function Voisins({ cas }: { cas: CasClient }) {
+function Voisins({ cas, retour }: { cas: CasClient; retour: ReturnType<typeof lienRetour> }) {
   const i = CAS_CLIENTS.findIndex((c) => c.slug === cas.slug);
   const n = CAS_CLIENTS.length;
   const voisins = [
@@ -144,7 +157,8 @@ function Voisins({ cas }: { cas: CasClient }) {
           {voisins.map(({ sens, c }) => (
             <Link
               key={sens}
-              to={`/portfolio/${c.slug}`}
+              to={`/portfolio/${c.slug}/`}
+              state={retour.state}
               className="group flex min-w-0 items-center gap-4 rounded-3xl border border-black/5 bg-white p-3 pr-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgba(76,29,149,0.45)] sm:gap-5 sm:p-4 sm:pr-6"
             >
               <Scene className="aspect-[16/10] w-24 shrink-0 rounded-2xl p-2.5 sm:w-40 sm:p-3">
@@ -163,10 +177,10 @@ function Voisins({ cas }: { cas: CasClient }) {
         </div>
         <div className="mt-8 flex justify-center">
           <Link
-            to="/portfolio#cas-clients"
+            to={retour.to}
             className="font-display text-sm font-semibold text-[#0b0b0f] underline decoration-brand-600/40 decoration-2 underline-offset-4 transition-colors hover:decoration-brand-600"
           >
-            Voir tous les cas clients
+            Voir {retour.libelle.charAt(0).toLowerCase() + retour.libelle.slice(1)}
           </Link>
         </div>
       </div>
@@ -176,8 +190,11 @@ function Voisins({ cas }: { cas: CasClient }) {
 
 export function CasClientPage() {
   const { slug } = useParams();
+  const { state } = useLocation();
   const cas = CAS_CLIENTS.find((c) => c.slug === slug);
   if (!cas) return <NotFound />;
+  const retour = lienRetour(state);
+  const avis = TESTIMONIALS.items.find((t) => t.cas === cas.slug);
 
   const faits = [
     { label: "Secteur", valeur: cas.secteur },
@@ -202,10 +219,10 @@ export function CasClientPage() {
         <HeroBackground />
         <div className="container-page relative z-10">
           <Link
-            to="/portfolio#cas-clients"
+            to={retour.to}
             className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/80 px-4 py-1.5 font-display text-xs font-medium text-slate-600 shadow-sm backdrop-blur transition-colors hover:text-[#0b0b0f]"
           >
-            <span aria-hidden>←</span> Tous les cas clients
+            <span aria-hidden>←</span> {retour.libelle}
           </Link>
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
@@ -277,8 +294,8 @@ export function CasClientPage() {
           <article className="flex flex-col">
             {cas.parties.map((p, i) => (
               <Reveal key={p.titre} className={cn("border-black/5 py-10", i > 0 && "border-t", i === 0 && "pt-4")}>
-                <h2 className="flex items-baseline gap-3 font-display text-2xl font-semibold tracking-[-0.03em] text-[#0b0b0f] sm:text-[1.75rem]">
-                  <span className="font-display text-sm font-semibold tabular-nums text-brand-600">{String(i + 1).padStart(2, "0")}</span>
+                <h2 className={TITRE_PARTIE}>
+                  <span className={NUMERO}>{numero(i + 1)}</span>
                   {p.titre}
                 </h2>
                 <div className="mt-6">
@@ -286,12 +303,37 @@ export function CasClientPage() {
                 </div>
               </Reveal>
             ))}
+            {avis && (
+              <Reveal className="border-t border-black/5 py-10">
+                <h2 className={TITRE_PARTIE}>
+                  <span className={NUMERO}>{numero(cas.parties.length + 1)}</span>
+                  {typo("Ce qu'en dit le client")}
+                </h2>
+                <figure className="mt-6 rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-[#eef2ff] p-6 sm:p-8">
+                  <blockquote className="text-[17px] leading-[1.75] text-slate-700">“{typo(avis.quote)}”</blockquote>
+                  <figcaption className="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-black/5 pt-5">
+                    <span>
+                      <span className="block font-display text-sm font-semibold text-[#0b0b0f]">{avis.author}</span>
+                      <span className="block text-[13px] text-slate-500">{avis.company}</span>
+                    </span>
+                    {avis.source && (
+                      <a
+                        href={avis.source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-display text-[13px] font-semibold text-[#0b0b0f] underline decoration-brand-600/40 decoration-2 underline-offset-4 hover:decoration-brand-600"
+                      >
+                        {avis.source.label} ↗
+                      </a>
+                    )}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            )}
             {cas.captures && cas.captures.length > 0 && (
               <Reveal className="border-t border-black/5 py-10">
-                <h2 className="flex items-baseline gap-3 font-display text-2xl font-semibold tracking-[-0.03em] text-[#0b0b0f] sm:text-[1.75rem]">
-                  <span className="font-display text-sm font-semibold tabular-nums text-brand-600">
-                    {String(cas.parties.length + 1).padStart(2, "0")}
-                  </span>
+                <h2 className={TITRE_PARTIE}>
+                  <span className={NUMERO}>{numero(cas.parties.length + (avis ? 2 : 1))}</span>
                   En images
                 </h2>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -341,7 +383,7 @@ export function CasClientPage() {
         </div>
       </section>
 
-      <Voisins cas={cas} />
+      <Voisins cas={cas} retour={retour} />
       <CtaSection title={PORTFOLIO.final.titre} subtitle={PORTFOLIO.final.sousTitre} cta={PORTFOLIO.cta} />
     </LightPage>
   );

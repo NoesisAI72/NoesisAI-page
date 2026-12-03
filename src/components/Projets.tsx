@@ -1,12 +1,30 @@
 import { forwardRef, useEffect, useState } from "react";
-import { BoutonDemande, LienDemande } from "./DemandeInfos";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Section, SectionHeading } from "./ui/Section";
+import { BoutonDemande, LienDemande } from "./DemandeInfos";
+import { Section, SectionHeading, Reveal } from "./ui/Section";
 import { Button, Chevrons } from "./ui/Button";
 import { cn } from "./ui/cn";
 import { ScreenshotFrame } from "./ui/ScreenshotFrame";
 import { MiniNetwork } from "./page/AutomationNetwork";
-import { PROJECT_CATEGORIES, PROJETS, type Project, type ProjectCategory } from "../data/content";
+import { FlecheRonde, PlaqueLogo, Scene, typo } from "./portfolio/Elements";
+import { PHARES, PROJECT_CATEGORIES, PROJETS, TESTIMONIALS, type Project, type ProjectCategory } from "../data/content";
+import { CAS_CLIENTS, type CasClient } from "../data/portfolio";
+
+// =============================================================
+//  Projets clients. Une carte dont le projet a une fiche dans le
+//  portfolio ouvre cette fiche (/portfolio/<slug>/) ; les autres
+//  (Villa, Bunker Game) s'ouvrent dans une fenêtre.
+// =============================================================
+
+const casParSlug = (slug: string) => CAS_CLIENTS.find((c) => c.slug === slug);
+
+/** Projets dont le nom diffère de celui de leur fiche. */
+const FICHE_DU_PROJET: Record<string, string> = { "CCI Paris Île-de-France": "cci-paris" };
+const casDuProjet = (p: Project) => CAS_CLIENTS.find((c) => c.slug === FICHE_DU_PROJET[p.client] || c.nom === p.client);
+
+/** Passé à la fiche : son lien de retour ramène à /projets plutôt qu'au portfolio. */
+const DEPUIS_PROJETS = { retour: "/projets" };
 
 type Filter = ProjectCategory;
 const FILTERS: Filter[] = PROJECT_CATEGORIES;
@@ -18,6 +36,9 @@ const COVER_STYLE: Record<ProjectCategory, { bg: string; icon: string }> = {
   Automatisation: { bg: "from-[#f3e8ff] via-[#f5f3ff] to-[#fce7f3]", icon: "⚙" },
   Formation: { bg: "from-[#e0e7ff] via-[#f5f3ff] to-[#ede9fe]", icon: "✦" },
 };
+
+const LIEN_SOULIGNE =
+  "font-display text-sm font-semibold text-[#0b0b0f] underline decoration-brand-600/40 decoration-2 underline-offset-4 transition-colors hover:decoration-brand-600";
 
 /** Visuel d'un projet : photo plein cadre, capture encadrée, ou couverture graphique. */
 function ProjectVisual({ p, large = false }: { p: Project; large?: boolean }) {
@@ -69,7 +90,11 @@ function Cover({ p }: { p: Project }) {
 }
 
 // forwardRef : requis par AnimatePresence (mode "popLayout") pour mesurer la carte.
+/** Carte de projet : ouvre la fiche du projet, ou sa fenêtre s'il n'a pas de fiche. */
 const ProjectCard = forwardRef<HTMLElement, { p: Project; onOpen: () => void }>(function ProjectCard({ p, onOpen }, ref) {
+  const cas = casDuProjet(p);
+  const fiche = cas ? `/portfolio/${cas.slug}/` : null;
+  const visuel = "relative block aspect-[16/10] w-full overflow-hidden bg-[#f3f2f7] text-left";
   return (
     <motion.article
       ref={ref}
@@ -80,9 +105,15 @@ const ProjectCard = forwardRef<HTMLElement, { p: Project; onOpen: () => void }>(
       transition={{ duration: 0.3 }}
       className="group flex flex-col overflow-hidden rounded-3xl border border-black/5 bg-white shadow-[0_20px_40px_-30px_rgba(30,20,60,0.4)]"
     >
-      <button type="button" onClick={onOpen} className="relative aspect-[16/10] overflow-hidden bg-[#f3f2f7] text-left">
-        <ProjectVisual p={p} />
-      </button>
+      {fiche ? (
+        <Link to={fiche} state={DEPUIS_PROJETS} className={visuel} aria-label={`Voir le projet ${p.client}`}>
+          <ProjectVisual p={p} />
+        </Link>
+      ) : (
+        <button type="button" onClick={onOpen} className={visuel}>
+          <ProjectVisual p={p} />
+        </button>
+      )}
       <div className="flex flex-1 flex-col p-6">
         <p className="font-display text-xs text-slate-500">{p.tags.join(", ")}</p>
         <div className="mt-2 flex items-center justify-between gap-3">
@@ -97,13 +128,15 @@ const ProjectCard = forwardRef<HTMLElement, { p: Project; onOpen: () => void }>(
         ) : (
           <p className="mt-3 text-sm leading-relaxed text-slate-600">{p.summary}</p>
         )}
-        <button
-          type="button"
-          onClick={onOpen}
-          className="mt-auto w-fit pt-5 font-display text-sm font-semibold text-[#0b0b0f] underline decoration-brand-600/40 decoration-2 underline-offset-4 transition-colors hover:decoration-brand-600"
-        >
-          Découvrir ↗
-        </button>
+        {fiche ? (
+          <Link to={fiche} state={DEPUIS_PROJETS} className={cn("mt-auto w-fit pt-5", LIEN_SOULIGNE)}>
+            Découvrir ↗
+          </Link>
+        ) : (
+          <button type="button" onClick={onOpen} className={cn("mt-auto w-fit pt-5", LIEN_SOULIGNE)}>
+            Découvrir ↗
+          </button>
+        )}
       </div>
     </motion.article>
   );
@@ -145,9 +178,7 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
         <div className="p-6 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="font-display text-xs text-slate-500">
-                {[p.sector, p.country].filter(Boolean).join(" · ")}
-              </p>
+              <p className="font-display text-xs text-slate-500">{[p.sector, p.country].filter(Boolean).join(" · ")}</p>
               <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.03em]">{p.client}</h3>
             </div>
             <button
@@ -185,46 +216,36 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
   );
 }
 
+/** Grille « Nos projets » par onglet (accueil et page /projets). */
 export function Projets({
-  category,
   limit,
   title = PROJETS.title,
   subtitle = PROJETS.subtitle,
   badge = PROJETS.badge,
   showAllLink = false,
-  before,
-  exclude = [],
   headingAs,
 }: {
-  /** Clients à ne pas répéter dans la grille (ex. déjà mis en avant). */
-  exclude?: string[];
-  /** Catégorie imposée : pas d'onglets, seulement les projets de ce type. */
-  category?: ProjectCategory;
   limit?: number;
   title?: string;
   subtitle?: string;
   badge?: string;
   showAllLink?: boolean;
-  /** Contenu inséré entre le titre et la grille (ex. projet phare). */
-  before?: React.ReactNode;
   /** "h1" sur la page /projets, où cette section est le contenu principal. */
   headingAs?: "h1" | "h2";
 }) {
-  const [filter, setFilter] = useState<Filter>(category ?? PROJECT_CATEGORIES[0]);
+  const [filter, setFilter] = useState<Filter>(PROJECT_CATEGORIES[0]);
   const [open, setOpen] = useState<Project | null>(null);
   // Projets dont c'est la catégorie principale ; ceux qui ont un visuel passent en premier.
   const all = PROJETS.items
-    .filter((p) => p.categories[0] === filter && !exclude.includes(p.client))
+    .filter((p) => p.categories[0] === filter)
     .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
   const items = all.slice(0, Math.min(limit ?? MAX_PER_CATEGORY[filter], MAX_PER_CATEGORY[filter]));
 
   return (
     <Section id="projets" className="bg-white text-[#0b0b0f]">
       <SectionHeading badge={badge} title={title} subtitle={subtitle} tone="light" as={headingAs} />
-      {before && <div className="mt-12">{before}</div>}
 
       {/* Filtres par type de projet */}
-      {!category && (
       <div className="mt-10 flex justify-center">
         <div role="tablist" aria-label="Type de projet" className="flex w-full max-w-md gap-1 rounded-full border border-black/5 bg-[#f7f6fb] p-1 sm:w-auto sm:max-w-full">
           {FILTERS.map((f) => (
@@ -244,7 +265,6 @@ export function Projets({
           ))}
         </div>
       </div>
-      )}
 
       <motion.div
         layout
@@ -283,6 +303,85 @@ export function Projets({
       )}
 
       <AnimatePresence>{open && <ProjectModal p={open} onClose={() => setOpen(null)} />}</AnimatePresence>
+    </Section>
+  );
+}
+
+// =============================================================
+//  Accueil : trois cas « avant / après » (PHARES), à la place de
+//  l'ancienne section méthode.
+// =============================================================
+
+const CARTE =
+  "group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-black/5 bg-white text-left shadow-[0_20px_40px_-32px_rgba(30,20,60,0.45)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_34px_64px_-30px_rgba(76,29,149,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500";
+
+/** Visuel d'un cas du portfolio : sa première capture, sinon la plaque de son logo. */
+function VisuelCas({ cas }: { cas: CasClient }) {
+  const capture = cas.captures?.[0];
+  if (capture) return <ScreenshotFrame src={capture.src} alt={`Aperçu du projet ${cas.nom}`} inset="md" className="h-full w-full" />;
+  return (
+    <Scene className="h-full w-full p-7 sm:p-8">
+      <PlaqueLogo cas={cas} className="transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03]" />
+    </Scene>
+  );
+}
+
+/** Carte : avant, après, et ce qu'en dit le client. Toute la carte mène à la fiche. */
+function CartePhare({ cas, avant, apres }: { cas: CasClient; avant: string; apres: string }) {
+  const avis = TESTIMONIALS.items.find((t) => t.cas === cas.slug);
+  return (
+    <Link to={`/portfolio/${cas.slug}/`} state={DEPUIS_PROJETS} className={CARTE}>
+      <div className="aspect-[16/10] overflow-hidden bg-[#f3f2f7]">
+        <VisuelCas cas={cas} />
+      </div>
+      <div className="flex flex-1 flex-col gap-4 p-6">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h3 className="font-display text-lg font-semibold leading-snug tracking-[-0.02em] text-[#0b0b0f]">{cas.nom}</h3>
+            <p className="mt-0.5 text-[13px] text-slate-500">
+              {cas.secteur} · {cas.pays}
+            </p>
+          </div>
+          <FlecheRonde />
+        </div>
+        <div className="grid gap-2">
+          <p className="rounded-2xl bg-[#f7f6fb] px-4 py-3 text-sm leading-relaxed text-slate-600">
+            <span className="mb-1 block font-display text-[0.7rem] font-semibold uppercase tracking-wider text-slate-500">Avant</span>
+            {typo(avant)}
+          </p>
+          <p className="rounded-2xl bg-brand-50 px-4 py-3 text-sm leading-relaxed text-slate-700">
+            <span className="mb-1 block font-display text-[0.7rem] font-semibold uppercase tracking-wider text-brand-700">Après</span>
+            {typo(apres)}
+          </p>
+        </div>
+        {avis && (
+          <blockquote className="mt-auto border-l-2 border-brand-300 pl-4 text-sm italic leading-relaxed text-slate-600">
+            “{typo(avis.quote)}”
+            <span className="mt-1.5 block text-xs not-italic text-slate-500">
+              {avis.author}, {avis.company}
+            </span>
+          </blockquote>
+        )}
+      </div>
+    </Link>
+  );
+}
+
+export function ProjetsPhares({ badge, title, subtitle }: { badge?: string; title: string; subtitle?: string }) {
+  return (
+    <Section className="bg-white text-[#0b0b0f]">
+      <SectionHeading badge={badge} title={title} subtitle={subtitle} tone="light" />
+      <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {PHARES.map((ph, i) => {
+          const cas = casParSlug(ph.cas);
+          if (!cas) return null;
+          return (
+            <Reveal key={ph.cas} delay={i * 0.08} className="h-full">
+              <CartePhare cas={cas} avant={ph.avant} apres={ph.apres} />
+            </Reveal>
+          );
+        })}
+      </div>
     </Section>
   );
 }

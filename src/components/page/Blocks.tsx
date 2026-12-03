@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { BoutonDemande } from "../DemandeInfos";
 import { motion } from "framer-motion";
 import { Section, SectionHeading, Reveal } from "../ui/Section";
 import { Button, Chevrons } from "../ui/Button";
 import { Marquee } from "../ui/Marquee";
 import { ToFill, filled } from "./ToFill";
-import { CLIENT_LOGOS, PROCESS, TESTIMONIALS, TRUST_TITLE, type FaqItem } from "../../data/content";
+import { CLIENT_LOGOS, TESTIMONIALS, TRUST_TITLE, type FaqItem } from "../../data/content";
 
 /** Page claire (fond blanc) : enveloppe commune des pages. */
 export function LightPage({ children }: { children: React.ReactNode }) {
@@ -204,26 +205,6 @@ export function RulesSection({
   );
 }
 
-/** La méthode en 4 étapes (contenu de PROCESS). */
-export function MethodSection() {
-  return (
-    <Section className="bg-white">
-      <SectionHeading badge={PROCESS.badge} title={PROCESS.title} subtitle={PROCESS.subtitle} tone="light" />
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {PROCESS.steps.map((s, i) => (
-          <Reveal key={s.n} delay={(i % 4) * 0.08}>
-            <div className="h-full rounded-3xl border border-black/5 bg-[#f7f6fb] p-7">
-              <span className="font-display text-4xl font-semibold tracking-tight text-brand-600">{s.n}</span>
-              <h3 className="mt-3 font-display text-lg font-semibold tracking-tight">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.text}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
 /** 5 étoiles remplies au prorata de la note (ex. 4,8 → 96 %). */
 function Stars({ value, outOf = 5, className }: { value: number; outOf?: number; className?: string }) {
   const pct = Math.max(0, Math.min(100, (value / outOf) * 100));
@@ -351,9 +332,9 @@ export function TestimonialsSection({ headingAs }: { headingAs?: "h1" | "h2" } =
         )}
       </Reveal>
 
-      <div className="mt-12 grid gap-4 md:grid-cols-3">
+      <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {t.items.map((it, i) => (
-          <Reveal key={it.company} delay={(i % 3) * 0.08}>
+          <Reveal key={it.company} delay={(i % 4) * 0.08}>
             <figure className="flex h-full flex-col rounded-3xl border border-black/5 bg-white p-7">
               <Stars value={5} className="text-base" />
               <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-slate-700">“{it.quote}”</blockquote>
@@ -364,6 +345,24 @@ export function TestimonialsSection({ headingAs }: { headingAs?: "h1" | "h2" } =
                 </span>
                 {it.logo && <img src={it.logo} alt={it.company} className="h-8 max-w-[7rem] object-contain opacity-75 invert" />}
               </figcaption>
+              {(it.cas || it.source) && (
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                  {it.cas && (
+                    <Link
+                      to={`/portfolio/${it.cas}/`}
+                      state={{ retour: "/projets" }}
+                      className="font-display font-semibold text-[#0b0b0f] underline decoration-brand-600/40 decoration-2 underline-offset-4 transition-colors hover:decoration-brand-600"
+                    >
+                      Voir le projet
+                    </Link>
+                  )}
+                  {it.source && (
+                    <a href={it.source.url} target="_blank" rel="noopener noreferrer" className="text-slate-500 transition-colors hover:text-[#0b0b0f]">
+                      {it.source.label} ↗
+                    </a>
+                  )}
+                </div>
+              )}
             </figure>
           </Reveal>
         ))}

@@ -26,7 +26,7 @@ export const HERO = {
   badge: "Studio d'ingénierie IA · solutions sur-mesure",
   // Le titre est composé dans Hero.tsx (partie en dégradé).
   subtitle:
-    "NOESIS.AI conçoit, déploie et opère des agents IA, des automatisations et des produits digitaux taillés pour vos enjeux métier, de l'audit à la mise en production.",
+    "NoesisAI conçoit, déploie et opère des agents IA, des automatisations et des produits digitaux taillés pour vos enjeux métier, de l'audit à la mise en production.",
   primaryCta: "Échanger avec un expert",
   secondaryCta: "Voir nos réalisations",
   stats: [
@@ -173,7 +173,7 @@ export const ROI = {
 
 export const REALISATIONS = {
   badge: "Réalisations",
-  title: "Ce que nos clients ont transformé avec NOESIS AI",
+  title: "Ce que nos clients ont transformé avec NoesisAI",
   subtitle:
     "Découvrez comment nos clients ont automatisé leurs opérations et fiabilisé leur pilotage grâce à nos automatisations IA.",
   cases: [
@@ -256,6 +256,7 @@ export const TESTIMONIALS = {
       author: "Direction",
       company: "FastParts",
       logo: "/logos/clients/fastparts-w.png",
+      cas: "fastparts",
     },
     {
       quote:
@@ -263,6 +264,7 @@ export const TESTIMONIALS = {
       author: "Direction",
       company: "Muller and Comfort",
       logo: "/logos/clients/muller-w.png",
+      cas: "muller-and-comfort",
     },
     {
       quote:
@@ -270,8 +272,17 @@ export const TESTIMONIALS = {
       author: "Direction",
       company: "ŌDAS Conseil",
       logo: "/logos/clients/odas-conseil-w.png",
+      cas: "odas-conseil",
     },
-  ],
+    {
+      // Avis public, texte repris mot pour mot de Sortlist (29/11/2026).
+      quote: "Bonne communication, très à l'écoute et le travail réalisé et livré est de qualité.",
+      author: "Diane Ganzel",
+      company: "CCMN Etchart",
+      cas: "ccmn-etchart",
+      source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
+    },
+  ] as { quote: string; author: string; company: string; logo?: string; cas?: string; source?: { label: string; url: string } }[],
 };
 
 export const FAQ = {
@@ -286,7 +297,7 @@ export const FAQ = {
     },
     {
       q: "Combien de temps faut-il pour mettre en place une automatisation ?",
-      a: "Cela dépend de la complexité, mais un premier workflow utile est généralement livré en quelques semaines. Nous procédons par étapes pour générer un retour sur investissement visible dès les premiers mois.",
+      a: "Une première automatisation est généralement en service en 2 semaines. Un projet plus large avance ensuite par étapes, avec un retour sur investissement visible dès les premiers mois.",
     },
     {
       q: "Qu'est-ce qu'un agent vocal IA et que peut-il faire ?",
@@ -735,6 +746,25 @@ export const PROJETS = {
   ] as Project[],
 };
 
+/** Accueil : trois cas en « avant / après », la citation vient de TESTIMONIALS (champ `cas`). */
+export const PHARES: { cas: string; avant: string; apres: string }[] = [
+  {
+    cas: "muller-and-comfort",
+    avant: "Des devis copiés-collés entre fichiers Excel et PDF fournisseurs, pour trois marques.",
+    apres: "Un seul logiciel : devis dictés à la voix, prix, heures et marge réelle par chantier.",
+  },
+  {
+    cas: "odas-conseil",
+    avant: "Un grand fichier Excel et des CV envoyés à la main, cabinet par cabinet.",
+    apres: "Un CV déposé : l'application trouve les cabinets de la zone et prépare les envois.",
+  },
+  {
+    cas: "ccmn-etchart",
+    avant: "Factures, devis et notes de frais ressaisis à la main, et un suivi de chantier éparpillé.",
+    apres: "Factures et tickets lus automatiquement, devis générés en PDF, chantiers suivis au même endroit.",
+  },
+];
+
 // =============================================================
 //  Organisation multi-pages
 //  Laissez un texte vide ("") ou une liste vide ([]) : le bloc
@@ -957,6 +987,8 @@ export const HOME = {
   },
   team: { title: "", text: "", image: "" },
   projectsTitle: "Nos meilleurs projets",
+  /** Les 3 cas « avant / après » (PHARES), à la place de l'ancienne section méthode. */
+  phares: { badge: "Avant, après", title: "Ce qui a changé chez nos clients" },
 };
 
 // =============================================================
