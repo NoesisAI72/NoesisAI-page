@@ -32,11 +32,11 @@
 <meta property="og:title" content="Mémoire, CLAUDE.md, instructions : les 5 étages du contexte dans Claude">
 <meta property="og:description" content="La carte complète des 5 niveaux de contexte dans Claude : instructions de compte, instructions de projet, fichiers, CLAUDE.md et mémoire automatique. Qui écrit quoi, qui prime sur qui, où mettre chaque info.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 :root{
   /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
-  --accent-a:#21B6FF;
+  --accent-a:#7c3aed;
   --accent-b:#8B5CF6;
   --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
 
@@ -68,7 +68,7 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
 a{color:inherit}
 img{max-width:100%;display:block}
 
@@ -88,11 +88,11 @@ img{max-width:100%;display:block}
   content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
   width:760px;height:380px;max-width:120vw;
   background:radial-gradient(closed,ellipse);
-  background:radial-gradient(60% 60% at 50% 40%,rgba(33,182,255,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
   filter:blur(8px);pointer-events:none;z-index:0;
 }
 .head .wrap{position:relative;z-index:1}
-.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(33,182,255,.5)}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
 .doc-ico svg{width:24px;height:24px}
 .eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
 .head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
@@ -112,7 +112,7 @@ img{max-width:100%;display:block}
 .resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
 .lead{font-size:19px;color:var(--ink)!important}
 
-.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Space Grotesk';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
 
 .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
 .callout b{color:var(--ink)}
@@ -141,7 +141,7 @@ table.matrix td:first-child{color:var(--ink);font-weight:500}
 /* placeholder visuals */
 .ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
 .ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
-.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(33,182,255,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
 
 /* ---------- section heads ---------- */
 .sec{padding:64px 0}
@@ -190,11 +190,11 @@ table.matrix td:first-child{color:var(--ink);font-weight:500}
   var(--grad) border-box;border:1.5px solid transparent}
 .badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
 .price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
-.price .amt{font-family:'Space Grotesk';font-weight:700;font-size:40px}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
 .price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
 .price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
 
-.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(33,182,255,.55)}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
 .cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
 .cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
 .cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
@@ -236,7 +236,7 @@ body.gate-on #lead-gate{display:flex;opacity:1}
   box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
 body.gate-on .gate-card{transform:none}
 .gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
-  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(33,182,255,.5)}
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
 .gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
 .gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
 .gate-field{margin-bottom:12px}
@@ -251,7 +251,7 @@ body.gate-on .gate-card{transform:none}
 .gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
   border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
-  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(33,182,255,.55)}
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
 .gate-submit:hover{transform:translateY(-1px)}
 .gate-submit:disabled{opacity:.6;cursor:default;transform:none}
 .gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
@@ -294,6 +294,9 @@ body.gate-on .gate-card{transform:none}
 @media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
 @media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
 </style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
 <!-- seo:debut -->
 <meta property="og:url" content="https://noesisai.fr/ressources/5-etages-contexte-claude">
 <meta property="og:site_name" content="NoesisAI">
@@ -314,6 +317,7 @@ body.gate-on .gate-card{transform:none}
 <!-- TOP BAR -->
 <div class="topbar">
   <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
     <a href="/ressources" class="back">← Toutes les ressources</a>
   </div>
 </div>
@@ -345,45 +349,45 @@ body.gate-on .gate-card{transform:none}
     <figure class="reveal" style="margin:30px 0;padding:0">
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent">
       <svg viewBox="0 0 760 575" role="img" aria-label="Les 5 étages du contexte, du plus général au plus précis" style="box-sizing:border-box;width:100%;min-width:580px;height:auto;display:block;border:1px solid var(--line);border-radius:16px;background:var(--card);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-        <text x="380.0" y="46" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">Les 5 étages du contexte</text>
+        <text x="380.0" y="46" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">Les 5 étages du contexte</text>
         <text x="380.0" y="71" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">Ce que Claude lit au démarrage : du plus général au plus précis.</text>
         <circle cx="48" cy="132.0" r="16" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".7"/>
-        <text x="48" y="137.0" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="var(--accent-a)" text-anchor="middle">1</text>
+        <text x="48" y="137.0" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="var(--accent-a)" text-anchor="middle">1</text>
         <rect x="80" y="100" width="652" height="64" rx="12" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".6"/>
-        <text x="102" y="127" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="var(--ink)">Instructions de compte</text>
+        <text x="102" y="127" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="var(--ink)">Instructions de compte</text>
         <text x="102" y="147" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="400" fill="var(--ink-2)">Ton, format, ton rôle. Valables partout, tout le temps.</text>
         <rect x="584.0" y="121" width="140.0" height="23" rx="11.5" fill="var(--card)" stroke="var(--accent-a)" stroke-opacity=".45"/>
         <text x="654.0" y="136.5" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="500" fill="var(--ink-3)" text-anchor="middle">toutes conversations</text>
         <circle cx="48" cy="207.0" r="16" fill="var(--card-2)" stroke="var(--accent-b)" stroke-opacity=".7"/>
-        <text x="48" y="212.0" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="var(--accent-b)" text-anchor="middle">2</text>
+        <text x="48" y="212.0" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="var(--accent-b)" text-anchor="middle">2</text>
         <rect x="80" y="175" width="652" height="64" rx="12" fill="var(--card-2)" stroke="var(--accent-b)" stroke-opacity=".6"/>
-        <text x="102" y="202" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="var(--ink)">Instructions de projet</text>
+        <text x="102" y="202" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="var(--ink)">Instructions de projet</text>
         <text x="102" y="222" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="400" fill="var(--ink-2)">Le cadre propre à CE projet, à CE dossier.</text>
         <rect x="656.6" y="196" width="67.4" height="23" rx="11.5" fill="var(--card)" stroke="var(--accent-b)" stroke-opacity=".45"/>
         <text x="690.3" y="211.5" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="500" fill="var(--ink-3)" text-anchor="middle">ce projet</text>
         <circle cx="48" cy="282.0" r="16" fill="var(--card-2)" stroke="var(--cyan)" stroke-opacity=".7"/>
-        <text x="48" y="287.0" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="var(--cyan)" text-anchor="middle">3</text>
+        <text x="48" y="287.0" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="var(--cyan)" text-anchor="middle">3</text>
         <rect x="80" y="250" width="652" height="64" rx="12" fill="var(--card-2)" stroke="var(--cyan)" stroke-opacity=".6"/>
-        <text x="102" y="277" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="var(--ink)">Fichiers du projet</text>
+        <text x="102" y="277" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="var(--ink)">Fichiers du projet</text>
         <text x="102" y="297" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="400" fill="var(--ink-2)">De la matière première à consulter, pas des règles.</text>
         <rect x="669.8" y="271" width="54.199999999999996" height="23" rx="11.5" fill="var(--card)" stroke="var(--cyan)" stroke-opacity=".45"/>
         <text x="696.9" y="286.5" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="500" fill="var(--ink-3)" text-anchor="middle">matière</text>
         <circle cx="48" cy="357.0" r="16" fill="var(--card-2)" stroke="var(--green)" stroke-opacity=".7"/>
-        <text x="48" y="362.0" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="var(--green)" text-anchor="middle">4</text>
+        <text x="48" y="362.0" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="var(--green)" text-anchor="middle">4</text>
         <rect x="80" y="325" width="652" height="64" rx="12" fill="var(--card-2)" stroke="var(--green)" stroke-opacity=".6"/>
-        <text x="102" y="352" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="var(--ink)">CLAUDE.md</text>
+        <text x="102" y="352" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="var(--ink)">CLAUDE.md</text>
         <text x="102" y="372" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="400" fill="var(--ink-2)">Le briefing relu au lancement de chaque session.</text>
         <rect x="650.0" y="346" width="74.0" height="23" rx="11.5" fill="var(--card)" stroke="var(--green)" stroke-opacity=".45"/>
         <text x="687.0" y="361.5" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="500" fill="var(--ink-3)" text-anchor="middle">ce dossier</text>
         <circle cx="48" cy="432.0" r="16" fill="var(--card-2)" stroke="var(--ink-3)" stroke-opacity=".7"/>
-        <text x="48" y="437.0" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="var(--ink-3)" text-anchor="middle">5</text>
+        <text x="48" y="437.0" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="700" fill="var(--ink-3)" text-anchor="middle">5</text>
         <rect x="80" y="400" width="652" height="64" rx="12" fill="var(--card-2)" stroke="var(--ink-3)" stroke-opacity=".45" stroke-dasharray="6 5"/>
-        <text x="102" y="427" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="var(--ink)">Mémoire automatique</text>
+        <text x="102" y="427" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" font-weight="600" fill="var(--ink)">Mémoire automatique</text>
         <text x="102" y="447" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="400" fill="var(--ink-2)">Ce que Claude retient seul. Cloisonnée par projet.</text>
         <rect x="603.8" y="421" width="120.19999999999999" height="23" rx="11.5" fill="var(--card)" stroke="var(--ink-3)" stroke-opacity=".45"/>
         <text x="663.9" y="436.5" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="500" fill="var(--ink-3)" text-anchor="middle">écrite par Claude</text>
         <rect x="28" y="483" width="704" height="66" rx="13" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".55"/>
-        <text x="380.0" y="510" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Chaque étage ne porte que son contexte.</text>
+        <text x="380.0" y="510" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Chaque étage ne porte que son contexte.</text>
         <text x="380.0" y="531" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">Claude lit tout au démarrage · si deux consignes se contredisent, il peut en choisir une arbitrairement.</text>
       </svg>
       </div>
@@ -495,13 +499,13 @@ body.gate-on .gate-card{transform:none}
     <figure class="reveal" style="margin:30px 0;padding:0">
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent">
       <svg viewBox="0 0 760 468" role="img" aria-label="Ce qu'on met et ce qu'on ne met pas dans un CLAUDE.md" style="box-sizing:border-box;width:100%;min-width:580px;height:auto;display:block;border:1px solid var(--line);border-radius:16px;background:var(--card);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-        <text x="380.0" y="46" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">Le CLAUDE.md : court, précis, sans blabla</text>
+        <text x="380.0" y="46" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">Le CLAUDE.md : court, précis, sans blabla</text>
         <text x="380.0" y="71" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">Le fichier relu à chaque session. Moins il y en a, mieux il est suivi.</text>
         <rect x="28" y="96" width="350" height="258" rx="13" fill="var(--card-2)" stroke="var(--green)" stroke-opacity=".55"/>
         <rect x="392" y="96" width="340" height="258" rx="13" fill="var(--card-2)" stroke="var(--rose)" stroke-opacity=".55"/>
-        <text x="52" y="130" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">Ce qu'on met dedans</text>
+        <text x="52" y="130" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">Ce qu'on met dedans</text>
         <path d="M52 140 h160" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
-        <text x="416" y="130" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">Ce qu'on n'y met pas</text>
+        <text x="416" y="130" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">Ce qu'on n'y met pas</text>
         <path d="M416 140 h162" stroke="var(--rose)" stroke-width="2" stroke-linecap="round"/>
         <path d="M54 163 l4 4.5 l7.5 -9" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         <text x="76" y="168" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">Le contexte : de quoi parle le projet</text>
@@ -522,9 +526,9 @@ body.gate-on .gate-card{transform:none}
         <text x="456" y="307" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">des consignes baisse : c'est la recommandation</text>
         <text x="456" y="325" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">d'Anthropic elle-même.</text>
         <circle cx="434" cy="302" r="9" fill="none" stroke="var(--accent-a)" stroke-opacity=".6"/>
-        <text x="434" y="306.5" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent-a)" text-anchor="middle">!</text>
+        <text x="434" y="306.5" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent-a)" text-anchor="middle">!</text>
         <rect x="28" y="376" width="704" height="66" rx="13" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".55"/>
-        <text x="380.0" y="403" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">N'y mets que ce qui doit être vrai dès le départ.</text>
+        <text x="380.0" y="403" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">N'y mets que ce qui doit être vrai dès le départ.</text>
         <text x="380.0" y="424" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">Court + spécifique = suivi. Long + vague = dilué.</text>
       </svg>
       </div>
@@ -550,24 +554,24 @@ body.gate-on .gate-card{transform:none}
     <figure class="reveal" style="margin:30px 0;padding:0">
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent">
       <svg viewBox="0 0 760 478" role="img" aria-label="L'arborescence d'un projet et les règles de rangement" style="box-sizing:border-box;width:100%;min-width:580px;height:auto;display:block;border:1px solid var(--line);border-radius:16px;background:var(--card);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-        <text x="380.0" y="46" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">L'arborescence : là où tout se joue</text>
+        <text x="380.0" y="46" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">L'arborescence : là où tout se joue</text>
         <text x="380.0" y="71" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">Un dossier propre, entrées et sorties séparées.</text>
         <rect x="28" y="96" width="350" height="268" rx="13" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".55"/>
         <rect x="392" y="96" width="340" height="268" rx="13" fill="var(--card-2)" stroke="var(--accent-b)" stroke-opacity=".55"/>
-        <text x="52" y="130" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">L'arborescence</text>
+        <text x="52" y="130" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">L'arborescence</text>
         <path d="M52 140 h116" stroke="var(--accent-a)" stroke-width="2" stroke-linecap="round"/>
-        <text x="416" y="130" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">Les règles</text>
+        <text x="416" y="130" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">Les règles</text>
         <path d="M416 140 h82" stroke="var(--accent-b)" stroke-width="2" stroke-linecap="round"/>
-        <text x="56" y="166" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="600" fill="var(--ink)">Projet-Client/</text>
-        <text x="74" y="192" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="500" fill="var(--ink)">CLAUDE.md</text>
+        <text x="56" y="166" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="600" fill="var(--ink)">Projet-Client/</text>
+        <text x="74" y="192" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="500" fill="var(--ink)">CLAUDE.md</text>
         <text x="76" y="207" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="var(--ink-3)">instructions</text>
-        <text x="74" y="229" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="500" fill="var(--ink)">00-Contexte/</text>
+        <text x="74" y="229" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="500" fill="var(--ink)">00-Contexte/</text>
         <text x="76" y="244" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="var(--ink-3)">brief, besoin</text>
-        <text x="74" y="266" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="500" fill="var(--ink)">01-Sources/</text>
+        <text x="74" y="266" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="500" fill="var(--ink)">01-Sources/</text>
         <text x="76" y="281" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="var(--ink-3)">référence · lecture</text>
-        <text x="74" y="303" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="500" fill="var(--ink)">02-Livrables/</text>
+        <text x="74" y="303" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="500" fill="var(--ink)">02-Livrables/</text>
         <text x="76" y="318" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="var(--ink-3)">sorties · écriture</text>
-        <text x="74" y="340" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="500" fill="var(--ink)">03-Modeles/</text>
+        <text x="74" y="340" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="500" fill="var(--ink)">03-Modeles/</text>
         <text x="76" y="355" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" font-weight="400" fill="var(--ink-3)">gabarits, charte</text>
         <path d="M418 161 l4 4.5 l7.5 -9" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         <text x="440" y="166" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="400" fill="var(--ink-2)">Une seule version canonique par fichier</text>
@@ -580,7 +584,7 @@ body.gate-on .gate-card{transform:none}
         <text x="456" y="286" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">Le piège n°1 : trois versions du même fichier,</text>
         <text x="456" y="305" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">et Claude ne sait plus laquelle est la bonne.</text>
         <rect x="28" y="386" width="704" height="66" rx="13" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".55"/>
-        <text x="380.0" y="413" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Un dossier rangé, c'est un agent qui vise juste.</text>
+        <text x="380.0" y="413" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Un dossier rangé, c'est un agent qui vise juste.</text>
         <text x="380.0" y="434" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">Sources en lecture · livrables en écriture · une seule version par fichier.</text>
       </svg>
       </div>
@@ -591,7 +595,7 @@ body.gate-on .gate-card{transform:none}
     <figure class="reveal" style="margin:30px 0;padding:0">
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent">
       <svg viewBox="0 0 760 581" role="img" aria-label="Modèle de CLAUDE.md prêt à copier" style="box-sizing:border-box;width:100%;min-width:580px;height:auto;display:block;border:1px solid var(--line);border-radius:16px;background:var(--card);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-        <text x="380.0" y="46" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">Un CLAUDE.md prêt à copier</text>
+        <text x="380.0" y="46" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">Un CLAUDE.md prêt à copier</text>
         <text x="380.0" y="71" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">Un squelette générique : à adapter à chaque projet.</text>
         <rect x="28" y="96" width="704" height="371" rx="13" fill="var(--bg-soft)" stroke="var(--line)"/>
         <path d="M28 130 h704" stroke="var(--line)"/>
@@ -610,7 +614,7 @@ body.gate-on .gate-card{transform:none}
         <text x="50" y="434" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="500" fill="var(--accent-b)">## À éviter</text>
         <text x="50" y="453" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="400" fill="var(--ink-2)">- Ne pas inventer de chiffres ni de sources.</text>
         <rect x="28" y="489" width="704" height="66" rx="13" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".55"/>
-        <text x="380.0" y="516" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Copie-le, adapte les noms, et c'est parti.</text>
+        <text x="380.0" y="516" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Copie-le, adapte les noms, et c'est parti.</text>
         <text x="380.0" y="537" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">Même squelette à chaque fois : Contexte · Règles · Où sont les choses · À éviter.</text>
       </svg>
       </div>
@@ -621,13 +625,13 @@ body.gate-on .gate-card{transform:none}
     <figure class="reveal" style="margin:30px 0;padding:0">
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent">
       <svg viewBox="0 0 760 446" role="img" aria-label="Une demande molle contre une demande qui marche" style="box-sizing:border-box;width:100%;min-width:580px;height:auto;display:block;border:1px solid var(--line);border-radius:16px;background:var(--card);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-        <text x="380.0" y="46" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">Écrire la demande : le résultat, pas les étapes</text>
+        <text x="380.0" y="46" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">Écrire la demande : le résultat, pas les étapes</text>
         <text x="380.0" y="71" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">On décrit ce qu'on veut obtenir, mais on reste précis sur le livrable.</text>
         <rect x="28" y="96" width="350" height="236" rx="13" fill="var(--card-2)" stroke="var(--rose)" stroke-opacity=".55"/>
         <rect x="392" y="96" width="340" height="236" rx="13" fill="var(--card-2)" stroke="var(--green)" stroke-opacity=".55"/>
-        <text x="52" y="130" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">Demande molle</text>
+        <text x="52" y="130" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">Demande molle</text>
         <path d="M52 140 h114" stroke="var(--rose)" stroke-width="2" stroke-linecap="round"/>
-        <text x="416" y="130" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">Demande qui marche</text>
+        <text x="416" y="130" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)">Demande qui marche</text>
         <path d="M416 140 h156" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
         <rect x="52" y="154" width="302" height="44" rx="10" fill="var(--card)" stroke="var(--rose)" stroke-opacity=".4"/>
         <text x="203" y="181" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="400" fill="var(--ink-2)" text-anchor="middle">« Fais-moi un point sur le dossier. »</text>
@@ -648,7 +652,7 @@ body.gate-on .gate-card{transform:none}
         <path d="M418 297 l4 4.5 l7.5 -9" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         <text x="440" y="302" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">Chemin et nom de sortie imposés</text>
         <rect x="28" y="354" width="704" height="66" rx="13" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".55"/>
-        <text x="380.0" y="381" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Brief-le comme un collègue qui débarque.</text>
+        <text x="380.0" y="381" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Brief-le comme un collègue qui débarque.</text>
         <text x="380.0" y="402" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">Le résultat attendu · le format · les chemins d'entrée et de sortie.</text>
       </svg>
       </div>
@@ -659,39 +663,39 @@ body.gate-on .gate-card{transform:none}
     <figure class="reveal" style="margin:30px 0;padding:0">
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent">
       <svg viewBox="0 0 760 586" role="img" aria-label="Les sept étapes pour monter un projet" style="box-sizing:border-box;width:100%;min-width:580px;height:auto;display:block;border:1px solid var(--line);border-radius:16px;background:var(--card);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-        <text x="380.0" y="46" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">Monter un projet propre, de A à Z</text>
+        <text x="380.0" y="46" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle">Monter un projet propre, de A à Z</text>
         <text x="380.0" y="71" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">Sept étapes : de la création à la première tâche déléguée.</text>
         <path d="M60 112 V 436" stroke="var(--line)" stroke-width="2"/>
         <circle cx="60" cy="112" r="15" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".6"/>
-        <text x="60" y="117" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">1</text>
-        <text x="92" y="111" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Choisir le point de départ</text>
+        <text x="60" y="117" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">1</text>
+        <text x="92" y="111" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Choisir le point de départ</text>
         <text x="92" y="130" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">Dossier existant, projet importé, ou espace vierge.</text>
         <circle cx="60" cy="166" r="15" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".6"/>
-        <text x="60" y="171" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">2</text>
-        <text x="92" y="165" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Nommer et placer le projet</text>
+        <text x="60" y="171" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">2</text>
+        <text x="92" y="165" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Nommer et placer le projet</text>
         <text x="92" y="184" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">Un nom clair, et un emplacement stable sur le disque.</text>
         <circle cx="60" cy="220" r="15" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".6"/>
-        <text x="60" y="225" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">3</text>
-        <text x="92" y="219" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Ranger l'arborescence</text>
+        <text x="60" y="225" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">3</text>
+        <text x="92" y="219" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Ranger l'arborescence</text>
         <text x="92" y="238" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">Séparer les sources (lecture) des livrables (écriture).</text>
         <circle cx="60" cy="274" r="15" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".6"/>
-        <text x="60" y="279" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">4</text>
-        <text x="92" y="273" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Écrire le CLAUDE.md</text>
+        <text x="60" y="279" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">4</text>
+        <text x="92" y="273" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Écrire le CLAUDE.md</text>
         <text x="92" y="292" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">Court et précis : les règles, les chemins, le ton.</text>
         <circle cx="60" cy="328" r="15" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".6"/>
-        <text x="60" y="333" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">5</text>
-        <text x="92" y="327" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Remplir instructions et contexte</text>
+        <text x="60" y="333" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">5</text>
+        <text x="92" y="327" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Remplir instructions et contexte</text>
         <text x="92" y="346" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">Lier le dossier, ajouter les références utiles.</text>
         <circle cx="60" cy="382" r="15" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".6"/>
-        <text x="60" y="387" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">6</text>
-        <text x="92" y="381" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Amorcer la mémoire, « jour 1 »</text>
+        <text x="60" y="387" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">6</text>
+        <text x="92" y="381" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Amorcer la mémoire, « jour 1 »</text>
         <text x="92" y="400" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">« Lis tout, résume, et dis-moi les règles que tu vas suivre. »</text>
         <circle cx="60" cy="436" r="15" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".6"/>
-        <text x="60" y="441" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">7</text>
-        <text x="92" y="435" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Tester une vraie tâche, puis planifier</text>
+        <text x="60" y="441" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-a)" text-anchor="middle">7</text>
+        <text x="92" y="435" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Tester une vraie tâche, puis planifier</text>
         <text x="92" y="454" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-2)">Jamais l'inverse : on automatise en dernier.</text>
         <rect x="28" y="494" width="704" height="66" rx="13" fill="var(--card-2)" stroke="var(--accent-a)" stroke-opacity=".55"/>
-        <text x="380.0" y="521" font-family="'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Configurer, tester, puis automatiser.</text>
+        <text x="380.0" y="521" font-family="'Poppins','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Configurer, tester, puis automatiser.</text>
         <text x="380.0" y="542" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12.5" font-weight="400" fill="var(--ink-3)" text-anchor="middle">L'étape 6 est ce qui fait qu'un projet démarre bon plutôt que bancal.</text>
       </svg>
       </div>

@@ -32,11 +32,11 @@
 <meta property="og:title" content="obscura : le scraper qui passe sous le radar">
 <meta property="og:description" content="Le guide complet pour installer obscura, le navigateur headless Rust léger et discret : install, premières commandes, mode stealth, branchement MCP sur Claude, et le framework scraping propre de NoesisAI.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 :root{
   /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
-  --accent-a:#21B6FF;
+  --accent-a:#7c3aed;
   --accent-b:#8B5CF6;
   --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
 
@@ -68,7 +68,7 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
 a{color:inherit}
 img{max-width:100%;display:block}
 
@@ -88,11 +88,11 @@ img{max-width:100%;display:block}
   content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
   width:760px;height:380px;max-width:120vw;
   background:radial-gradient(closed,ellipse);
-  background:radial-gradient(60% 60% at 50% 40%,rgba(33,182,255,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
   filter:blur(8px);pointer-events:none;z-index:0;
 }
 .head .wrap{position:relative;z-index:1}
-.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(33,182,255,.5)}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
 .doc-ico svg{width:24px;height:24px}
 .eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
 .head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
@@ -112,7 +112,7 @@ img{max-width:100%;display:block}
 .resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
 .lead{font-size:19px;color:var(--ink)!important}
 
-.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Space Grotesk';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
 
 .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
 .callout b{color:var(--ink)}
@@ -141,7 +141,7 @@ table.matrix td:first-child{color:var(--ink);font-weight:500}
 /* placeholder visuals */
 .ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
 .ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
-.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(33,182,255,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
 
 /* ---------- section heads ---------- */
 .sec{padding:64px 0}
@@ -190,11 +190,11 @@ table.matrix td:first-child{color:var(--ink);font-weight:500}
   var(--grad) border-box;border:1.5px solid transparent}
 .badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
 .price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
-.price .amt{font-family:'Space Grotesk';font-weight:700;font-size:40px}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
 .price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
 .price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
 
-.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(33,182,255,.55)}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
 .cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
 .cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
 .cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
@@ -243,7 +243,7 @@ body.gate-on #lead-gate{display:flex;opacity:1}
   box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
 body.gate-on .gate-card{transform:none}
 .gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
-  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(33,182,255,.5)}
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
 .gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
 .gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
 .gate-field{margin-bottom:12px}
@@ -258,13 +258,16 @@ body.gate-on .gate-card{transform:none}
 .gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
   border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
-  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(33,182,255,.55)}
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
 .gate-submit:hover{transform:translateY(-1px)}
 .gate-submit:disabled{opacity:.6;cursor:default;transform:none}
 .gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
 .gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
 @media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
 </style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
 <!-- seo:debut -->
 <meta property="og:url" content="https://noesisai.fr/ressources/obscura-scraper">
 <meta property="og:site_name" content="NoesisAI">
@@ -285,6 +288,7 @@ body.gate-on .gate-card{transform:none}
 <!-- TOP BAR -->
 <div class="topbar">
   <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
     <a href="/ressources" class="back">← Toutes les ressources</a>
   </div>
 </div>
@@ -336,19 +340,19 @@ body.gate-on .gate-card{transform:none}
 <p class="reveal"><strong>Le binaire (la voie la plus simple).</strong> Tu télécharges l'archive de ton système, tu la décompresses, c'est prêt. Exemple Linux x86_64 :</p>
 
 <div class="callout reveal"><b>Installation binaire :</b>
-<code style="display:block;margin-top:8px;padding:10px 12px;background:rgba(0,0,0,.25);border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--ink)">curl -LO https://github.com/h4ckf0r0day/obscura/releases/latest/download/obscura-x86_64-linux.tar.gz
+<code style="display:block;margin-top:8px;padding:10px 12px;background:#f1eff8;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--ink)">curl -LO https://github.com/h4ckf0r0day/obscura/releases/latest/download/obscura-x86_64-linux.tar.gz
 tar xzf obscura-x86_64-linux.tar.gz
 ./obscura fetch https://example.com --eval "document.title"</code></div>
 
-<p class="reveal">Autres cibles : <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">obscura-aarch64-linux</code> (ARM), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">obscura-aarch64-macos</code> (Apple Silicon), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">obscura-x86_64-macos</code> (Intel), le <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">.zip</code> sur Windows, ou <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">yay -S obscura-browser</code> sur Arch. Pour un VPS propre, l'image Docker fait ~57 Mo : <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">docker run -d -p 127.0.0.1:9222:9222 h4ckf0r0day/obscura</code>.</p>
+<p class="reveal">Autres cibles : <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">obscura-aarch64-linux</code> (ARM), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">obscura-aarch64-macos</code> (Apple Silicon), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">obscura-x86_64-macos</code> (Intel), le <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">.zip</code> sur Windows, ou <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">yay -S obscura-browser</code> sur Arch. Pour un VPS propre, l'image Docker fait ~57 Mo : <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">docker run -d -p 127.0.0.1:9222:9222 h4ckf0r0day/obscura</code>.</p>
 
-<div class="callout warn reveal"><b>Deux pièges Linux à éviter :</b> (1) l'archive contient <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">obscura</code> ET <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">obscura-worker</code>, garde-les dans le même dossier, sinon la commande parallèle <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">scrape</code> ne marche pas. (2) Les builds ciblent Ubuntu 22.04 (glibc 2.35+) : sur un vieux serveur LTS, mets à jour ou passe par Docker.</div>
+<div class="callout warn reveal"><b>Deux pièges Linux à éviter :</b> (1) l'archive contient <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">obscura</code> ET <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">obscura-worker</code>, garde-les dans le même dossier, sinon la commande parallèle <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">scrape</code> ne marche pas. (2) Les builds ciblent Ubuntu 22.04 (glibc 2.35+) : sur un vieux serveur LTS, mets à jour ou passe par Docker.</div>
 
 <h2 class="reveal"><span class="numtag">3</span>Tes premières commandes</h2>
-<p class="reveal"><strong>Récupérer une page.</strong> Trois commandes à connaître : <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">fetch</code> (une page), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">scrape</code> (plusieurs en parallèle), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">serve</code> (serveur pour Puppeteer/Playwright).</p>
+<p class="reveal"><strong>Récupérer une page.</strong> Trois commandes à connaître : <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">fetch</code> (une page), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">scrape</code> (plusieurs en parallèle), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">serve</code> (serveur pour Puppeteer/Playwright).</p>
 
 <div class="callout reveal"><b>fetch, extraire d'une page :</b>
-<code style="display:block;margin-top:8px;padding:10px 12px;background:rgba(0,0,0,.25);border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--ink)"># le titre
+<code style="display:block;margin-top:8px;padding:10px 12px;background:#f1eff8;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--ink)"># le titre
 obscura fetch https://example.com --eval "document.title"
 
 # tous les liens
@@ -360,14 +364,14 @@ obscura fetch https://news.ycombinator.com --dump html
 # la page en Markdown (parfait pour nourrir un LLM)
 obscura fetch https://example.com --dump markdown</code></div>
 
-<p class="reveal">Le flag <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">--dump</code> accepte <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">html</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">text</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">links</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">markdown</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">assets</code> ou <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">original</code>.</p>
+<p class="reveal">Le flag <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">--dump</code> accepte <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">html</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">text</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">links</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">markdown</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">assets</code> ou <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">original</code>.</p>
 
-<div class="callout win reveal"><b>Insight :</b> <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">--dump markdown</code> est ton meilleur ami si la donnée part ensuite dans Claude : un texte structuré et léger au lieu d'un HTML illisible et coûteux en tokens.</div>
+<div class="callout win reveal"><b>Insight :</b> <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">--dump markdown</code> est ton meilleur ami si la donnée part ensuite dans Claude : un texte structuré et léger au lieu d'un HTML illisible et coûteux en tokens.</div>
 
-<p class="reveal"><strong>Contenu dynamique.</strong> Si la page charge son contenu après coup, attends-le : <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">--wait-until networkidle0</code> (réseau calme), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">--selector ".price"</code> (un élément précis), ou <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">--timeout 10</code> (borner une page lente).</p>
+<p class="reveal"><strong>Contenu dynamique.</strong> Si la page charge son contenu après coup, attends-le : <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">--wait-until networkidle0</code> (réseau calme), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">--selector ".price"</code> (un élément précis), ou <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">--timeout 10</code> (borner une page lente).</p>
 
 <div class="callout reveal"><b>scrape, plusieurs URLs en parallèle :</b>
-<code style="display:block;margin-top:8px;padding:10px 12px;background:rgba(0,0,0,.25);border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--ink)">obscura scrape url1 url2 url3 \
+<code style="display:block;margin-top:8px;padding:10px 12px;background:#f1eff8;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--ink)">obscura scrape url1 url2 url3 \
   --concurrency 25 \
   --eval "document.querySelector('h1').textContent" \
   --format json</code></div>
@@ -375,24 +379,24 @@ obscura fetch https://example.com --dump markdown</code></div>
 <div class="callout warn reveal"><b>Attention au volume :</b> monter la concurrence trop haut, c'est le meilleur moyen de se faire repérer et bloquer. Commence bas (5-10), observe le taux d'échec, augmente progressivement.</div>
 
 <h2 class="reveal"><span class="numtag">4</span>Mode discret : scraper sans se faire bloquer</h2>
-<p class="reveal"><strong>L'argument phare.</strong> Beaucoup de sites détectent les bots via des signaux : empreinte du navigateur, drapeau <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">webdriver</code>, propriétés internes suspectes. Le mode stealth masque tout ça. Tu l'actives avec <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">--stealth</code> :</p>
+<p class="reveal"><strong>L'argument phare.</strong> Beaucoup de sites détectent les bots via des signaux : empreinte du navigateur, drapeau <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">webdriver</code>, propriétés internes suspectes. Le mode stealth masque tout ça. Tu l'actives avec <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">--stealth</code> :</p>
 
 <div class="callout reveal"><b>Activer le stealth :</b>
-<code style="display:block;margin-top:8px;padding:10px 12px;background:rgba(0,0,0,.25);border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--ink)"># au lancement du serveur
+<code style="display:block;margin-top:8px;padding:10px 12px;background:#f1eff8;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--ink)"># au lancement du serveur
 obscura serve --port 9222 --stealth
 
 # ou directement sur un fetch
 obscura fetch https://example.com --stealth</code></div>
 
-<p class="reveal"><strong>Ce qu'il fait (d'après le repo).</strong> Anti-empreinte : randomisation par session du GPU, écran, canvas, audio, batterie. Faux signaux réalistes : <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">userAgentData</code> qui imite Chrome 145, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">webdriver</code> masqué, événements « de confiance ». Blocage automatique de 3 520 domaines d'analytics, pub et fingerprinting.</p>
+<p class="reveal"><strong>Ce qu'il fait (d'après le repo).</strong> Anti-empreinte : randomisation par session du GPU, écran, canvas, audio, batterie. Faux signaux réalistes : <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">userAgentData</code> qui imite Chrome 145, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">webdriver</code> masqué, événements « de confiance ». Blocage automatique de 3 520 domaines d'analytics, pub et fingerprinting.</p>
 
-<div class="callout warn reveal"><b>Le cadre, avant tout :</b> contourner les protections anti-bot d'un site touche à ses conditions d'utilisation, et si tu collectes des données personnelles, au RGPD. Ce n'est pas théorique pour une activité B2B francophone. obscura inclut un flag <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">--obey-robots</code> pour respecter le <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">robots.txt</code> : utilise-le quand tu n'as pas de raison explicite de t'en passer. Le « discret » sert à ne pas se faire jeter par des protections trop agressives, pas à aspirer n'importe quoi.</div>
+<div class="callout warn reveal"><b>Le cadre, avant tout :</b> contourner les protections anti-bot d'un site touche à ses conditions d'utilisation, et si tu collectes des données personnelles, au RGPD. Ce n'est pas théorique pour une activité B2B francophone. obscura inclut un flag <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">--obey-robots</code> pour respecter le <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">robots.txt</code> : utilise-le quand tu n'as pas de raison explicite de t'en passer. Le « discret » sert à ne pas se faire jeter par des protections trop agressives, pas à aspirer n'importe quoi.</div>
 
 <h2 class="reveal"><span class="numtag">5</span>Brancher obscura sur Claude</h2>
 <p class="reveal"><strong>C'est là que ça devient intéressant.</strong> obscura embarque un serveur MCP (Model Context Protocol) qui donne à un agent IA de vrais outils de navigation. C'est la voie la plus directe pour que Claude navigue et scrape lui-même.</p>
 
 <div class="callout reveal"><b>Lancer le serveur MCP + config Claude Desktop :</b>
-<code style="display:block;margin-top:8px;padding:10px 12px;background:rgba(0,0,0,.25);border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--ink)"># mode stdio (Claude Desktop)
+<code style="display:block;margin-top:8px;padding:10px 12px;background:#f1eff8;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--ink)"># mode stdio (Claude Desktop)
 obscura mcp
 
 # config à ajouter dans Claude Desktop
@@ -405,9 +409,9 @@ obscura mcp
   }
 }</code></div>
 
-<p class="reveal">Une fois branché, Claude dispose d'outils comme <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">browser_navigate</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">browser_snapshot</code> (URL + titre + texte), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">browser_click</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">browser_fill</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">browser_evaluate</code>. En clair : il ouvre une page, lit son contenu, clique, remplit un formulaire, et te ramène le résultat.</p>
+<p class="reveal">Une fois branché, Claude dispose d'outils comme <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">browser_navigate</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">browser_snapshot</code> (URL + titre + texte), <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">browser_click</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">browser_fill</code>, <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">browser_evaluate</code>. En clair : il ouvre une page, lit son contenu, clique, remplit un formulaire, et te ramène le résultat.</p>
 
-<div class="callout win reveal"><b>Drop-in replacement :</b> obscura parle aussi le Chrome DevTools Protocol. Si tu as déjà du code Puppeteer ou Playwright, lance <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">obscura serve --port 9222</code> et pointe ton script vers obscura au lieu de Chrome. Tu gardes ta logique et tes sélecteurs, tu gagnes en légèreté et en discrétion.</div>
+<div class="callout win reveal"><b>Drop-in replacement :</b> obscura parle aussi le Chrome DevTools Protocol. Si tu as déjà du code Puppeteer ou Playwright, lance <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">obscura serve --port 9222</code> et pointe ton script vers obscura au lieu de Chrome. Tu gardes ta logique et tes sélecteurs, tu gagnes en légèreté et en discrétion.</div>
 
 <h2 class="reveal"><span class="numtag">6</span>Le framework « scraping propre » NoesisAI</h2>
 <p class="reveal"><strong>Décider du niveau d'agressivité.</strong> Tout dépend de la cible. Cette matrice te dit quoi activer.</p>
@@ -416,14 +420,14 @@ obscura mcp
   <thead><tr><th>Situation</th><th>Stealth</th><th>Proxy</th><th>robots.txt</th></tr></thead>
   <tbody>
     <tr><td>Ton propre site / ton API</td><td>Non</td><td>Non</td><td>-</td></tr>
-    <tr><td>Données publiques, faible volume</td><td>Non</td><td>Non</td><td>Oui (<code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:rgba(0,0,0,.2);padding:1px 5px;border-radius:4px">--obey-robots</code>)</td></tr>
+    <tr><td>Données publiques, faible volume</td><td>Non</td><td>Non</td><td>Oui (<code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#f1eff8;padding:1px 5px;border-radius:4px">--obey-robots</code>)</td></tr>
     <tr><td>Anti-bot léger, volume modéré</td><td>Oui</td><td>Optionnel</td><td>À évaluer</td></tr>
     <tr><td>Gros volume, IP à faire tourner</td><td>Oui</td><td>Oui (résidentiel)</td><td>À évaluer</td></tr>
     <tr><td>Données nominatives</td><td><span class="star">RGPD d'abord</span></td><td>-</td><td>Oui</td></tr>
   </tbody>
 </table>
 
-<p class="reveal"><strong>Le pipeline en 5 étapes.</strong> 1 · <strong>Cadrer</strong> la cible et la légalité (CGU du site, RGPD si données perso, robots.txt). 2 · <strong>Tester en single</strong> avec <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">obscura fetch</code> sur 2-3 URLs. 3 · <strong>Passer en parallèle</strong> avec <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">scrape --concurrency</code>, en montant progressivement. 4 · <strong>Brancher la sortie</strong> : le JSON part dans un orchestrateur (N8N), puis vers une base ou un CRM (Supabase, HubSpot). 5 · <strong>Superviser</strong> : taux d'échec, pages vides, rotation de proxy si tu te fais bloquer.</p>
+<p class="reveal"><strong>Le pipeline en 5 étapes.</strong> 1 · <strong>Cadrer</strong> la cible et la légalité (CGU du site, RGPD si données perso, robots.txt). 2 · <strong>Tester en single</strong> avec <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">obscura fetch</code> sur 2-3 URLs. 3 · <strong>Passer en parallèle</strong> avec <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1eff8;padding:1px 6px;border-radius:4px">scrape --concurrency</code>, en montant progressivement. 4 · <strong>Brancher la sortie</strong> : le JSON part dans un orchestrateur (N8N), puis vers une base ou un CRM (Supabase, HubSpot). 5 · <strong>Superviser</strong> : taux d'échec, pages vides, rotation de proxy si tu te fais bloquer.</p>
 
 <div class="callout reveal"><b>Cas d'usage NoesisAI :</b> c'est exactement la forme de nos pipelines de prospection, un étage de collecte (Lobstr/Apify, ou un moteur comme obscura), un orchestrateur N8N au milieu, Claude pour structurer et qualifier la donnée, un CRM au bout. obscura remplace ou complète l'étage de collecte quand on a besoin de rendu JavaScript et de discrétion sans payer une API de scraping au volume.</div>
 
