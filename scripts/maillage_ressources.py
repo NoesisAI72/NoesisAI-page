@@ -18,7 +18,7 @@ CLUSTERS = {
                   "panorama-2026-outils-ia", "carte-claude-2026", "briques-claude-2026", "chatgpt-ecosysteme-2026",
                   "20-outils-implementation-ia"],
     "metier": ["claude-de-ton-metier", "outil-metier-claude", "5-briques-claude-metier", "suite-bureautique-claude", "claude-excel-powerpoint", "claude-meetings",
-               "claude-google-workspace", "claude-microsoft-365", "claude-crm", "tour-de-controle-pennylane", "compte-rendu-reunion-claude",
+               "claude-google-workspace", "claude-microsoft-365", "crm-gratuit-twenty", "claude-crm", "tour-de-controle-pennylane", "compte-rendu-reunion-claude",
                "claude-balance-comptable", "paperasse-claude", "claude-legifrance", "effacer-donnees-google-claude", "analyse-cctp-claude",
                "btp-metre-devis-appel-offres", "tri-cv-claude-cowork", "agent-immo-claude", "agent-finances-finary",
                "claude-logiciels-sans-api", "sources-branchees-claude", "markitdown", "skills-claude-pme", "claude-gestion-de-projet",

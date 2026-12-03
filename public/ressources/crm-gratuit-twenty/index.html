@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/crm-gratuit-twenty">
+<title>Un CRM IA gratuit, branché sur tout : le guide Twenty - NoesisAI</title>
+<meta name="description" content="Twenty, le CRM open source gratuit : son vrai coût, son IA, 17 branchements (Gmail, WhatsApp, Shopify, Pennylane, Claude…) et la mise en place en 8 étapes.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Un CRM IA gratuit, branché sur tout : le guide Twenty en 8 étapes">
+<meta property="og:description" content="Twenty, le CRM open source gratuit : son vrai coût, son IA, 17 branchements (Gmail, WhatsApp, Shopify, Pennylane, Claude…) et la mise en place en 8 étapes.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#21B6FF;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(33,182,255,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(33,182,255,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Space Grotesk';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(33,182,255,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Space Grotesk';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(33,182,255,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(33,182,255,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(33,182,255,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/crm-gratuit-twenty">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/crm-gratuit-twenty.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un CRM IA gratuit, branché sur tout : le guide Twenty">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Un CRM IA gratuit, branché sur tout : le guide Twenty">
+<meta name="twitter:description" content="Twenty, le CRM open source gratuit : son vrai coût, son IA, 17 branchements (Gmail, WhatsApp, Shopify, Pennylane, Claude…) et la mise en place en 8 étapes.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/crm-gratuit-twenty.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://noesisai.fr/ressources/crm-gratuit-twenty#article", "headline": "Un CRM IA gratuit, branché sur tout : le guide Twenty", "description": "Twenty, le CRM open source gratuit : son vrai coût, son IA, 17 branchements (Gmail, WhatsApp, Shopify, Pennylane, Claude…) et la mise en place en 8 étapes.", "image": "https://noesisai.fr/ressources/og/crm-gratuit-twenty.jpg", "url": "https://noesisai.fr/ressources/crm-gratuit-twenty", "mainEntityOfPage": "https://noesisai.fr/ressources/crm-gratuit-twenty", "inLanguage": "fr-FR", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "Ugo Sartini", "url": "https://noesisai.fr/a-propos", "sameAs": ["https://www.linkedin.com/in/ugo-sartini-automatisation-ia/", "https://www.instagram.com/ugoia2025/"]}, "publisher": {"@type": "Organization", "name": "NoesisAI", "url": "https://noesisai.fr/", "logo": {"@type": "ImageObject", "url": "https://noesisai.fr/logos/noesis-mark.png", "width": 350, "height": 350}}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noesisai.fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://noesisai.fr/ressources"}, {"@type": "ListItem", "position": 3, "name": "Un CRM IA gratuit, branché sur tout : le guide Twenty", "item": "https://noesisai.fr/ressources/crm-gratuit-twenty"}]}]}</script>
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Un CRM IA gratuit, branché sur tout : le guide Twenty</h1>
+    <p class="sub">Twenty, le CRM open source : ce qu'il coûte vraiment, ce que fait son IA, 17 branchements outil par outil, et la mise en place en 8 étapes, reprise d'une vraie installation chez un e-commerçant.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource (scoping local) --- */
+      main.resource .wrap p a,main.resource .callout a,main.resource td a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2{scroll-margin-top:24px}
+      .resource .plus{font-size:14.5px;line-height:1.65}
+      .resource p.credit{font-size:13.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.55}
+      .resource p.tcap{font-size:13px;color:var(--ink-3);margin:-12px 0 20px;line-height:1.5}
+      .som{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+      .som>a{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.3;text-decoration:none;transition:border-color .15s}
+      .som>a:hover{border-color:var(--ink-3)}
+      .som b{flex:0 0 30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:14px}
+      .som small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:2px}
+      .partie{margin:58px 0 -6px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;scroll-margin-top:24px}
+      .partie span{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:var(--accent-a)}
+      .phase{margin:40px 0 -10px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+      .etapes{display:grid;gap:10px;margin:18px 0}
+      .etape{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px}
+      .etape-n{width:32px;height:32px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--ink)}
+      .resource .etape h3{margin:4px 0 3px;font-size:16.5px}
+      .resource .etape p{margin:0;font-size:15px;line-height:1.6;min-width:0}
+      .flux{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+      .flux-col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 13px 12px;position:relative}
+      .flux-col.coeur{border-color:rgba(33,182,255,.55);box-shadow:0 0 0 1px rgba(33,182,255,.18),0 18px 40px -26px rgba(33,182,255,.6)}
+      .flux-col:not(:last-child)::after{content:"";position:absolute;right:-10px;top:50%;width:7px;height:7px;border-top:2px solid var(--ink-3);border-right:2px solid var(--ink-3);transform:translate(0,-50%) rotate(45deg);z-index:1}
+      .flux-t{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-a);margin-bottom:9px}
+      .flux-col.coeur .flux-t{color:var(--ink)}
+      .flux-col ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+      .resource .flux-col li{font-size:13.5px;line-height:1.35;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line-soft);border-radius:8px;padding:6px 9px;margin:0}
+      .resource .flux-col li::before{display:none}
+      .resource p.flux-cap{font-size:13.5px;color:var(--ink-3);margin:8px 0 20px;line-height:1.5}
+      .fonctions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+      .fonction{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+      .resource .fonction h3{margin:0 0 4px;font-size:16px}
+      .resource .fonction p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+      .pipe{display:flex;flex-wrap:wrap;align-items:center;gap:7px 4px;margin:18px 0 12px}
+      .pipe span{font-size:13.5px;font-weight:600;color:var(--ink);background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+      .pipe i{font-style:normal;color:var(--ink-3);font-size:14px;padding:0 2px}
+      .pipe span.ia{border-color:rgba(251,191,36,.55);color:#FCD34D;background:rgba(251,191,36,.08)}
+      .pipe span.ok{border-color:rgba(52,211,153,.5);color:var(--green);margin-right:4px}
+      .pipe span.ko{color:var(--ink-3)}
+      .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+      .chips span{font-size:13.5px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 11px}
+      .chips.champs span{color:var(--ink)}
+      .chips.champs span small{color:var(--ink-3);font-size:12.5px;margin-left:5px}
+      table.matrix tr.cat td{color:var(--accent-a);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-top:18px;border-bottom:1px solid var(--line)}
+      table.cout td:nth-child(3){color:var(--ink)}
+      table.cout td,table.inventaire td,table.branch td,table.limites td{vertical-align:top}
+      table.branch td:first-child{white-space:nowrap;color:var(--ink);font-weight:600}
+      table.branch td:nth-child(3){font-size:13.5px}
+      table.limites td{width:50%}
+      .ok{color:var(--green);font-weight:600}
+      .prompt{background:#0a0f1e;border:1px solid var(--line);border-radius:13px;margin:12px 0 20px;overflow:hidden;box-shadow:0 18px 44px -30px rgba(0,0,0,.85)}
+      .prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;background:var(--card-2);border-bottom:1px solid var(--line-soft)}
+      .prompt-tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .prompt-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--grad)}
+      .prompt .copy{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;transition:color .15s,border-color .15s,background .15s;white-space:nowrap}
+      .prompt .copy:hover{color:var(--ink);border-color:var(--ink-3)}
+      .prompt .copy.done{color:var(--green);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.10)}
+      .prompt pre{margin:0;padding:16px 16px 18px;font-family:ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace;font-size:13.5px;line-height:1.62;color:#d8dff0;white-space:pre-wrap;overflow-wrap:anywhere}
+      @media(max-width:760px){
+        .flux{grid-template-columns:1fr 1fr}
+        .flux-col:nth-child(2)::after{display:none}
+      }
+      @media(max-width:600px){
+        .som,.fonctions{grid-template-columns:1fr;gap:8px}
+        .flux{grid-template-columns:1fr;gap:10px}
+        .flux-col::after{display:none}
+        table.cout,table.cout tbody,table.cout tr,table.inventaire,table.inventaire tbody,table.inventaire tr,
+        table.branch,table.branch tbody,table.branch tr,table.limites,table.limites tbody,table.limites tr{display:block;width:auto}
+        table.cout thead,table.inventaire thead,table.branch thead,table.limites thead{display:none}
+        table.cout tr,table.inventaire tr,table.branch tr,table.limites tr{padding:12px 0;border-bottom:1px solid var(--line-soft)}
+        .resource table.cout td,.resource table.inventaire td,.resource table.branch td,.resource table.limites td{display:block;width:auto;border:0;padding:0;white-space:normal}
+        table.cout td:first-child,table.inventaire td:first-child,table.branch td:first-child,table.limites td:first-child{color:var(--ink);font-weight:600}
+        table.cout td+td,table.inventaire td+td,table.branch td+td,table.limites td+td{margin-top:6px}
+        table.cout td+td::before,table.inventaire td+td::before,table.branch td+td::before,table.limites td+td::before{content:attr(data-l) " : ";color:var(--ink-3);font-size:12.5px}
+        table.matrix tr.cat{padding:18px 0 2px;border-bottom:0}
+        .resource table.matrix tr.cat td{padding:0;border:0}
+      }
+    </style>
+    <p class="lead reveal">Les gros CRM se paient au siège et au mois. Twenty, lui, est un CRM open source : 0 € de licence, installé sur ton propre serveur, façonné à ton métier, avec de l'IA dedans. Et comme il s'ouvre aux autres logiciels, tu le branches sur à peu près tout.</p>
+    <p class="reveal">Cette page reprend la méthode suivie pour l'installer chez un e-commerçant : plusieurs boutiques en ligne, un site, des publicités Meta, une marketplace et des boîtes mail, qui remontent toutes dans le même CRM. Tu y trouves le vrai coût, les 8 étapes de la mise en place et la façon de brancher chacun de tes outils.</p>
+    <div class="flux reveal" role="img" aria-label="Le circuit : tes sources passent par le tri, arrivent dans Twenty, puis servent tes relances et tes questions à l'IA">
+      <div class="flux-col"><div class="flux-t">Ce qui entre</div><ul><li>Boutiques en ligne</li><li>Formulaires du site</li><li>Pubs Meta</li><li>Boîtes mail</li><li>Messageries</li><li>Marketplaces</li></ul></div>
+      <div class="flux-col"><div class="flux-t">Le tri, toutes les 5 min</div><ul><li>n8n lit chaque source</li><li>Les doublons sont écartés</li><li>L'IA classe la demande</li></ul></div>
+      <div class="flux-col coeur"><div class="flux-t">Ton CRM Twenty</div><ul><li>Personnes</li><li>Sociétés</li><li>Demandes</li><li>Commandes</li></ul></div>
+      <div class="flux-col"><div class="flux-t">Ce qui en sort</div><ul><li>Les relances du jour</li><li>Le tableau de bord</li><li>Les réponses de Claude ou ChatGPT</li></ul></div>
+    </div>
+    <p class="flux-cap reveal">Le circuit de l'installation décrite dans cette page.</p>
+    <div class="som reveal" aria-label="Sommaire">
+      <a href="#cout"><b>1</b><span>Le vrai coût<small>Ce qui est gratuit, ce qui ne l'est pas</small></span></a>
+      <a href="#twenty"><b>2</b><span>Ce que fait Twenty<small>Et ce que fait son IA</small></span></a>
+      <a href="#etapes"><b>3</b><span>La mise en place<small>8 étapes, d'une vraie installation</small></span></a>
+      <a href="#branchements"><b>4</b><span>Les branchements<small>17 outils, un par un</small></span></a>
+      <a href="#limites"><b>5</b><span>Les limites<small>À savoir avant de te lancer</small></span></a>
+      <a href="#qui"><b>6</b><span>Qui fait quoi<small>Ce que tu pilotes, ce qui se délègue</small></span></a>
+    </div>
+    <h2 class="reveal" id="cout">Le vrai coût d'un CRM « gratuit »</h2>
+    <p class="reveal">Chez Salesforce, la Pro Suite coûte 100 € par utilisateur et par mois, en facturation annuelle. Chez HubSpot, la licence Pro coûte 90 € par mois en annuel, avec une mise en service obligatoire. Une équipe de 10 sur un CRM à 100 € le siège et par mois, c'est 12 000 € par an. Et chaque embauche alourdit la note.</p>
+    <p class="reveal">Sur ton propre serveur, Twenty est gratuit : licence open source (AGPL), autant d'utilisateurs que tu veux. Ce que tu paies, c'est ce qui le fait tourner :</p>
+    <div class="tscroll reveal"><table class="matrix cout">
+      <thead><tr><th>Poste</th><th>CRM payé au siège, 10 personnes</th><th>Twenty sur ton serveur</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Poste">Licence</td><td data-l="CRM payé au siège, 10 personnes">12 000 € par an (10 × 100 € × 12 mois)</td><td data-l="Twenty sur ton serveur"><span class="ok">0 €</span></td></tr>
+        <tr><td data-l="Poste">Un utilisateur de plus</td><td data-l="CRM payé au siège, 10 personnes">+ 1 200 € par an</td><td data-l="Twenty sur ton serveur"><span class="ok">0 €</span></td></tr>
+        <tr><td data-l="Poste">Serveur</td><td data-l="CRM payé au siège, 10 personnes">Compris dans l'abonnement</td><td data-l="Twenty sur ton serveur">Dès 4,49 € HT par mois chez OVHcloud, sans engagement</td></tr>
+        <tr><td data-l="Poste">IA</td><td data-l="CRM payé au siège, 10 personnes">Selon l'éditeur et l'offre</td><td data-l="Twenty sur ton serveur">Ta propre clé (OpenAI, Anthropic, Mistral…), payée à l'usage au fournisseur</td></tr>
+        <tr><td data-l="Poste">Mise en place</td><td data-l="CRM payé au siège, 10 personnes">Paramétrage et formation</td><td data-l="Twenty sur ton serveur">Une fois : toi-même ou un prestataire</td></tr>
+        <tr><td data-l="Poste">Entretien</td><td data-l="CRM payé au siège, 10 personnes">Assuré par l'éditeur</td><td data-l="Twenty sur ton serveur">Mises à jour et sauvegardes, à confier à quelqu'un</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tcap reveal">Exemple à 100 € le siège et par mois, le prix de la Pro Suite de Salesforce. Prix relevés le 3 décembre 2026.</p>
+    <div class="callout warn reveal"><b>Gratuit ne veut pas dire sans effort.</b> Le serveur, les mises à jour et les sauvegardes, c'est toi ou ton prestataire qui t'en occupes. Et si tu ne veux pas de serveur du tout, l'éditeur vend aussi une version hébergée chez lui : Twenty Cloud, à partir de 9 $ par utilisateur et par mois en facturation annuelle (12 $ en mensuel).</div>
+    <h2 class="reveal" id="twenty">Ce que fait Twenty, et ce que fait son IA</h2>
+    <p class="reveal">Twenty a tout d'un CRM moderne : des fiches personnes et sociétés, un pipeline de ventes, des tâches et des notes. Ce qui le distingue, c'est tout ce que tu peux en faire sans développeur :</p>
+    <div class="fonctions reveal">
+      <div class="fonction"><h3>Ton modèle de données</h3><p>Objets et champs personnalisés, créés sans code et sans limite : Commandes, Revendeurs, Devis…</p></div>
+      <div class="fonction"><h3>Une vue pour chacun</h3><p>Tableau, kanban, calendrier ou liste, avec tes filtres : chacun ouvre le CRM sur sa liste du jour.</p></div>
+      <div class="fonction"><h3>Des tableaux de bord</h3><p>Barres, camemberts, courbes et chiffres clés, calculés sur tes propres données.</p></div>
+      <div class="fonction"><h3>Des workflows sans code</h3><p>Quand une fiche change, à heure fixe ou sur un signal extérieur : créer une tâche, envoyer un mail, prévenir un autre logiciel.</p></div>
+      <div class="fonction"><h3>Le chat « Demander à l'IA »</h3><p>Ta question en français, sa réponse sur tes données : « quelles affaires sont bloquées depuis plus de 30 jours ? ». Il crée aussi fiches, listes et tableaux de bord.</p></div>
+      <div class="fonction"><h3>Des agents IA</h3><p>Dans un workflow, une étape d'agent IA lit, trie et rédige : chaque matin, repérer les affaires qui stagnent et préparer les relances en brouillon.</p></div>
+      <div class="fonction"><h3>Mails et agendas rangés</h3><p>Gmail, Outlook ou toute boîte IMAP : mails et rendez-vous se rangent seuls sur les bonnes fiches, et les contacts se créent d'eux-mêmes.</p></div>
+      <div class="fonction"><h3>En français, et ouvert</h3><p>Interface traduite, API, webhooks et un connecteur MCP pour Claude et ChatGPT : il se branche sur le reste.</p></div>
+    </div>
+    <div class="callout reveal"><b>Et l'IA, qui la paie ?</b> Sur ton serveur, tu branches ta propre clé (OpenAI, Anthropic, Google, Mistral ou xAI), même avec la version gratuite : tu paies seulement ce que tu consommes, directement au fournisseur. Sur Twenty Cloud, l'IA est fournie, sans clé à gérer.</div>
+    <div class="partie reveal" id="etapes"><span>Reprise d'une vraie installation</span>La mise en place en 8 étapes</div>
+    <p class="reveal">Voici, dans l'ordre, comment s'est déroulée l'installation chez l'e-commerçant. Les étapes 1 à 3 tiennent en une visio. Les étapes 4 et 5 se font en clics, dans Twenty. Les étapes 6 à 8 se construisent source par source.</p>
+    <div class="callout reveal"><b>Le duo Claude Code + Twenty.</b> Tout ce qui suit peut se faire à la main. Mais avec Claude Code, l'assistant d'Anthropic qui travaille directement sur ton ordinateur, branché sur le connecteur de Twenty, tu décris ce que tu veux en français : il crée les objets, les champs, les vues et le tableau de bord, et il peut écrire les circuits n8n des étapes 6 et 7. En vidéo : <a href="https://www.loom.com/share/96785cd2f3a2480e8f271c98b1fc6150" target="_blank" rel="noopener">installer Claude Code pas à pas</a>.</div>
+    <div class="phase reveal">Les fondations · une visio</div>
+    <h2 class="reveal" id="inventaire"><span class="numtag">1</span>Fais l'inventaire de tes sources</h2>
+    <p class="reveal">Avant de toucher à quoi que ce soit, liste tous les endroits où arrivent tes prospects et tes clients. Pour chacun : ce qu'on veut récupérer, et l'accès à prévoir. Voici la grille utilisée, à recopier avec tes outils :</p>
+    <div class="tscroll reveal"><table class="matrix inventaire">
+      <thead><tr><th>Source</th><th>Ce qu'on récupère</th><th>Accès à prévoir</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Source">Ta boutique en ligne (Shopify, WooCommerce, Wix…)</td><td data-l="Ce qu&#x27;on récupère">Commandes, paniers abandonnés, demandes de devis</td><td data-l="Accès à prévoir">Invitation comme collaborateur, ou clé d'accès</td></tr>
+        <tr><td data-l="Source">Le formulaire de ton site</td><td data-l="Ce qu&#x27;on récupère">Demandes de contact, de devis, de revendeurs</td><td data-l="Accès à prévoir">Un accès administrateur du site</td></tr>
+        <tr><td data-l="Source">Tes publicités Meta</td><td data-l="Ce qu&#x27;on récupère">Les prospects des formulaires publicitaires</td><td data-l="Accès à prévoir">Ton compte Meta Business, ou le Google Sheet où tes leads arrivent déjà</td></tr>
+        <tr><td data-l="Source">Tes boîtes mail (contact@…)</td><td data-l="Ce qu&#x27;on récupère">Les demandes qui arrivent par mail</td><td data-l="Accès à prévoir">Les accès de la boîte</td></tr>
+        <tr><td data-l="Source">Tes messageries</td><td data-l="Ce qu&#x27;on récupère">Chat du site, Messenger, Instagram, WhatsApp</td><td data-l="Accès à prévoir">Accès partenaire ou clé d'accès, selon l'outil</td></tr>
+        <tr><td data-l="Source">Tes marketplaces</td><td data-l="Ce qu&#x27;on récupère">Les commandes passées chez elles</td><td data-l="Accès à prévoir">La clé d'accès vendeur</td></tr>
+        <tr><td data-l="Source">Ton outil d'e-mailing (Brevo, Mailjet…)</td><td data-l="Ce qu&#x27;on récupère">Listes et séquences</td><td data-l="Accès à prévoir">Invitation ou clé d'accès</td></tr>
+        <tr><td data-l="Source">Tes fichiers Excel ou CSV</td><td data-l="Ce qu&#x27;on récupère">Clients, revendeurs, anciens prospects</td><td data-l="Accès à prévoir">Un simple export</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout win reveal"><b>Règle d'or : tout reste à ton nom.</b> Le serveur, les comptes et les données t'appartiennent. Ton prestataire, tu l'ajoutes comme collaborateur avec sa propre adresse : tu ne lui donnes jamais ton mot de passe.</div>
+    <p class="plus reveal">Note aussi qui suit chaque activité ou chaque gamme : c'est vers ces personnes que partiront les demandes.</p>
+    <h2 class="reveal" id="serveur"><span class="numtag">2</span>Prends un serveur à ton nom</h2>
+    <p class="reveal">Un petit serveur privé (un VPS) suffit. Twenty demande au moins 2 Go de mémoire ; si n8n tourne sur le même serveur, prends de la marge. Prix relevés le 3 décembre 2026 :</p>
+    <div class="tscroll reveal"><table class="matrix inventaire">
+      <thead><tr><th>Hébergeur</th><th>Offre</th><th>Prix</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Hébergeur">OVHcloud</td><td data-l="Offre">2 cœurs et 4 Go : de quoi démarrer</td><td data-l="Prix">4,49 € HT par mois, sans engagement</td></tr>
+        <tr><td data-l="Hébergeur">OVHcloud</td><td data-l="Offre">8 Go : Twenty et n8n côte à côte</td><td data-l="Prix">8,49 € HT par mois, sans engagement</td></tr>
+        <tr><td data-l="Hébergeur">Hostinger</td><td data-l="Offre">8 Go, avec Twenty en modèle prêt à installer</td><td data-l="Prix">7,79 € HT par mois en promotion, payés 24 mois d'avance, puis 14,99 € par mois</td></tr>
+      </tbody>
+    </table></div>
+    <p class="plus reveal">Chez OVHcloud, tu choisis ton datacenter, dont Gravelines ou Strasbourg : tes données restent en France.</p>
+    <div class="callout reveal"><b>Qui fait quoi :</b> tu commandes et tu paies le serveur à ton nom, pendant la visio. L'installation qui suit se délègue.</div>
+    <h2 class="reveal" id="installation"><span class="numtag">3</span>Donne-lui une adresse, installe Twenty</h2>
+    <p class="reveal">Ton CRM sera accessible à une adresse de ton domaine, par exemple crm.tonentreprise.fr. Il suffit d'ajouter une ligne dans les réglages de ton nom de domaine : quelques minutes. La seule question à régler avant : qui gère ton nom de domaine, et qui peut se connecter au compte ?</p>
+    <p class="reveal">L'installation officielle tient en une commande : un script met en place Twenty et ses briques (sa base de données, son moteur de tâches) dans Docker, l'outil qui fait tourner chaque logiciel dans sa boîte. Les mises à jour suivent le même chemin : une sauvegarde, un numéro de version à changer, un redémarrage. Au passage, ton technicien crée l'application Google ou Microsoft qui autorise Twenty à synchroniser les mails et les agendas.</p>
+    <p class="plus reveal">n8n et les autres outils pour relier tes logiciels, avec leurs prix : <a href="/ressources/20-outils-implementation-ia">les 20 outils pour automatiser et déployer l'IA</a>.</p>
+    <div class="phase reveal">Le CRM à ta forme · en clics</div>
+    <h2 class="reveal" id="vocabulaire"><span class="numtag">4</span>Fais parler le CRM comme toi</h2>
+    <p class="reveal">Un CRM qu'on n'aime pas ouvrir reste vide. Première chose : lui donner ton vocabulaire. Tout se fait en clics, dans les réglages du modèle de données.</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Renomme</h3><p>« Opportunités » devient « Demandes », le mot de ton équipe.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Crée tes objets</h3><p>Un objet « Commandes », relié aux personnes, aux sociétés et aux demandes : montant, articles, boutique, statut.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Ajoute tes champs</h3><p>Ceux qui servent à décider, pas plus (liste juste en dessous).</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Garde la trace de la source</h3><p>Chaque fiche note d'où elle vient : la référence du formulaire, du lead ou du panier. C'est ce qui empêchera les doublons à l'étape 6.</p></div></div>
+    </div>
+    <div class="chips champs reveal"><span>Température <small>chaud, tiède, froid</small></span><span>Type de demande <small>commerciale, SAV, commande…</small></span><span>Source <small>site, pub, mail…</small></span><span>Gamme ou activité</span><span>Prochaine relance</span><span>Raison de perte</span><span>Résumé IA</span><span>Délai de 1re réponse</span></div>
+    <div class="callout reveal"><b>La raison de perte, c'est de l'or.</b> Prix, pas de réponse, achat ailleurs, projet abandonné, hors cible : au bout de quelques mois, tu sais pourquoi tu perds. Et avec la date du premier message et celle de ta première réponse, tu suis ton délai de réponse, en heures.</div>
+    <h2 class="reveal" id="pipeline"><span class="numtag">5</span>Dessine ton pipeline et tes vues</h2>
+    <p class="reveal">Les étapes de vente, d'abord. Celles de l'installation, que tu peux reprendre telles quelles :</p>
+    <div class="pipe reveal" aria-label="Les étapes du pipeline"><span class="ia">À valider (tri IA)</span><i>›</i><span>Nouveau</span><i>›</i><span>En contact</span><i>›</i><span>Devis envoyé</span><i>›</i><span>En attente de décision</span><i>›</i><span class="ok">Gagné</span><span class="ko">Perdu</span></div>
+    <p class="reveal">La première colonne compte plus que les autres : tout ce que l'IA a trié arrive là, et quelqu'un y jette un œil avant que la demande parte dans le circuit. Ensuite, une vue par usage, pour que chacun ouvre le CRM sur sa liste du jour :</p>
+    <div class="chips  reveal"><span>Nouveaux leads à rappeler</span><span>Relances à faire</span><span>Mes demandes</span><span>Prospects chauds</span><span>Paniers à relancer</span><span>SAV</span><span>Une vue par gamme</span></div>
+    <p class="reveal">Et un tableau de bord « Pilotage commercial » : les prospects du moment, les chauds, ceux à valider, les paniers abandonnés. Pour partir avec ton historique, Twenty importe tes fichiers CSV ou Excel, jusqu'à 10 000 lignes par fichier.</p>
+    <div class="phase reveal">Les branchements · source par source</div>
+    <h2 class="reveal" id="sources"><span class="numtag">6</span>Branche tes sources une par une</h2>
+    <p class="reveal">C'est là que le CRM se remplit tout seul. Commence par la source qui t'apporte le plus de demandes, puis ajoute les autres. Chaque branchement est un petit circuit n8n qui tourne toutes les 5 minutes :</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Il lit la source</h3><p>Les nouvelles commandes, les formulaires, les leads, les mails.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Il écarte ce qui est déjà là</h3><p>Grâce à la référence de la source gardée sur chaque fiche.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>L'IA classe</h3><p>Type de demande, température, gamme, et un résumé en une phrase.</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Il écrit dans le CRM</h3><p>La personne, sa société, la demande et une note, reliées entre elles.</p></div></div>
+    </div>
+    <div class="callout win reveal"><b>Ce qui part à l'IA, et ce qui n'y part pas.</b> Pour trier, l'IA reçoit le message, la boutique, le domaine de l'adresse mail, les articles, le montant ou le pays. Jamais le nom, l'adresse mail complète ni le téléphone. Si elle ne répond pas, un tri par mots-clés prend le relais et la demande est marquée « à vérifier ».</div>
+    <p class="plus reveal">Chaque branchement démarre en mode test : il montre ce qu'il écrirait, sans rien écrire. On ne l'active qu'après avoir relu ce bilan. Pour une marketplace, on peut même reprendre l'historique des commandes.</p>
+    <h2 class="reveal" id="alertes"><span class="numtag">7</span>Ajoute le ménage et les alertes</h2>
+    <p class="reveal">Avec plusieurs sources, les doublons arrivent vite : le client qui abandonne deux paniers dans la semaine, celui qui écrit par mail puis par le formulaire. Un circuit de ménage passe toutes les 5 minutes : il regroupe les doublons dans la demande la plus ancienne, y rattache les notes et les commandes, et met l'autre à la corbeille, d'où on peut la restaurer.</p>
+    <p class="reveal">Et deux alertes par mail, parce qu'un branchement cassé ne fait pas de bruit :</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Un circuit échoue</h3><p>Un mail tout de suite, au plus une fois toutes les 6 heures pour la même erreur.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Plus aucun lead depuis 7 jours</h3><p>Un mail le matin : souvent le signe qu'une source s'est coupée sans prévenir.</p></div></div>
+    </div>
+    <p class="plus reveal">Et si une écriture échoue, rien ne se perd : la demande est retentée au passage suivant.</p>
+    <h2 class="reveal" id="ia"><span class="numtag">8</span>Branche Claude ou ChatGPT</h2>
+    <p class="reveal">Twenty a son propre connecteur MCP : une adresse en /mcp sur ton domaine, qui laisse Claude ou ChatGPT lire et modifier ton CRM, avec les droits de ton rôle. Dans Claude, tu l'ajoutes comme connecteur personnalisé ; dans ChatGPT, comme serveur MCP, depuis ses plugins. Une condition : ton CRM doit être joignable depuis Internet, en HTTPS.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">3 questions à poser à ton CRM</span><button class="copy" type="button">Copier</button></div>
+<pre>Quelles demandes chaudes n'ont eu aucune réponse depuis 48 heures ? Classe-les par montant.
+
+Liste les devis envoyés il y a plus de 10 jours sans décision, avec la prochaine relance prévue.
+
+Pourquoi avons-nous perdu des demandes ce trimestre ? Regroupe-les par raison de perte et par source.</pre>
+    </div>
+    <p class="plus reveal">Six usages concrets d'un CRM branché sur Claude, du lundi matin aux clients qui décrochent : <a href="/ressources/claude-crm">brancher ton CRM sur Claude</a>. Ce qu'est un connecteur MCP, en clair : <a href="/blog/serveur-mcp">serveur MCP, c'est quoi</a>. Tu débutes avec Claude ? Ma vidéo <a href="https://www.loom.com/share/9eb106a73a1c4600b21f505b1fbeab23" target="_blank" rel="noopener">Introduction à Claude</a>.</p>
+    <div class="callout win reveal"><b>Le CRM le plus cher reste celui que ton équipe ne remplit pas.</b> C'est tout l'intérêt des étapes 6 à 8 : personne ne recopie rien. L'équipe ouvre sa vue du matin, appelle, et note la suite.</div>
+    <h2 class="reveal" id="branchements">Les 17 branchements, outil par outil</h2>
+    <p class="reveal">17 outils courants d'une PME ou d'un e-commerce, avec ce qui remonte sur la fiche et la façon de les brancher. Trois manières : en natif dans Twenty, par n8n ou Zapier (les outils qui relient les logiciels entre eux), ou par le connecteur des IA.</p>
+    <div class="tscroll reveal"><table class="matrix branch">
+      <thead><tr><th>Outil</th><th>Ce qui remonte</th><th>Comment le brancher</th></tr></thead>
+      <tbody>
+        <tr class="cat"><td colspan="3">Mails et agenda</td></tr>
+        <tr><td data-l="Outil">Gmail</td><td data-l="Ce qui remonte">Les mails échangés, rangés sur la fiche de la personne et de sa société</td><td data-l="Comment le brancher">En natif : chacun connecte sa boîte dans les réglages. Sur ton serveur, une application Google à créer une fois</td></tr>
+        <tr><td data-l="Outil">Outlook</td><td data-l="Ce qui remonte">Les mails et les rendez-vous Microsoft 365</td><td data-l="Comment le brancher">En natif aussi, avec une application Microsoft à créer une fois et une licence Microsoft 365 par utilisateur</td></tr>
+        <tr><td data-l="Outil">Agenda</td><td data-l="Ce qui remonte">Les rendez-vous, sur la fiche de chaque participant</td><td data-l="Comment le brancher">En natif, avec la boîte mail : chaque rendez-vous se range d'après l'adresse des participants</td></tr>
+        <tr class="cat"><td colspan="3">Conversations</td></tr>
+        <tr><td data-l="Outil">WhatsApp</td><td data-l="Ce qui remonte">Les conversations avec tes clients</td><td data-l="Comment le brancher">L'API WhatsApp Business de Meta, relue par le déclencheur WhatsApp de n8n. Les messages reçus sont gratuits, les envois sont facturés au message</td></tr>
+        <tr><td data-l="Outil">Aircall</td><td data-l="Ce qui remonte">Les appels, avec leur résumé</td><td data-l="Comment le brancher">Le signal « appel terminé » d'Aircall vers n8n, ou l'application Aircall de Zapier. Le résumé et la transcription demandent le pack IA d'Aircall</td></tr>
+        <tr><td data-l="Outil">Meet</td><td data-l="Ce qui remonte">L'enregistrement, la transcription et le résumé</td><td data-l="Comment le brancher">Une application officielle de Twenty (Call Recorder, Meet, Fathom…) les range dans le CRM. Ou la prise de notes Gemini, qui écrit le compte rendu dans Google Docs (Workspace Standard et plus)</td></tr>
+        <tr class="cat"><td colspan="3">E-commerce</td></tr>
+        <tr><td data-l="Outil">Shopify</td><td data-l="Ce qui remonte">Chaque commande met à jour la fiche du client</td><td data-l="Comment le brancher">Le déclencheur Shopify de n8n : chaque nouvelle commande met la fiche à jour</td></tr>
+        <tr><td data-l="Outil">WooCommerce</td><td data-l="Ce qui remonte">Les clients et leurs commandes</td><td data-l="Comment le brancher">Le déclencheur WooCommerce de n8n, sur le même principe</td></tr>
+        <tr><td data-l="Outil">Marketplaces</td><td data-l="Ce qui remonte">Les ventes passées chez elles</td><td data-l="Comment le brancher">L'accès vendeur de chaque marketplace. Pour celles qui tournent sur Mirakl (Leroy Merlin, Carrefour…), une clé par marketplace, et n8n relit la liste des commandes</td></tr>
+        <tr class="cat"><td colspan="3">Compta</td></tr>
+        <tr><td data-l="Outil">Pennylane</td><td data-l="Ce qui remonte">Qui a payé, qui est en retard</td><td data-l="Comment le brancher">L'API de Pennylane : chaque facture client dit si elle est payée, en retard ou à venir. n8n la relit, ou Zapier et Make, qui ont une application Pennylane</td></tr>
+        <tr><td data-l="Outil">Stripe</td><td data-l="Ce qui remonte">Les paiements</td><td data-l="Comment le brancher">Le déclencheur Stripe de n8n : paiement réussi, échoué ou remboursé</td></tr>
+        <tr class="cat"><td colspan="3">Leads du site</td></tr>
+        <tr><td data-l="Outil">Typeform</td><td data-l="Ce qui remonte">Chaque réponse devient une demande dans le pipeline</td><td data-l="Comment le brancher">Le déclencheur Typeform de n8n : chaque réponse arrive en direct</td></tr>
+        <tr><td data-l="Outil">Ton site</td><td data-l="Ce qui remonte">Les formulaires de contact et de devis</td><td data-l="Comment le brancher">Un webhook (une adresse qui reçoit chaque envoi) vers n8n : WordPress, Wix, Webflow savent le faire</td></tr>
+        <tr class="cat"><td colspan="3">IA et automatisation</td></tr>
+        <tr><td data-l="Outil">Claude</td><td data-l="Ce qui remonte">Il cherche, résume et met à jour tes fiches en langage naturel</td><td data-l="Comment le brancher">Le connecteur MCP de Twenty, ajouté comme connecteur personnalisé (voir l'étape 8)</td></tr>
+        <tr><td data-l="Outil">ChatGPT</td><td data-l="Ce qui remonte">Il lit et modifie tes fiches</td><td data-l="Comment le brancher">Le même connecteur, ajouté comme serveur MCP dans les plugins. Pour modifier les fiches : offres Business et Enterprise, sur le web</td></tr>
+        <tr><td data-l="Outil">n8n</td><td data-l="Ce qui remonte">Les relances et tous les circuits de cette page</td><td data-l="Comment le brancher">Pas de nœud Twenty intégré : on passe par l'API de Twenty (une requête HTTP), ou par un nœud de la communauté</td></tr>
+        <tr><td data-l="Outil">Zapier</td><td data-l="Ce qui remonte">Tout le reste</td><td data-l="Comment le brancher">L'application officielle Twenty sur Zapier (un déclencheur, une action). Elle marche aussi en auto-hébergé, si ton CRM est joignable depuis Internet</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout reveal"><b>Par où commencer ?</b> Les mails et l'agenda, en natif : une fois l'application Google ou Microsoft créée, chacun connecte sa boîte en quelques clics. Ensuite, la source qui t'apporte le plus de demandes. Pas les 17 d'un coup.</div>
+    <h2 class="reveal" id="limites">Les limites à connaître</h2>
+    <div class="tscroll reveal"><table class="matrix limites">
+      <thead><tr><th>Ce qu'il faut savoir</th><th>Ce qu'on en fait</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Ce qu&#x27;il faut savoir">Les mises à jour et les sauvegardes sont pour toi, et Twenty sort de nouvelles versions plusieurs fois par semaine.</td><td data-l="Ce qu&#x27;on en fait">Confie-les à ton technicien, ou prends Twenty Cloud.</td></tr>
+        <tr><td data-l="Ce qu&#x27;il faut savoir">Même sur ton serveur, certaines fonctions demandent l'offre payante Organization : connexion unique (SSO), droits fiche par fiche, journal d'audit.</td><td data-l="Ce qu&#x27;on en fait">Les rôles gratuits descendent déjà jusqu'au champ. L'offre payante se prend le jour où il faut plus.</td></tr>
+        <tr><td data-l="Ce qu&#x27;il faut savoir">Les mails et l'agenda demandent une application Google ou Microsoft, créée une fois. Côté Microsoft, une licence Microsoft 365 par utilisateur.</td><td data-l="Ce qu&#x27;on en fait">C'est la première chose à faire faire au technicien, juste après l'installation.</td></tr>
+        <tr><td data-l="Ce qu&#x27;il faut savoir">Claude, ChatGPT et Zapier doivent pouvoir joindre ton CRM depuis Internet.</td><td data-l="Ce qu&#x27;on en fait">Une adresse crm.tonentreprise.fr en HTTPS. Ton technicien peut n'ouvrir que l'accès du connecteur, aux seules adresses d'Anthropic et d'OpenAI.</td></tr>
+        <tr><td data-l="Ce qu&#x27;il faut savoir">Pas d'application mobile officielle : sur le terrain, on passe par le navigateur du téléphone.</td><td data-l="Ce qu&#x27;on en fait">L'interface web a été adaptée au mobile. Fais-la tester à ton équipe avant de choisir.</td></tr>
+        <tr><td data-l="Ce qu&#x27;il faut savoir">WhatsApp passe par l'API officielle de Meta : un compte Meta Business, et un numéro qui n'est pas déjà sur l'appli.</td><td data-l="Ce qu&#x27;on en fait">Prévois un numéro dédié. Garder ton numéro actuel (la « coexistence ») passe par un partenaire Meta : vérifie avec lui que c'est ouvert en France.</td></tr>
+        <tr><td data-l="Ce qu&#x27;il faut savoir">n8n est gratuit sur ton serveur pour ton usage interne, pas pour le revendre à tes clients.</td><td data-l="Ce qu&#x27;on en fait">Pour ton propre CRM, aucun souci.</td></tr>
+        <tr><td data-l="Ce qu&#x27;il faut savoir">Certains branchements se paient à part : le pack IA d'Aircall pour les résumés d'appels, Google Workspace Standard ou plus pour les notes Gemini, un compte Recall.ai pour Call Recorder.</td><td data-l="Ce qu&#x27;on en fait">Vérifie tes abonnements avant de promettre des comptes rendus automatiques.</td></tr>
+      </tbody>
+    </table></div>
+    <h2 class="reveal" id="qui">Ce que tu pilotes, ce qui se délègue</h2>
+    <div class="callout win reveal"><b>Ce que tu pilotes seul :</b> l'inventaire de tes sources, la commande du serveur, le vocabulaire (objets, champs, étapes), les vues et le tableau de bord, les questions à l'IA. <b>Ce qui se délègue à un technicien :</b> l'installation sur le serveur, les sauvegardes et les mises à jour, les branchements n8n avec le tri par l'IA, le ménage automatique et les alertes.</div>
+    <p class="credit reveal">Faits vérifiés le 3 décembre 2026 sur les pages officielles de Twenty et des outils cités. Méthode tirée d'une installation réelle chez un e-commerçant, en novembre et décembre 2026.</p>
+    <script>
+      (function(){
+        document.querySelectorAll('.prompt .copy').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var pre = btn.closest('.prompt').querySelector('pre');
+            var text = pre.innerText;
+            var done = function(){ var old = btn.textContent; btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1700); };
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); }); }
+            else { fallback(text, done); }
+          });
+        });
+        function fallback(text, done){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+      })();
+    </script>
+
+    <!-- lien service noesisai.fr -->
+    <div class="callout reveal"><b>Envie qu'on l'installe chez toi ?</b> C'est notre métier chez NoesisAI : le serveur à ton nom, le CRM à ton vocabulaire, les branchements avec le tri par l'IA, le ménage et les alertes. <a href="/automatisation" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Voir notre offre d'automatisation</a>.</div>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/claude-crm" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Brancher ton CRM sur Claude</a></li>
+    <li><a href="/ressources/tour-de-controle-pennylane" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Ta tour de contrôle branchée sur Pennylane</a></li>
+    <li><a href="/ressources/compte-rendu-reunion-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Le compte rendu prêt avant ton café</a></li>
+    <li><a href="/ressources/claude-balance-comptable" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Claude relit ta balance comptable en 30 secondes</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>
