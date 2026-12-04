@@ -102,10 +102,11 @@ function ShowcaseCard({ item, reverse = false }: { item: Showcase; reverse?: boo
   );
 }
 
-/** Réalisations : Muller en premier, puis les autres, capture alternée gauche / droite. */
-export function FeaturedProject() {
+/** Réalisations : Muller en premier, puis les autres, capture alternée gauche / droite.
+    `limite` : n'afficher que les premières (ex. 1 = Müller Hub seul, sur /erp-sur-mesure). */
+export function FeaturedProject({ limite }: { limite?: number } = {}) {
   const l = LOGICIELS;
-  const items: Showcase[] = [{ ...l.featured, logo: "/logos/clients/muller-w.png" }, ...l.showcase];
+  const items: Showcase[] = [{ ...l.featured, logo: "/logos/clients/muller-w.png" }, ...l.showcase].slice(0, limite);
   return (
     <div className="flex flex-col gap-6">
       {items.map((it, i) => (

@@ -15,6 +15,7 @@ import { GuideAutomatisation } from "./pages/GuideAutomatisation";
 import { LogicielMetier } from "./pages/services/LogicielMetier";
 import { Automatisation } from "./pages/services/Automatisation";
 import { Formation } from "./pages/services/Formation";
+import { CrmSurMesure, ErpSurMesure } from "./pages/services/OffreSurMesure";
 import { ProjetsPage } from "./pages/ProjetsPage";
 import { TemoignagesPage } from "./pages/TemoignagesPage";
 import { AProposPage } from "./pages/AProposPage";
@@ -49,8 +50,8 @@ function SiteLayout() {
   return (
     <>
       <Helmet>
-        <title>NoesisAI | Agence d'automatisation IA sur-mesure</title>
-        <meta name="description" content="NoesisAI conçoit des agents IA, automatisations n8n/Make et logiciels métier sur-mesure pour PME. Audit gratuit, premier échange offert." />
+        <title>NoesisAI | Logiciels sur mesure et automatisation IA pour PME</title>
+        <meta name="description" content="NoesisAI développe des logiciels et outils métier sur mesure (CRM, ERP, applications) et automatise les processus des PME avec l'IA. Premier échange offert." />
       </Helmet>
       <DemandeInfosProvider>
         <Navbar />
@@ -79,6 +80,8 @@ export const routes: RouteRecord[] = [
         children: [
           { path: "/", element: <Home /> },
           { path: "/logiciel-metier", element: <LogicielMetier /> },
+          { path: "/crm-sur-mesure", element: <CrmSurMesure /> },
+          { path: "/erp-sur-mesure", element: <ErpSurMesure /> },
           // Ancienne page : les agents vocaux font désormais partie de l'automatisation.
           { path: "/agents-vocaux", element: <Navigate to="/automatisation" replace /> },
           { path: "/automatisation", element: <Automatisation /> },

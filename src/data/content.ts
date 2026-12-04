@@ -327,7 +327,7 @@ export const FINAL_CTA = {
 
 export const FOOTER = {
   tagline:
-    "Agence d'automatisation IA sur-mesure : n8n, Make, LLM et agents vocaux pour éliminer les tâches répétitives et accélérer votre croissance.",
+    "Agence IA pour les PME : logiciels et outils métier sur mesure, automatisation des processus et formation des équipes à l'IA.",
   navTitle: "Navigation",
   nav: NAV_LINKS,
   /** Guides mis en avant dans le pied de page : liens présents sur toutes les pages du site. */
@@ -776,11 +776,17 @@ export const WHATSAPP_URL = "";
 
 export const SERVICES_MENU = [
   { label: "Web-application, outil métiers & SaaS", to: "/logiciel-metier", text: "Sur mesure, après un diagnostic complet" },
-  { label: "Automatisation & IA", to: "/automatisation", text: "Workflows et agents vocaux IA : les tâches répétitives tournent toutes seules." },
+  { label: "Automatisation & IA", to: "/automatisation", text: "Vos processus automatisés avec l'IA : les tâches répétitives tournent toutes seules." },
   { label: "Formation IA", to: "/formation-ia", text: "Devenez autonomes sur l'IA et récupérez jusqu'à 10 h par semaine." },
 ];
 
 export const MAIN_MENU = [{ label: "Projets", to: "/projets" }];
+
+/** Offres détaillées sous « Logiciel sur mesure » (liens du pied de page, présents sur tout le site). */
+export const SOUS_OFFRES = [
+  { label: "CRM sur mesure", to: "/crm-sur-mesure" },
+  { label: "ERP sur mesure", to: "/erp-sur-mesure" },
+];
 
 /** Sous-menu « L'agence » de la barre de navigation. */
 export const AGENCE_MENU = [
@@ -812,10 +818,10 @@ export const GUIDES = {
     text: "Diagnostic, droits par salarié, agents IA et stack type pour tout réunir dans un seul outil.",
   },
   prixLogiciel: {
-    href: "/blog/prix-logiciel-sur-mesure",
+    href: "/blog/prix-logiciel-sur-mesure#simulateur",
     title: "Combien coûte un logiciel sur mesure",
-    text: "Nos prix, de 2\u00a0500 à 10\u00a0000\u00a0€, ce qui les fait varier et les coûts après la mise en ligne.",
-    cta: "Lire l'article",
+    text: "Nos prix, de 2\u00a0500 à 10\u00a0000\u00a0€, ce qui les fait varier, et un simulateur pour estimer votre budget en une minute.",
+    cta: "Estimer mon budget",
   },
   prixAgent: {
     href: "/blog/prix-agent-ia",
@@ -845,7 +851,16 @@ const PRIX_AGENT_IA: FaqItem = {
   q: "Combien coûte un agent IA ?",
   a: "Un agent IA sur mesure coûte de 2\u00a0500\u00a0€ à environ 10\u00a0000\u00a0€, selon le nombre d'utilisateurs et les fonctionnalités. S'y ajoute un coût d'utilisation chaque mois : la consommation de l'IA, et la téléphonie pour un agent vocal. Le détail des prix est dans notre article « Combien coûte un agent IA pour une PME ? ».",
 };
-const AUTO_FAQ: FaqItem[] = [...FAQ.items.slice(0, 3), PRIX_AGENT_IA, ...FAQ.items.slice(3)];
+const PROCESSUS_A_AUTOMATISER: FaqItem = {
+  q: "Quels processus automatiser en premier ?",
+  a: "Ceux qui reviennent chaque semaine et suivent toujours les mêmes règles : relances de devis et de factures, saisie des commandes ou des factures fournisseurs, tri des mails entrants, comptes rendus, reporting. L'audit gratuit les classe selon le temps qu'ils vous feront gagner.",
+};
+const AUTOMATISATION_OU_AGENT: FaqItem = {
+  q: "Quelle différence entre une automatisation et un agent IA ?",
+  a: "Une automatisation suit des règles fixes : quand un devis est signé, la facture part. Un agent IA reçoit un objectif et choisit ses étapes : il lit un mail, comprend la demande et prépare la réponse ou le devis. Nous combinons les deux selon la tâche, avec une validation humaine là où elle compte.",
+};
+const [AUDIT, DELAI, AGENT_VOCAL, EXEMPLES, SECURITE, OUTILS] = FAQ.items;
+const AUTO_FAQ: FaqItem[] = [PROCESSUS_A_AUTOMATISER, AUTOMATISATION_OU_AGENT, AUDIT, DELAI, PRIX_AGENT_IA, SECURITE, OUTILS, EXEMPLES, AGENT_VOCAL];
 
 export const PAGES: Record<"logiciel" | "automatisation" | "formation", ServicePage> = {
   logiciel: {
@@ -855,7 +870,7 @@ export const PAGES: Record<"logiciel" | "automatisation" | "formation", ServiceP
       boxed: "sur mesure",
       titleEnd: "pour votre PME, construit autour de votre métier",
       subtitle:
-        "Devis, chantiers, heures, factures, suivi client : on part du fonctionnement réel de votre PME pour construire le logiciel métier qui fait vraiment gagner du temps à vos équipes.",
+        "Devis, chantiers, heures, factures, suivi client : on part du fonctionnement réel de votre PME pour développer le logiciel ou l'application métier qui fait vraiment gagner du temps à vos équipes.",
       images: ["/projets/muller-dashboard.webp", "/projets/odas-diffusion.webp", "/projets/hohiohen-dashboard.webp"],
     },
     rules: { title: "", subtitle: "", items: [] },
@@ -865,7 +880,19 @@ export const PAGES: Record<"logiciel" | "automatisation" | "formation", ServiceP
       items: [
         {
           q: "Combien coûte un logiciel sur mesure ?",
-          a: "De 2\u00a0500\u00a0€ à environ 10\u00a0000\u00a0€, selon le nombre d'utilisateurs et les fonctionnalités : écrans, intégrations, IA. Le budget est chiffré précisément après le cadrage technique, et validé avec vous avant le début du développement. Nous priorisons les fonctionnalités qui apportent le plus de valeur pour démarrer avec une première version utile.",
+          a: "De 2\u00a0500\u00a0€ à environ 10\u00a0000\u00a0€, selon le nombre d'utilisateurs et les fonctionnalités : écrans, intégrations, IA. Le budget est chiffré précisément après le cadrage technique, et validé avec vous avant le début du développement. Nous priorisons les fonctionnalités qui apportent le plus de valeur pour démarrer avec une première version utile. Notre simulateur en ligne vous donne une fourchette en une minute.",
+        },
+        {
+          q: "Logiciel sur mesure, application métier, ERP : quelle différence ?",
+          a: "C'est souvent le même projet vu sous trois angles. Une application métier sert un usage précis : devis, planning, suivi d'interventions. Un ERP réunit toute la gestion : commandes, stocks, factures, pilotage. Un logiciel sur mesure peut être l'un ou l'autre, construit pour votre activité plutôt qu'acheté sur étagère. Nous commençons généralement par une application métier, qui grandit vers un ERP si besoin.",
+        },
+        {
+          q: "Peut-on remplacer nos fichiers Excel par un logiciel sur mesure ?",
+          a: "Oui, c'est le point de départ le plus fréquent. Vos tableurs deviennent une application partagée : chacun voit ce qui le concerne, l'information n'est saisie qu'une fois et les calculs se font tout seuls. Vos données Excel sont reprises au démarrage.",
+        },
+        {
+          q: "Développement sur mesure ou outil no code ?",
+          a: "Un outil no code convient pour un premier outil simple, utilisé par peu de personnes. Dès que plusieurs métiers s'en servent, avec des droits différents, de gros volumes ou de l'IA, un développement sur mesure tient mieux la charge et ne vous fait pas payer d'abonnement par utilisateur. Les outils de développement assistés par l'IA ont fortement réduit son coût.",
         },
         {
           q: "Pourquoi ne pas prendre un logiciel du marché ?",
@@ -905,12 +932,12 @@ export const PAGES: Record<"logiciel" | "automatisation" | "formation", ServiceP
   },
   automatisation: {
     hero: {
-      badge: "Automatisation & IA",
-      title: "Des automatisations IA qui font",
-      boxed: "le travail",
-      titleEnd: "à votre place.",
+      badge: "Agence d'automatisation IA · PME",
+      title: "Automatisez vos",
+      boxed: "processus",
+      titleEnd: "avec l'IA, sans changer d'outils.",
       subtitle:
-        "Workflows n8n / Make, agents IA et agents vocaux qui décrochent à votre place : nous automatisons vos process de bout en bout, connectés à vos outils.",
+        "Relances, saisie, devis, tri des mails, reporting : nous automatisons les tâches répétitives de bout en bout, avec des workflows et des agents IA branchés sur les outils que vous utilisez déjà.",
       images: [],
     },
     rules: { title: SOLUTIONS.title, subtitle: "", items: SOLUTIONS.items },

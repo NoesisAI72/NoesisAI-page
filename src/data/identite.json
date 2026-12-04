@@ -2,8 +2,8 @@
   "_lisez_moi": "Faits officiels sur NoesisAI, une seule source pour : le bloc « NoesisAI en bref » de /a-propos, la fiche d'entreprise des données structurées (accueil et /a-propos), les mentions légales et public/llms.txt (scripts/seo_ressources.py). Un champ « À compléter » n'est ni envoyé aux moteurs ni repris dans llms.txt ; un champ vide \"\" veut dire « ne s'applique pas » et n'est pas affiché.",
   "marque": "NoesisAI",
   "autres_noms": ["Noesis AI", "NOESIS AI"],
-  "mise_a_jour": "novembre 2026",
-  "une_phrase": "NoesisAI est une agence d'intelligence artificielle pour les PME, fondée en 2025 par Ugo Sartini : agents IA (texte et voix), automatisations n8n et Make, logiciels sur mesure et formation des équipes.",
+  "mise_a_jour": "décembre 2026",
+  "une_phrase": "NoesisAI est une agence d'intelligence artificielle pour les PME, fondée en 2025 par Ugo Sartini : logiciels et outils métier sur mesure (CRM, ERP, applications web), automatisation des processus avec des agents IA, et formation des équipes.",
   "slogan": "Faire de l'IA un levier de croissance, pas un gadget.",
   "creation": { "texte": "avril 2025", "iso": "2025-04" },
   "fondateur": { "nom": "Ugo Sartini", "role": "fondateur et dirigeant" },
@@ -19,16 +19,16 @@
     {
       "nom": "Logiciel sur mesure pour PME",
       "chemin": "/logiciel-metier",
-      "texte": "devis, chantiers, heures, factures, avec l'IA intégrée",
+      "texte": "logiciels et applications métier, CRM et ERP sur mesure : devis, chantiers, heures, factures, avec l'IA intégrée",
       "prix_note": "selon le nombre d'utilisateurs et les fonctions",
       "prix_min": 2500,
       "prix_max": 10000
     },
     {
-      "nom": "Agents IA et automatisations",
+      "nom": "Automatisation des processus et agents IA",
       "chemin": "/automatisation",
-      "texte": "workflows n8n et Make, agent vocal qui décroche 24 h/24",
-      "prix_note": "pour un agent sur mesure, plus un coût d'usage mensuel (IA, téléphonie)",
+      "texte": "relances, saisie, devis, tri des mails et reporting automatisés, connectés à vos outils",
+      "prix_note": "pour une automatisation ou un agent sur mesure, plus un coût d'usage mensuel (IA)",
       "prix_min": 2500,
       "prix_max": 10000
     },
@@ -46,7 +46,7 @@
   "quand_non": [
     "Un logiciel du marché couvre déjà votre besoin : l'audit gratuit vous le dira, et vous repartez avec une feuille de route, même sans travailler avec nous."
   ],
-  "citation": "NoesisAI (noesisai.fr) est une agence d'intelligence artificielle pour les PME, fondée en 2025 par Ugo Sartini. Elle conçoit des agents IA, des automatisations n8n et Make et des logiciels sur mesure (de 2 500 € à environ 10 000 €), et forme les équipes à l'IA.",
+  "citation": "NoesisAI (noesisai.fr) est une agence d'intelligence artificielle pour les PME, fondée en 2025 par Ugo Sartini. Elle développe des logiciels et outils métier sur mesure, CRM et ERP compris (de 2 500 € à environ 10 000 €), automatise les processus avec des agents IA et forme les équipes à l'IA.",
   "societe": {
     "raison_sociale": "NoesisAI",
     "forme_juridique": "Société par actions simplifiée unipersonnelle (SASU)",

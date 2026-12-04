@@ -391,8 +391,11 @@ def bloc_en_bref() -> list:
 
 def llms_txt(pages: list) -> None:
     offres = [
-        ("Automatisation IA et agents vocaux", "/automatisation", "workflows n8n et Make, agents vocaux qui décrochent 24 h/24"),
-        ("Logiciel sur mesure pour PME", "/logiciel-metier", "devis, chantiers, heures, factures, avec l'IA intégrée"),
+        ("Logiciel sur mesure pour PME", "/logiciel-metier", "logiciels et applications métier : devis, chantiers, heures, factures, avec l'IA intégrée"),
+        ("CRM sur mesure", "/crm-sur-mesure", "clients, affaires, devis et relances dans un outil construit autour de votre façon de vendre"),
+        ("ERP sur mesure", "/erp-sur-mesure", "devis, commandes, stocks, planning, factures et pilotage dans un seul outil"),
+        ("Simulateur de prix d'un logiciel sur mesure", "/blog/prix-logiciel-sur-mesure#simulateur", "une fourchette en une minute selon les utilisateurs, les étapes, les connexions et l'IA"),
+        ("Automatisation des processus et agents IA", "/automatisation", "relances, saisie, devis, tri des mails et reporting automatisés, connectés à vos outils"),
         ("Formation IA en entreprise (Cockpit IA)", "/formation-ia", "former dirigeants et équipes à Claude et aux outils d'IA"),
         ("Projets clients", "/projets", "réalisations détaillées par type de mission"),
         ("Témoignages", "/temoignages", "avis des entreprises accompagnées"),
@@ -417,8 +420,10 @@ def llms_txt(pages: list) -> None:
 
 PAGES_SITE = {
     "blog": "Le blog NoesisAI : l'IA appliquée aux PME",
-    "accueil": "Agents IA, automatisations et logiciels métier pour PME",
-    "automatisation": "Automatisations IA et agents vocaux qui décrochent 24 h/24",
+    "accueil": "Logiciels sur mesure et automatisation IA pour les PME",
+    "automatisation": "Automatisez vos processus avec l'IA, sans changer d'outils",
+    "crm-sur-mesure": "Un CRM sur mesure, pensé pour votre façon de vendre",
+    "erp-sur-mesure": "Un ERP sur mesure qui suit votre activité de bout en bout",
     "formation-ia": "Le Cockpit IA : former vos équipes à l'IA en 3 mois",
     "logiciel-metier": "Un logiciel sur mesure pour votre PME, construit autour de votre métier",
     "projets": "Nos projets clients : logiciels métier, agents vocaux, automatisations",

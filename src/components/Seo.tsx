@@ -34,7 +34,7 @@ export function ficheOrganisation(description: string) {
     email: IDENTITE.contact.email,
     contactPoint: { "@type": "ContactPoint", contactType: "sales", email: IDENTITE.contact.email, availableLanguage: ["fr"] },
     areaServed: IDENTITE.zone,
-    knowsAbout: ["Intelligence artificielle", "Automatisation", "n8n", "Make", "Agents vocaux", "Logiciel métier", "Formation IA"],
+    knowsAbout: ["Logiciel sur mesure", "Application métier", "CRM sur mesure", "ERP sur mesure", "Automatisation des processus", "Agents IA", "Intelligence artificielle", "Formation IA", "n8n", "Make"],
     ...(rempli(s.siren) ? { identifier: { "@type": "PropertyValue", propertyID: "SIREN", value: s.siren.replace(/\s/g, "") } } : {}),
     ...(rempli(s.tva) ? { vatID: s.tva.replace(/\s/g, "") } : {}),
     ...(rempli(s.telephone) ? { telephone: s.telephone } : {}),

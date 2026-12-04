@@ -17,9 +17,9 @@ import { Projets, ProjetsPhares } from "../components/Projets";
 import { VideoPresentation } from "../components/ui/VideoPresentation";
 import { FAQ, FINAL_CTA, GUIDES, HERO, HOME, SERVICES_MENU } from "../data/content";
 
-const TITRE = "NoesisAI | Agence d'automatisation IA sur-mesure";
+const TITRE = "NoesisAI | Logiciels sur mesure et automatisation IA pour PME";
 const DESCRIPTION =
-  "NoesisAI conçoit des agents IA, automatisations n8n/Make et logiciels métier sur-mesure pour PME. Audit gratuit, premier échange offert.";
+  "NoesisAI développe des logiciels et outils métier sur mesure (CRM, ERP, applications) et automatise les processus des PME avec l'IA. Premier échange offert.";
 const ACCUEIL_LD = {
   "@context": "https://schema.org",
   "@graph": [
