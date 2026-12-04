@@ -2,6 +2,7 @@
 titre: "Skills Claude : c'est quoi, les meilleures, en créer une"
 description: "Une skill apprend à Claude une méthode qu'il applique seul. Définition, meilleures skills, installation et un modèle testé à copier pour votre PME."
 date: 2026-11-20
+maj: 2026-12-04
 categorie: formation
 mot_cle: "claude skills"
 offre: /formation-ia
@@ -81,6 +82,8 @@ Il n'existe pas de classement officiel. Notre sélection, des plus utiles pour u
 | /code-review, /run, /verify, /doctor | Revue de code, lancement et vérification d'une appli, diagnostic de l'installation | Livrées avec Claude Code |
 
 Le [dépôt anthropics/skills](https://github.com/anthropics/skills) comptait 19 skills le 19 novembre 2026, sous licence libre pour la plupart. Anthropic précise qu'elles servent d'exemples : à tester chez vous avant de vous y fier. Pour les milliers de skills de la communauté, l'annuaire skills.sh de Vercel est le point d'entrée ; notre fiche [trouver la bonne skill avec skills.sh](/ressources/skills-sh-trouver-skill-claude) explique comment faire chercher Claude à votre place.
+
+Pour voir des skills appliquées à un vrai métier, notre bibliothèque de [31 skills de gestion de projet](/ressources/claude-gestion-de-projet) mène un projet du cadrage à la clôture : elle se télécharge gratuitement et s'installe en deux minutes.
 
 ## Comment installer une skill ?
 
