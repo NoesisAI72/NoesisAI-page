@@ -1,14 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { CONTACT_EMAIL, ICLOSED_URL } from "../data/content";
 import { Button } from "./ui/Button";
 
 /**
- * Fenêtre « Parlons de votre projet » : les boutons d'appel à l'action ouvrent un petit
- * formulaire (prénom, nom, entreprise, e-mail, téléphone, besoin facultatif) envoyé à
- * /api/lead, la même base Notion que les ressources (Source « Site »). Le lien de prise de
- * rendez-vous reste proposé dans la fenêtre pour ceux qui préfèrent choisir un créneau.
+ * Boutons d'appel à l'action du site (« Parler de votre projet »…) : depuis le 04/12/2026, à la
+ * demande d'Ugo, ils ouvrent directement la prise de rendez-vous iClosed dans un nouvel onglet,
+ * comme avant le 14/11.
+ *
+ * La fenêtre « Parlons de votre projet » (formulaire prénom, nom, entreprise, e-mail, téléphone,
+ * besoin facultatif, envoyé à /api/lead, base Notion des ressources, Source « Site ») reste dans
+ * ce fichier mais n'est plus ouverte par ces boutons. Pour la remettre : rebrancher
+ * BoutonDemande, LienDemande et le bouton de l'en-tête (Navbar.tsx) sur useDemandeInfos().
  */
 
 type Ouvrir = (origine: string) => void;
@@ -38,7 +42,7 @@ export function DemandeInfosProvider({ children }: { children: ReactNode }) {
 }
 
 type BoutonProps = {
-  /** Où se trouve le bouton sur la page (noté avec le prospect) */
+  /** Où se trouve le bouton sur la page (servait à noter l'origine du prospect avec la fenêtre) */
   emplacement: string;
   children: ReactNode;
   variant?: "primary" | "secondary" | "ghost" | "dark" | "outlineLight" | "white";
@@ -46,25 +50,21 @@ type BoutonProps = {
   className?: string;
 };
 
-/** Bouton d'appel à l'action qui ouvre la fenêtre de demande. */
-export function BoutonDemande({ emplacement, children, ...props }: BoutonProps) {
-  const ouvrir = useDemandeInfos();
-  const { pathname } = useLocation();
+/** Bouton d'appel à l'action : prise de rendez-vous iClosed, nouvel onglet. */
+export function BoutonDemande({ emplacement: _emplacement, children, ...props }: BoutonProps) {
   return (
-    <Button {...props} onClick={() => ouvrir(`${pathname} · ${emplacement}`)}>
+    <Button {...props} href={ICLOSED_URL} external>
       {children}
     </Button>
   );
 }
 
 /** Variante lien texte (même comportement). */
-export function LienDemande({ emplacement, children, className }: { emplacement: string; children: ReactNode; className?: string }) {
-  const ouvrir = useDemandeInfos();
-  const { pathname } = useLocation();
+export function LienDemande({ children, className }: { emplacement: string; children: ReactNode; className?: string }) {
   return (
-    <button type="button" className={className} onClick={() => ouvrir(`${pathname} · ${emplacement}`)}>
+    <a href={ICLOSED_URL} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
-    </button>
+    </a>
   );
 }
 

@@ -60,7 +60,7 @@ Un article = un fichier `content/blog/<slug>.md` : en-tête YAML (titre, descrip
 categorie, mot_cle, offre, brouillon, faq) puis le texte en Markdown. Le plugin
 `noesis-blog-markdown` de `vite.config.ts` le convertit en HTML au build ; `src/blog/articles.ts`
 liste les articles, `src/pages/blog/` contient l'accueil du blog et le modèle d'article (sommaire,
-FAQ, appel à l'action qui ouvre la fenêtre « Parlons de votre projet », articles liés, données
+FAQ, appel à l'action vers la prise de rendez-vous iClosed, articles liés, données
 structurées BlogPosting + fil d'Ariane + FAQ).
 
 Publier un article :
@@ -101,6 +101,14 @@ choix gardé), la balise GTM, puis `public/consentement.js` (bandeau cookies, r�
   la balise) ou se déclencher sur l'événement `cookie_consent_update`, sinon elle tourne sans accord.
 - Changer le format du choix : passer `VERSION` à 2 dans `consentement.js` **et** `c.v === 2` dans
   les deux copies du défaut (index.html, `BLOC` de balise_gtm.py) : tout le monde revoit le bandeau.
+
+## Boutons « Parler de votre projet » : iClosed direct
+
+Depuis le 04/12/2026 (demande d'Ugo), tous les boutons d'appel à l'action du site (`BoutonDemande`,
+`LienDemande` de `src/components/DemandeInfos.tsx`, et le bouton de l'en-tête dans `Navbar.tsx`)
+ouvrent `ICLOSED_URL` (`src/data/content.ts`) dans un nouvel onglet, comme avant le 14/11. La
+fenêtre formulaire « Parlons de votre projet » reste dans `DemandeInfos.tsx`, mais plus rien ne
+l'ouvre : ne pas la rebrancher sans demande d'Ugo.
 
 ## Liens vers les ressources depuis le site React
 
