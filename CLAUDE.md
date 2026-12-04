@@ -77,6 +77,22 @@ une réponse claire dès le premier paragraphe, un lien vers l'offre concernée.
 ligne depuis le 14/11/2026 (lien « Blog » dans le menu et le pied de page). Écrire les montants avec
 des espaces insécables (2 500 €) pour qu'ils ne se coupent pas en fin de ligne.
 
+## Outils dans un article
+
+Un article peut insérer un outil interactif avec le repère `<!-- simulateur:<nom> -->` sur sa propre
+ligne (liste `SIMULATEURS` de `src/pages/blog/BlogArticle.tsx`). Seul outil aujourd'hui : `logiciel`, le
+simulateur de prix de `/blog/prix-logiciel-sur-mesure#simulateur` (composant
+`src/components/blog/SimulateurLogiciel.tsx`, montants dans `src/data/simulateur.ts`, calés sur
+2 500 à 10 000 € HT). Le texte qui suit l'outil reçoit la classe `article-suite` (pas de chapeau).
+
+## Pages d'offre détaillées
+
+`/crm-sur-mesure` et `/erp-sur-mesure` (depuis le 04/12/2026) : un seul modèle,
+`src/pages/services/OffreSurMesure.tsx`, et leurs textes dans `src/data/offres.ts`. Une nouvelle page
+de ce type = une entrée de `OFFRES_DETAIL`, une route dans `src/routes.tsx`, une ligne dans
+`public/sitemap.xml`, dans `PAGES_SITE` et dans la liste des offres de `llms_txt()`
+(`scripts/seo_ressources.py`), et un lien dans `SOUS_OFFRES` (pied de page).
+
 ## Balises des pages du site React
 
 Titre, description, canonical, aperçus et données structurées passent par le composant
