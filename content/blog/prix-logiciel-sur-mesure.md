@@ -1,11 +1,14 @@
 ---
 titre: "Combien coûte un logiciel sur mesure pour une PME ?"
-description: "De 2 500 à 10 000 € chez NoesisAI, contre 15 000 € et plus en agence classique : ce qui fait le prix d'un logiciel sur mesure pour une PME."
+description: "De 2 500 à 10 000 € chez NoesisAI, contre 15 000 € et plus en agence : ce qui fait le prix d'un logiciel sur mesure, et un simulateur pour estimer le vôtre."
 date: 2026-11-14
+maj: 2026-12-04
 categorie: logiciel-metier
 mot_cle: "logiciel sur mesure prix"
 brouillon: false
 faq:
+  - q: "Comment estimer le prix de mon logiciel sur mesure ?"
+    r: "Avec le simulateur de cet article : nombre d'utilisateurs, rôles, étapes couvertes, connexions à vos outils, IA et reprise des données donnent une fourchette immédiate, comparée aux grilles des agences. Le devis précis se fait après un premier échange offert."
   - q: "Quel est le prix d'un logiciel sur mesure ?"
     r: "Chez NoesisAI, de 2 500 € à environ 10 000 € pour une PME, selon le nombre d'utilisateurs et les fonctionnalités. Les agences de développement classiques annoncent plutôt 15 000 à 50 000 € pour une première version, et jusqu'à 150 000 € pour une application complète."
   - q: "Faut-il payer un abonnement après la mise en ligne ?"
@@ -18,7 +21,7 @@ faq:
     r: "Oui, et c'est souvent le mieux : on démarre par l'étape qui vous fait perdre le plus de temps, on la met en service, puis on ajoute les suivantes. Le budget s'étale avec."
 ---
 
-Chez NoesisAI, un logiciel sur mesure pour une PME coûte de **2 500 € à environ 10 000 €**. Le prix dépend surtout de deux choses : le nombre de personnes qui vont l'utiliser et les fonctionnalités qu'il doit couvrir. Dans les agences de développement classiques, les grilles publiées démarrent plutôt autour de 15 000 € et dépassent souvent 50 000 €. Voici d'où viennent ces écarts, et comment estimer votre budget avant de demander un devis.
+Chez NoesisAI, un logiciel sur mesure pour une PME coûte de **2 500 € à environ 10 000 €**. Le prix dépend surtout de deux choses : le nombre de personnes qui vont l'utiliser et les fonctionnalités qu'il doit couvrir. Dans les agences de développement classiques, les grilles publiées démarrent plutôt autour de 15 000 € et dépassent souvent 50 000 €. Voici d'où viennent ces écarts, et comment estimer votre budget en une minute avec [notre simulateur](#simulateur).
 
 ## Les prix d'un logiciel sur mesure en 2026
 
@@ -81,10 +84,10 @@ Un logiciel du marché reste le bon choix quand il couvre l'essentiel de votre f
 
 Pour aller plus loin, notre guide [le logiciel qui s'adapte à votre entreprise](/ressources/logiciel-sur-mesure-ia) montre à quoi ressemble un outil unique pour toute l'équipe, IA comprise.
 
-## Estimer votre budget en trois questions
+## Simulateur : le prix de votre logiciel sur mesure en une minute
 
-1. **Combien de personnes utiliseront l'outil, et avec quels rôles ?**
-2. **Quelles étapes de votre activité doit-il couvrir ?** De la demande client à la facture, ou une seule étape pour commencer.
-3. **Avec quels outils doit-il échanger ?** Comptabilité, agenda, messagerie, logiciel existant.
+Six questions, et l'estimation se met à jour à chaque choix. Elle part de nos prix publiés et des grilles d'agences relevées en novembre 2026.
 
-Avec ces trois réponses, nous pouvons vous donner une fourchette dès le premier échange. Vous pouvez aussi voir [des exemples de projets](/projets) ou [notre offre de logiciel métier sur mesure](/logiciel-metier).
+<!-- simulateur:logiciel -->
+
+Ce sont les mêmes questions que nous posons au premier échange pour vous donner une fourchette ferme. Vous pouvez aussi voir [des exemples de projets](/projets) ou [notre offre de logiciel métier sur mesure](/logiciel-metier).

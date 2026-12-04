@@ -247,6 +247,8 @@
 @layer components {
   .article-corps { @apply max-w-[720px] text-[17px] leading-[1.8] text-slate-700; }
   .article-corps > p:first-child { @apply text-[19px] leading-[1.7] text-slate-800; }
+  /* Texte repris après un outil inséré dans l'article (simulateur) : pas de chapeau. */
+  .article-corps.article-suite > p:first-child { @apply text-[17px] leading-[1.8] text-slate-700; }
   .article-corps > * + * { @apply mt-5; }
   .article-corps h2 { @apply mt-14 scroll-mt-28 font-display text-2xl font-semibold leading-snug tracking-[-0.03em] text-[#0b0b0f] sm:text-[1.75rem]; }
   .article-corps h3 { @apply mt-8 scroll-mt-28 font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#0b0b0f]; }

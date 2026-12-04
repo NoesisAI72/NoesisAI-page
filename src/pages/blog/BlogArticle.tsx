@@ -5,10 +5,17 @@ import { BoutonDemande } from "../../components/DemandeInfos";
 import { Chevrons } from "../../components/ui/Button";
 import { Partage } from "../../components/blog/Partage";
 import { Sommaire, SommaireMobile } from "../../components/blog/Sommaire";
+import { SimulateurLogiciel } from "../../components/blog/SimulateurLogiciel";
 import { ARTICLES, CATEGORIES, dateLongue, trouverArticle, type Article } from "../../blog/articles";
 import { NotFound } from "../NotFound";
 
 const SITE = "https://noesisai.fr";
+
+/** Outils interactifs qu'un article peut insérer avec un repère <!-- simulateur:<nom> --> dans son texte. */
+const SIMULATEURS: Record<string, () => JSX.Element> = {
+  logiciel: SimulateurLogiciel,
+};
+const REPERE_SIMULATEUR = /<!--\s*simulateur:([a-z-]+)\s*-->/;
 const AUTEUR = {
   "@type": "Person",
   name: "Ugo Sartini",
@@ -182,7 +189,18 @@ export function BlogArticle() {
               </div>
             )}
 
-            <article className="article-corps mt-10" dangerouslySetInnerHTML={{ __html: a.html }} />
+            <article className="mt-10">
+              {a.html.split(REPERE_SIMULATEUR).map((morceau, i) => {
+                if (i % 2 === 1) {
+                  const Outil = SIMULATEURS[morceau];
+                  return Outil ? <Outil key={i} /> : null;
+                }
+                if (!morceau.trim()) return null;
+                return (
+                  <div key={i} className={i === 0 ? "article-corps" : "article-corps article-suite"} dangerouslySetInnerHTML={{ __html: morceau }} />
+                );
+              })}
+            </article>
 
             {a.faq && a.faq.length > 0 && (
               <section className="mt-16" aria-labelledby="faq-article">
