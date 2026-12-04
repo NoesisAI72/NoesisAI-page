@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/guide-ia-claude-entreprise">
+<title>Le guide de l'IA et de Claude en entreprise - NoesisAI</title>
+<meta name="description" content="Implémenter l&#x27;IA et Claude en entreprise : audit, connectique, choix entre Claude, n8n ou un outil métier, 5 niveaux d&#x27;autonomie, 16 vidéos, 13 prompts et des skills.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Le guide de l&#x27;IA et de Claude en entreprise : la méthode, 16 vidéos, 13 prompts et des skills">
+<meta property="og:description" content="Implémenter l&#x27;IA et Claude en entreprise : audit, connectique, choix entre Claude, n8n ou un outil métier, 5 niveaux d&#x27;autonomie, 16 vidéos, 13 prompts et des skills.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#7c3aed;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/guide-ia-claude-entreprise">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/guide-ia-claude-entreprise.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le guide de l&#x27;IA et de Claude en entreprise">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le guide de l&#x27;IA et de Claude en entreprise">
+<meta name="twitter:description" content="Implémenter l&#x27;IA et Claude en entreprise : audit, connectique, choix entre Claude, n8n ou un outil métier, 5 niveaux d&#x27;autonomie, 16 vidéos, 13 prompts et des skills.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/guide-ia-claude-entreprise.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://noesisai.fr/ressources/guide-ia-claude-entreprise#article", "headline": "Le guide de l'IA et de Claude en entreprise", "description": "Implémenter l'IA et Claude en entreprise : audit, connectique, choix entre Claude, n8n ou un outil métier, 5 niveaux d'autonomie, 16 vidéos, 13 prompts et des skills.", "image": "https://noesisai.fr/ressources/og/guide-ia-claude-entreprise.jpg", "url": "https://noesisai.fr/ressources/guide-ia-claude-entreprise", "mainEntityOfPage": "https://noesisai.fr/ressources/guide-ia-claude-entreprise", "inLanguage": "fr-FR", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "Ugo Sartini", "url": "https://noesisai.fr/a-propos", "sameAs": ["https://www.linkedin.com/in/ugo-sartini-automatisation-ia/", "https://www.instagram.com/ugoia2025/"]}, "publisher": {"@type": "Organization", "name": "NoesisAI", "url": "https://noesisai.fr/", "logo": {"@type": "ImageObject", "url": "https://noesisai.fr/logos/noesis-mark.png", "width": 350, "height": 350}}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noesisai.fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://noesisai.fr/ressources"}, {"@type": "ListItem", "position": 3, "name": "Le guide de l'IA et de Claude en entreprise", "item": "https://noesisai.fr/ressources/guide-ia-claude-entreprise"}]}]}</script>
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Le guide de l'IA et de Claude en entreprise</h1>
+    <p class="sub">La méthode qu'on applique en mission, de l'audit au déploiement, puis toutes nos ressources au même endroit : 16 vidéos, 13 prompts prêts à copier, des skills Claude à installer, nos meilleurs guides, et Claude, ChatGPT ou n8n : lequel pour quel besoin. À jour au 4 décembre 2026.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource (scoping local) --- */
+      main.resource .wrap p a,main.resource .callout a,main.resource td a,main.resource li a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2{scroll-margin-top:24px}
+      .resource .plus{font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+      .resource p.credit{font-size:13.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.55}
+      .resource h3.phase{margin:44px 0 10px;font-size:19px;scroll-margin-top:24px}
+      .som-t{margin:28px 0 -14px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+      .som{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+      .som>a{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.3;text-decoration:none;transition:border-color .15s}
+      .som>a:hover{border-color:var(--ink-3)}
+      .som b{flex:0 0 30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:14px}
+      .som small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:2px}
+      .partie{margin:58px 0 -6px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-family:'Poppins',sans-serif;font-weight:700;font-size:20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;scroll-margin-top:24px}
+      .partie span{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:var(--accent-a)}
+      .etapes{display:grid;gap:10px;margin:18px 0}
+      .etape{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px}
+      .etape-n{width:32px;height:32px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--ink)}
+      .resource .etape h3{margin:4px 0 3px;font-size:16.5px}
+      .resource .etape p{margin:0;font-size:15px;line-height:1.6;min-width:0}
+      .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+      .trois>div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px}
+      .resource .trois h3{margin:0 0 5px;font-size:16px}
+      .resource .trois p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+      .chip{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:0 4px 0 0;white-space:nowrap;vertical-align:1px}
+      .chip.ok{color:var(--green);border-color:rgba(4,120,87,.28);background:rgba(4,120,87,.06)}
+      .chip.wip{color:#b45309;border-color:rgba(180,83,9,.28);background:rgba(180,83,9,.06)}
+      .chip.doc,.chip.n{color:var(--accent-a);border-color:rgba(124,58,237,.28);background:rgba(124,58,237,.06)}
+      .cas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+      .cas>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px 12px}
+      .resource .cas h3{margin:0 0 8px;font-size:17px}
+      .resource .cas ul{margin:0 0 6px;padding:0;display:grid;gap:8px;list-style:none}
+      .resource .cas ul li{font-size:14.5px;line-height:1.5;margin:0;padding-left:0}
+      .resource .cas ul li::before{display:none}
+      .resource .cas .chips{display:block;margin-top:3px}
+      .resource .cas p.voir{font-size:13.5px;color:var(--ink-3);margin:6px 0 0;line-height:1.5}
+      .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 22px}
+      .vgrid>a{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 13px;color:var(--ink);text-decoration:none;transition:border-color .15s}
+      .vgrid>a:hover{border-color:var(--ink-3)}
+      .vgrid .play{width:38px;height:38px;border-radius:50%;background:var(--accent-a);display:flex;align-items:center;justify-content:center}
+      .vgrid .play svg{width:14px;height:14px;margin-left:2px;fill:#fff}
+      .vgrid b{display:block;font-size:15px;line-height:1.3;font-weight:600}
+      .vgrid small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px}
+      .vplayer{position:relative;padding-bottom:56.25%;height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:18px 0 8px;background:#0b0b0f}
+      .vplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+      .resource p.vcap{font-size:13.5px;color:var(--ink-3);margin:0 0 20px;line-height:1.5}
+      .resource p.envideo{font-size:14.5px;line-height:1.7;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+      .resource h3.ptitre{margin:34px 0 4px}
+      .resource p.pfor{font-size:14px;color:var(--ink-3);margin:0 0 6px;line-height:1.5}
+      .resource p.psrc{font-size:13.5px;color:var(--ink-3);margin:-10px 0 18px}
+      .biblio{margin:16px 0 22px;display:grid;gap:8px}
+      .biblio details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:0 15px}
+      .biblio summary{cursor:pointer;list-style:none;padding:13px 0;font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+      .biblio summary::-webkit-details-marker{display:none}
+      .biblio summary small{font-family:'Inter',sans-serif;font-weight:500;font-size:13px;color:var(--ink-3);white-space:nowrap;margin-left:auto}
+      .biblio summary::after{content:"+";font-family:'Inter',sans-serif;font-weight:500;font-size:20px;color:var(--ink-3);margin-left:6px}
+      .biblio details[open] summary::after{content:"–"}
+      .resource .biblio ul{margin:0 0 14px;padding:0;columns:2;column-gap:22px;list-style:none}
+      .resource .biblio ul li{font-size:14.5px;line-height:1.45;margin:0 0 7px;break-inside:avoid;padding-left:0}
+      .resource .biblio ul li::before{display:none}
+      table.matrix td{vertical-align:top}
+      table.cmp td+td{font-size:14px}
+      .prompt pre{max-height:none}
+      @media(max-width:700px){
+        .som,.cas,.vgrid{grid-template-columns:1fr;gap:8px}
+        .trois{grid-template-columns:1fr}
+        .resource .biblio ul{columns:1}
+        .tscroll table.matrix,.tscroll table.matrix tbody,.tscroll table.matrix tr{display:block;width:auto}
+        .tscroll table.matrix{border:0;background:none}
+        .tscroll table.matrix thead{display:none}
+        .tscroll table.matrix tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:6px 0;background:var(--card)}
+        .tscroll table.matrix td{display:block;border:0;padding:5px 13px}
+        .tscroll table.matrix td::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+      }
+    </style>
+    <p class="lead reveal">Ça va tellement vite que beaucoup piochent à droite à gauche : un pack ici, un tuto là, sans méthode. Résultat, des outils installés, et aucune idée claire de comment les faire adopter par l'équipe, ni jusqu'où ça peut aller. Ce guide remet de l'ordre. D'abord la méthode qu'on applique dans des PME du BTP, de l'immobilier, du transport ou du recrutement. Ensuite la totale : tout ce qu'on a publié, rangé au même endroit.</p>
+    <p class="som-t reveal">La méthode</p>
+    <nav class="som reveal" aria-label="Sommaire">
+      <a href="#commencer"><b>1</b><span>Par où commencer<small>De l'audit au déploiement, en 5 étapes</small></span></a>
+      <a href="#niveaux"><b>2</b><span>Les 5 niveaux d'autonomie<small>Du conseiller à l'équipe d'agents</small></span></a>
+      <a href="#cas"><b>3</b><span>Les cas d'usage, métier par métier<small>Ce qu'on a vraiment mis en place</small></span></a>
+      <a href="#former"><b>4</b><span>Former tes équipes<small>Pour qu'elles s'en servent vraiment</small></span></a>
+      <a href="#deconseille"><b>5</b><span>Ce qu'on déconseille d'automatiser<small>Parce que ça existe aussi</small></span></a>
+    </nav>
+    <p class="som-t reveal">La totale</p>
+    <nav class="som reveal" aria-label="Sommaire">
+      <a href="#videos"><b>6</b><span>16 vidéos<small>Pour creuser chaque sujet</small></span></a>
+      <a href="#prompts"><b>7</b><span>13 prompts prêts à copier<small>Les meilleurs de nos guides</small></span></a>
+      <a href="#skills"><b>8</b><span>Les skills Claude à installer<small>Et comment les installer</small></span></a>
+      <a href="#guides"><b>9</b><span>Tous nos guides, rangés<small>Plus de 100 ressources par sujet</small></span></a>
+      <a href="#comparatif"><b>10</b><span>Claude, ChatGPT ou n8n<small>Lequel pour quel besoin</small></span></a>
+    </nav>
+    <div class="partie reveal" id="methode">Partie 1 · La méthode <span>de l'audit au déploiement</span></div>
+    <h2 class="reveal" id="commencer"><span class="numtag">1</span>Par où commencer : de l'audit au déploiement</h2>
+    <p class="reveal">La règle qui décide de tout : <strong>on ne commence jamais par l'outil.</strong> On commence par comprendre comment l'entreprise fonctionne vraiment. Voici les 5 étapes qu'on suit en mission, dans cet ordre.</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>L'audit opérationnel et organisationnel</h3><p>Faire ressortir les process et les outils : qui fait quoi, avec quoi, combien de temps, où ça coince.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>L'audit de connectique</h3><p>Pour chaque outil : ce qui se branche par API, ce qui se branche à l'IA, ce qui reste fermé.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Le choix des solutions</h3><p>Claude, n8n ou un outil métier, selon le besoin. Le sur-mesure seulement si rien ne colle.</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Le premier POC</h3><p>Un seul process, fréquent, déjà fait à la main, vérifiable. Testé avec ceux qui font la tâche.</p></div></div>
+      <div class="etape"><div class="etape-n">5</div><div><h3>Le déploiement</h3><p>On élargit, on forme, on suit. Le deuxième chantier va beaucoup plus vite.</p></div></div>
+    </div>
+    <h3 class="phase reveal" id="audit">Étape 1 · L'audit opérationnel et organisationnel</h3>
+    <p class="reveal">Objectif : une photo honnête de l'entreprise, avant de parler d'IA. On regarde trois choses.</p>
+    <div class="trois reveal">
+      <div><h3>L'organisation</h3><p>Qui fait quoi, qui décide, qui valide. Les rôles réels, pas l'organigramme.</p></div>
+      <div><h3>Les process</h3><p>Chaque tâche qui revient : sa fréquence, son temps, ce qui la déclenche (un mail, un appel, une date), ce qu'elle produit.</p></div>
+      <div><h3>Les outils</h3><p>Tout ce qui sert vraiment : CRM, messagerie, compta, logiciel métier, tableurs, papier, WhatsApp. Et où vivent les données.</p></div>
+    </div>
+    <p class="reveal"><strong>Le livrable : une cartographie des process et des outils.</strong> Un tableur suffit. Elle ressemble à ça :</p>
+    <div class="tscroll reveal"><table class="matrix ">
+      <thead><tr><th>Tâche</th><th>Qui</th><th>Fréquence</th><th>Outil</th><th>Où ça coince</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Tâche">Traiter une demande de devis</td><td data-l="Qui">Gérant</td><td data-l="Fréquence">Plusieurs par semaine</td><td data-l="Outil">Boîte mail, tableur</td><td data-l="Où ça coince">Noyée dans les mails</td></tr>
+        <tr><td data-l="Tâche">Relancer les impayés</td><td data-l="Qui">Comptabilité</td><td data-l="Fréquence">Chaque semaine</td><td data-l="Outil">Logiciel de compta</td><td data-l="Où ça coince">Oubliée, ou trop tard</td></tr>
+        <tr><td data-l="Tâche">Saisir les heures</td><td data-l="Qui">Chaque salarié</td><td data-l="Fréquence">Chaque jour</td><td data-l="Outil">Papier</td><td data-l="Où ça coince">Ressaisie en fin de mois</td></tr>
+        <tr><td data-l="Tâche">Compte rendu de rendez-vous</td><td data-l="Qui">Commercial</td><td data-l="Fréquence">Après chaque rendez-vous</td><td data-l="Outil">Traitement de texte</td><td data-l="Où ça coince">Tapé le soir, ou jamais</td></tr>
+        <tr><td data-l="Tâche">Répondre aux questions récurrentes</td><td data-l="Qui">Accueil</td><td data-l="Fréquence">Chaque jour</td><td data-l="Outil">Téléphone, mail</td><td data-l="Où ça coince">Toujours les mêmes réponses</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout reveal"><b>Astuce de mission :</b> demande aussi à chacun ce qui l'agace le plus dans sa journée. Les meilleures pistes sont souvent là : répétitif, frustrant, à faible valeur, et tout le monde aimerait le voir disparaître.</div>
+    <div class="callout warn reveal"><b>Règle :</b> l'IA ne corrige pas un process flou, elle l'accélère. Si deux personnes font la même tâche de deux façons, mets-les d'accord sur le papier avant d'automatiser quoi que ce soit.</div>
+    <p class="reveal">Un process qui n'existe que dans ta tête ? Fais-toi interviewer par Claude :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt · faire sortir un process de ta tête</span><button class="copy" type="button">Copier</button></div>
+<pre>Je veux mettre par écrit le process « [NOM DU PROCESS] » de mon entreprise.
+
+Interviewe-moi. Règles :
+- Une seule question à la fois. Attends ma réponse avant la suivante.
+- Commence par le déclencheur et le résultat attendu, puis les étapes, puis les règles de décision, puis les exceptions.
+- Quand je réponds de façon vague (« ça dépend », « on voit au cas par cas »), demande-moi un exemple réel et la règle qui se cache derrière.
+- Demande-moi qui valide, et à partir de quel seuil.
+- Demande-moi quel outil sert à chaque étape, et où se trouvent les informations.
+
+Quand tu as tout :
+1. Rédige la fiche du process, lisible par n'importe qui dans l'équipe.
+2. Ajoute un tableau : étape, qui, outil utilisé, temps estimé, ce qui coince.
+3. Liste les zones encore floues : ce sont les décisions à prendre avant d'automatiser quoi que ce soit.</pre>
+    </div>
+    <p class="psrc reveal">Adapté de notre guide <a href="/ressources/equipe-55-agents-claude-code">Monter une équipe de 55 agents IA dans Claude Code</a>, en version sans technique.</p>
+    <h3 class="phase reveal" id="connectique">Étape 2 · L'audit de connectique</h3>
+    <p class="reveal">On reprend chaque outil de la cartographie et on répond à une seule question : <strong>comment l'IA peut-elle y accéder ?</strong> Il existe quatre portes, de la plus solide à la plus fragile.</p>
+    <div class="tscroll reveal"><table class="matrix ">
+      <thead><tr><th>La porte</th><th>Ce que ça veut dire</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td data-l="La porte"><b>Par API</b></td><td data-l="Ce que ça veut dire">La porte officielle du logiciel, prévue pour les échanges entre logiciels. n8n ou un développeur s'y branche.</td><td data-l="Exemple">Une fiche se crée dans ton CRM dès qu'un formulaire est rempli.</td></tr>
+        <tr><td data-l="La porte"><b>Par connecteur IA</b></td><td data-l="Ce que ça veut dire">Claude se branche directement sur l'outil (les techniciens parlent de « MCP »). Tu lui parles, il va chercher l'information.</td><td data-l="Exemple">« Prépare mon rendez-vous de 14 h » : agenda, mails et dossier client croisés.</td></tr>
+        <tr><td data-l="La porte"><b>Par l'écran</b></td><td data-l="Ce que ça veut dire">Ni API ni connecteur : Claude pilote le logiciel comme toi, dans le navigateur.</td><td data-l="Exemple">Recopier des informations d'un vieux logiciel métier vers un tableur.</td></tr>
+        <tr><td data-l="La porte"><b>Par fichier ou par mail</b></td><td data-l="Ce que ça veut dire">Dernier recours : un export régulier, ou les mails automatiques que le logiciel envoie déjà.</td><td data-l="Exemple">L'export du lundi, relu par Claude.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout warn reveal"><b>La porte « écran » reste fragile :</b> un bouton qui change de place et le travail s'arrête. Bien pour un usage ponctuel, piloté par une personne. Pas pour un process qui doit tourner seul. Le mode d'emploi : <a href="/ressources/claude-logiciels-sans-api">Claude dans tes logiciels sans API</a>.</div>
+    <p class="reveal">Chaque outil reçoit ensuite un verdict. C'est la grille de nos audits :</p>
+    <div class="tscroll reveal"><table class="matrix ">
+      <thead><tr><th>Verdict</th><th>Ce qu'on a trouvé</th><th>Ce qu'on en fait</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Verdict"><b>✓ Ouvert</b></td><td data-l="Ce qu&#x27;on a trouvé">Une documentation publique et des connecteurs officiels (n8n, Zapier, Make ou Claude)</td><td data-l="Ce qu&#x27;on en fait">On branche. C'est simple.</td></tr>
+        <tr><td data-l="Verdict"><b>✓ Faisable</b></td><td data-l="Ce qu&#x27;on a trouvé">Une API documentée mais limitée, ou des connecteurs sans documentation</td><td data-l="Ce qu&#x27;on en fait">On branche, avec un peu plus de travail.</td></tr>
+        <tr><td data-l="Verdict"><b>⚠ À négocier</b></td><td data-l="Ce qu&#x27;on a trouvé">Rien de public, mais des intégrations existent chez d'autres clients</td><td data-l="Ce qu&#x27;on en fait">On demande l'accès à l'éditeur.</td></tr>
+        <tr><td data-l="Verdict"><b>✗ Boîte noire</b></td><td data-l="Ce qu&#x27;on a trouvé">Aucune porte, et un éditeur qui assume de rester fermé</td><td data-l="Ce qu&#x27;on en fait">On contourne : mails, exports, écran.</td></tr>
+        <tr><td data-l="Verdict"><b>○ À identifier</b></td><td data-l="Ce qu&#x27;on a trouvé">Nom d'outil incertain, produit introuvable</td><td data-l="Ce qu&#x27;on en fait">On clarifie avec toi avant de conclure.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout reveal"><b>Règle absolue :</b> pas de verdict « Ouvert » ou « Faisable » sans la documentation de l'éditeur sous les yeux. Sans source, c'est au mieux « À négocier ».</div>
+    <p class="reveal">Tu peux dégrossir ce travail seul, avec la recherche web de Claude :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt · pré-audit de connectique</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es consultant en intégration de logiciels. Je veux savoir comment l'IA peut accéder à chacun de mes outils.
+
+Mes outils : [liste : CRM, messagerie, logiciel de compta, logiciel métier, agenda…]
+
+Pour chaque outil, cherche sur le web et sur le site de l'éditeur :
+1. Le nom exact de l'éditeur et l'adresse de son site officiel.
+2. S'il a une API publique documentée (donne le lien de la documentation).
+3. S'il a un connecteur officiel pour Claude, et des connecteurs pour n8n, Zapier ou Make.
+4. S'il prévient automatiquement un autre logiciel quand quelque chose change (webhooks).
+
+Puis donne un verdict par outil : Ouvert, Faisable, À négocier, Boîte noire ou À identifier.
+
+Règles :
+- Pas de verdict « Ouvert » ou « Faisable » sans lien vers la documentation officielle.
+- Si tu ne trouves rien, écris « rien trouvé ». N'invente pas.
+- Termine par un tableau : outil, verdict, porte d'accès conseillée (API, connecteur IA, écran, fichier), lien source.</pre>
+    </div>
+    <p class="plus reveal">Un pré-audit, pas un audit : les verdicts « À négocier » et « Boîte noire » se confirment avec l'éditeur ou un technicien.</p>
+    <h3 class="phase reveal" id="choix">Étape 3 · Le choix : Claude, n8n ou un outil métier</h3>
+    <p class="reveal">C'est seulement maintenant qu'on choisit. L'outil découle du résultat visé, jamais l'inverse.</p>
+    <div class="tscroll reveal"><table class="matrix ">
+      <thead><tr><th>Ta situation</th><th>Ce qui marche le mieux</th><th>Pourquoi</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Ta situation">Des tâches variées, propres à chaque personne : rédiger, analyser, préparer</td><td data-l="Ce qui marche le mieux"><span class="star">★</span> <b>Claude</b>, avec ses connecteurs et une équipe formée</td><td data-l="Pourquoi">Une personne pilote, Claude s'adapte à chaque demande.</td></tr>
+        <tr><td data-l="Ta situation">Un process répétitif, en volume, avec un déclencheur clair (mail reçu, formulaire, appel)</td><td data-l="Ce qui marche le mieux"><span class="star">★</span> <b>n8n</b>, avec l'IA de Claude branchée dedans</td><td data-l="Pourquoi">Ça tourne seul, jour et nuit, et ça coûte bien moins cher qu'un assistant sollicité à chaque passage.</td></tr>
+        <tr><td data-l="Ta situation">Un besoin standard, bien couvert par le marché : compta, paie, signature, CRM</td><td data-l="Ce qui marche le mieux"><b>Un outil métier du marché</b></td><td data-l="Pourquoi">Inutile de réinventer ce qui existe. Beaucoup intègrent déjà de l'IA.</td></tr>
+        <tr><td data-l="Ta situation">Une façon de travailler propre à ton métier, plusieurs personnes, des infos à relier</td><td data-l="Ce qui marche le mieux"><b>Un outil sur mesure</b></td><td data-l="Pourquoi">Quand aucun logiciel ne colle à ton organisation. Voir <a href="/ressources/logiciel-sur-mesure-ia">Le logiciel qui s'adapte à ton entreprise : le guide pour tout réunir dans un seul outil, IA comprise</a>.</td></tr>
+        <tr><td data-l="Ta situation">Des données très sensibles</td><td data-l="Ce qui marche le mieux"><b>Une IA hébergée chez toi ou en Europe</b></td><td data-l="Pourquoi">Tes données ne sortent pas. Voir <a href="/ressources/posseder-son-ia">L'IA que tu possèdes, pas celle que tu loues</a>.</td></tr>
+        <tr><td data-l="Ta situation">Le téléphone</td><td data-l="Ce qui marche le mieux"><b>Un agent vocal</b> : ligne, voix, IA et n8n</td><td data-l="Pourquoi">Il décroche hors horaires et crée la fiche dans le CRM.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout win reveal"><b>Le réflexe :</b> une personne pilote à chaque fois → Claude. Ça doit tourner sans personne → n8n. Le marché le fait déjà bien → l'outil métier.</div>
+    <p class="reveal">Pour faire ce tri sur tes propres tâches :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt · choisir l'outil, tâche par tâche</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es mon conseiller en outils d'IA. Sois concret et honnête, sans jargon.
+
+Mon activité : [ton métier, la taille de l'équipe]
+Ce que j'utilise déjà : [Google ou Microsoft, ton CRM, ton logiciel de facturation, tes abonnements IA]
+
+Mes 3 tâches les plus répétitives :
+1. [tâche]
+2. [tâche]
+3. [tâche]
+
+Pour chaque tâche, réponds avec moi à ces 3 questions. Si une réponse te manque, pose-moi la question au lieu de supposer :
+1. Le process existe-t-il déjà à la main, de façon claire et répétable ?
+2. Qui ou quoi le déclenche : une personne, ou un événement (mail reçu, formulaire, appel, horaire) ?
+3. Que se passe-t-il si l'IA se trompe : sans gravité, ou un coût client, argent, juridique ? Les données sont-elles sensibles ?
+
+Puis, tâche par tâche, conclus :
+- augmenter une personne ou automatiser le process ;
+- le niveau d'autonomie visé, de 1 (l'IA conseille) à 5 (une équipe d'agents) ;
+- l'outil le plus simple pour commencer cette semaine, en partant de ce que j'utilise déjà ;
+- ce qui doit rester sous validation humaine.
+
+Termine par la tâche à attaquer en premier, et pourquoi.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/panorama-2026-outils-ia">Panorama 2026 des outils IA : les 17 outils, et lequel travaille pour toi</a>.</p>
+    <h3 class="phase reveal" id="poc">Étape 4 · Le premier POC</h3>
+    <p class="reveal">Un POC, c'est une preuve sur un seul process, en vrai, avec les gens qui font la tâche. On le choisit avec trois critères : <strong>fréquent</strong> (il revient chaque semaine), <strong>déjà fait à la main</strong> (tu sais à quoi ressemble un bon résultat) et <strong>vérifiable</strong> (quelqu'un relit le résultat d'un coup d'œil).</p>
+    <div class="tscroll reveal"><table class="matrix ">
+      <thead><tr><th>Tâche</th><th>Fréquente</th><th>Vérifiable</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Tâche">Trier les demandes qui arrivent par mail</td><td data-l="Fréquente">Oui</td><td data-l="Vérifiable">Oui</td><td data-l="Verdict"><span class="star">★</span> Excellent départ</td></tr>
+        <tr><td data-l="Tâche">Rédiger un devis ou une proposition à partir de notes</td><td data-l="Fréquente">Oui</td><td data-l="Vérifiable">Oui</td><td data-l="Verdict"><span class="star">★</span> Excellent départ</td></tr>
+        <tr><td data-l="Tâche">Comptes rendus de rendez-vous ou de réunion</td><td data-l="Fréquente">Oui</td><td data-l="Vérifiable">Oui</td><td data-l="Verdict">Bon candidat</td></tr>
+        <tr><td data-l="Tâche">Changer tout ton logiciel de gestion d'un coup</td><td data-l="Fréquente">Non</td><td data-l="Vérifiable">Difficile</td><td data-l="Verdict">Pas en premier</td></tr>
+        <tr><td data-l="Tâche">Un agent qui « gère tout » sans relecture</td><td data-l="Fréquente">?</td><td data-l="Vérifiable">Non</td><td data-l="Verdict">Piège</td></tr>
+      </tbody>
+    </table></div>
+    <p class="reveal">Plusieurs candidats ? Note chacun sur l'impact et sur l'effort, puis range-les :</p>
+    <div class="tscroll reveal"><table class="matrix ">
+      <thead><tr><th>Case</th><th>Impact et effort</th><th>Quoi en faire</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Case"><b>Quick wins</b></td><td data-l="Impact et effort">Impact haut, effort bas</td><td data-l="Quoi en faire"><span class="star">★</span> Attaquer en premier. C'est l'élan.</td></tr>
+        <tr><td data-l="Case"><b>Projets stratégiques</b></td><td data-l="Impact et effort">Impact haut, effort haut</td><td data-l="Quoi en faire">Planifier, avec un partenaire.</td></tr>
+        <tr><td data-l="Case"><b>Petits plus</b></td><td data-l="Impact et effort">Impact bas, effort bas</td><td data-l="Quoi en faire">Si tu as le temps.</td></tr>
+        <tr><td data-l="Case"><b>Pièges</b></td><td data-l="Impact et effort">Impact bas, effort haut</td><td data-l="Quoi en faire">Ne pas faire.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout warn reveal"><b>Le piège :</b> attaquer d'abord le gros projet stratégique. Un échec au démarrage casse l'élan IA de toute l'entreprise. Une petite victoire visible vaut mieux qu'un grand échec.</div>
+    <p class="reveal"><strong>Avant de lancer, cinq questions.</strong></p>
+    <ul class="reveal">
+      <li>Quel résultat précis ? Pas « gagner du temps », mais « libérer 8 heures par semaine sur le tri des mails ».</li>
+      <li>Combien coûte l'inaction aujourd'hui ? Sans ce chiffre, impossible de juger le retour.</li>
+      <li>Quels outils sont déjà en place ? On s'appuie sur l'existant, on ne le remplace pas pour le plaisir.</li>
+      <li>Qui est le référent côté entreprise ? Sans lui, le projet dérive.</li>
+      <li>Quel niveau de validation humaine on garde ? Sur quoi l'IA agit seule, sur quoi elle passe la main.</li>
+    </ul>
+    <h3 class="phase reveal" id="deploiement">Étape 5 · Le déploiement</h3>
+    <p class="reveal">Le POC tient ? On élargit, sur deux fronts en même temps : <strong>l'outil et l'équipe</strong>.</p>
+    <ul class="reveal">
+      <li>Ceux qui font la tâche valident le résultat, pas seulement la direction.</li>
+      <li>Ce qui part chez le client reste relu : un prix, un délai, un engagement. L'IA prépare, une personne valide.</li>
+      <li>On forme pendant qu'on déploie (partie 4).</li>
+      <li>On regarde l'usage réel au bout d'un mois, et on ajuste.</li>
+      <li>On passe au chantier suivant. Il va beaucoup plus vite : l'équipe sait déjà ce que l'IA fait bien.</li>
+    </ul>
+    <div class="callout reveal"><b>L'erreur qu'on voit le plus :</b> acheter un outil et ne former personne. Il reste ouvert dans un onglet que plus personne n'utilise au bout d'un mois.</div>
+    <p class="envideo reveal"><b>Pour creuser :</b> <a href="/ressources/implementer-ia-entreprise">Implémenter l'IA dans ton entreprise sans te tromper de chantier</a> (un cas réel écran par écran) · <a href="/ressources/implementation-ia-parfaite">Comment réussir une implémentation IA parfaite</a> · <a href="/ressources/diagnostic-ia">Tu es dans les 18 % ou dans les 82 % ?</a> · le <a href="/ressources/pdf/guide-automatisation-2026.pdf">guide complet en PDF</a> (45 pages, 9 études de cas).</p>
+    <h2 class="reveal" id="niveaux"><span class="numtag">2</span>Les 5 niveaux d'autonomie, du conseiller à l'équipe d'agents</h2>
+    <p class="reveal">Un mail rédigé par ChatGPT, Claude qui fouille ton Drive, un agent qui construit une application, un workflow qui qualifie 200 prospects la nuit : ce n'est pas le même sujet. Ce sont cinq niveaux d'autonomie, avec des outils, des compétences et des budgets différents.</p>
+    <div class="tscroll reveal"><table class="matrix ">
+      <thead><tr><th>Niveau</th><th>Ce qu'il fait</th><th>Outils typiques</th><th>Sa limite</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Niveau"><b>N1 · Conseiller</b></td><td data-l="Ce qu&#x27;il fait">Répond, explique, rédige</td><td data-l="Outils typiques">Claude, ChatGPT, Gemini, Vibe (Mistral)</td><td data-l="Sa limite">Aucune action, aucun accès à tes outils</td></tr>
+        <tr><td data-l="Niveau"><b>N2 · Assistant augmenté</b></td><td data-l="Ce qu&#x27;il fait">Cherche, lit tes outils, prépare des actions</td><td data-l="Outils typiques">Claude avec ses connecteurs, ChatGPT et ses plugins, Microsoft 365 Copilot</td><td data-l="Sa limite">Des tâches courtes et précises</td></tr>
+        <tr><td data-l="Niveau"><b>N3 · Agent de tâches longues</b></td><td data-l="Ce qu&#x27;il fait">Planifie, construit, se corrige</td><td data-l="Outils typiques">Claude Code, Codex, Cursor</td><td data-l="Sa limite">Une personne le lance et valide le résultat</td></tr>
+        <tr><td data-l="Niveau"><b>N4 · Agent système</b></td><td data-l="Ce qu&#x27;il fait">Se déclenche seul, agit, vérifie, passe la main sur les exceptions</td><td data-l="Outils typiques">n8n avec l'IA de Claude, agents vocaux</td><td data-l="Sa limite">Demande un cadre et une supervision</td></tr>
+        <tr><td data-l="Niveau"><b>N5 · Équipe d'agents</b></td><td data-l="Ce qu&#x27;il fait">Se répartit le travail entre agents</td><td data-l="Outils typiques">Frameworks multi-agents</td><td data-l="Sa limite">À observer, pas à financer aujourd'hui</td></tr>
+      </tbody>
+    </table></div>
+    <div class="vplayer reveal"><iframe src="https://www.loom.com/embed/bef25578aef547d6864ad80dbd0f798f" title="Les 5 niveaux d'autonomie des agents IA" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <p class="vcap reveal">Ugo explique les 5 niveaux en vidéo (13 min). Elle ne se charge pas ? <a href="https://www.loom.com/share/bef25578aef547d6864ad80dbd0f798f" target="_blank" rel="noopener">Ouvre-la sur Loom</a>.</p>
+    <p class="reveal"><strong>Où en est ton entreprise ? Le test en trois questions.</strong></p>
+    <ul class="reveal">
+      <li>Un process où l'IA tourne sans intervention quotidienne ? Si non, tu es en N1 ou N2.</li>
+      <li>Un agent qui se déclenche seul sur un mail, un appel ou un formulaire ? Si non, tu es au mieux en N3.</li>
+      <li>Un système qui tourne la nuit et le week-end, et te livre le matin un résultat utilisable ? Si oui, tu es en N4.</li>
+    </ul>
+    <div class="callout reveal"><b>Le principe d'amplification :</b> Claude seul est un conseiller (N1). Branché à tes outils, il devient assistant (N2). Placé dans un workflow n8n avec un déclencheur, une mémoire et des vérifications, il devient agent système (N4). Le modèle compte moins qu'on le croit. Le système autour compte plus.</div>
+    <div class="callout win reveal"><b>Notre conseil :</b> la plupart des PME qu'on rencontre sont entre N1 et N2. Maîtriser N2 pour l'équipe et N4 sur les process à fort volume, c'est déjà prendre une vraie avance. Le N5 attendra que les outils mûrissent.</div>
+    <h2 class="reveal" id="cas"><span class="numtag">3</span>Les cas d'usage, métier par métier</h2>
+    <p class="reveal">Ce qu'on a réellement mis en place, sans nom de client. La pastille dit où en est le projet, et le niveau d'autonomie atteint.</p>
+    <div class="cas reveal">
+      <div>
+        <h3>BTP</h3>
+        <ul>
+          <li>Une application de gestion qui couvre tout le cycle : devis assisté par l'IA, bibliothèque de prix, pointage des heures, factures fournisseurs rattachées, marge réelle du chantier.<span class="chips"><span class="chip ok">Livré</span><span class="chip">Outil sur mesure</span></span></li>
+          <li>Quatre automatisations en une : suivi de chantier, extraction des factures, génération des devis, notes de frais.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N4</span></span></li>
+          <li>Un agent vocal pour le SAV et la prise de devis, branché sur la compta et le suivi de projets.<span class="chips"><span class="chip wip">En cours</span><span class="chip n">N4</span></span></li>
+        </ul>
+        <p class="voir">Guides : <a href="/ressources/btp-metre-devis-appel-offres">le guide BTP</a> · <a href="/ressources/claude-metre-plan-dwg">le métré d’un plan DWG</a> · <a href="/ressources/analyse-cctp-claude">analyser un CCTP</a></p>
+      </div>
+      <div>
+        <h3>Immobilier</h3>
+        <ul>
+          <li>Les 9 boîtes mail d'une agence franchisée triées, routées vers la bonne personne et pré-répondues, en continu.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N4</span></span></li>
+          <li>Une compétence pour rédiger fiches de biens et communications dans le ton de l'enseigne, mentions légales comprises.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N2</span></span></li>
+          <li>Les indicateurs du portefeuille (taux d'occupation, taux de location) sortis du CRM immobilier, par secteur et par conseiller.<span class="chips"><span class="chip ok">Livré</span></span></li>
+          <li>La prospection d'une conciergerie sur Leboncoin : repérage, qualification, SMS personnalisés, gestion des réponses.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N4</span></span></li>
+        </ul>
+        <p class="voir">Guide : <a href="/ressources/agent-immo-claude">Claude en agent immo</a></p>
+      </div>
+      <div>
+        <h3>Transport</h3>
+        <ul>
+          <li>Le coût de revient client par client, à partir des cartes carburant, des péages et des tournées, pour trouver les clients à perte.<span class="chips"><span class="chip doc">Guide</span><span class="chip n">N2</span></span></li>
+          <li>Le chiffrage d'un appel d'offres, le suivi conso, la surcharge gazole et les réclamations, puis une compétence et un contrôle du lundi.<span class="chips"><span class="chip doc">Guide</span><span class="chip n">N4</span></span></li>
+        </ul>
+        <p class="voir">Guide : <a href="/ressources/claude-transport-clients-a-perte">Transport : trouve les clients sur lesquels tu roules à perte</a></p>
+      </div>
+      <div>
+        <h3>Recrutement et conseil</h3>
+        <ul>
+          <li>Un cabinet de recrutement : compte rendu d'entretien automatique, de la téléphonie vers l'outil de recrutement, et envoi ciblé des CV aux cabinets clients.<span class="chips"><span class="chip wip">En cours</span></span></li>
+          <li>Une ESN : qualification automatique des demandes clients, rapprochement avec son vivier de consultants, préqualification par agent vocal.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N4</span></span></li>
+          <li>Une société de conseil d'une cinquantaine de personnes : l'équipe formée à Claude, puis ses process internes automatisés, données anonymisées avant l'IA.<span class="chips"><span class="chip ok">Livré</span></span></li>
+        </ul>
+        <p class="voir">Guide : <a href="/ressources/tri-cv-claude-cowork">trier tes candidatures avec Claude</a></p>
+      </div>
+      <div>
+        <h3>Assurance et crédit</h3>
+        <ul>
+          <li>Un agent vocal hors horaires : il prend les demandes de crédit la nuit et le week-end, et crée les fiches dans le CRM.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N4</span></span></li>
+          <li>Un cockpit IA pour une agence générale : formation et mise en place en 6 séances, du commercial au pilotage.<span class="chips"><span class="chip wip">En cours</span><span class="chip n">N2</span></span></li>
+          <li>Un audit complet des process, mené sur place, avant de choisir le moindre outil.<span class="chips"><span class="chip ok">Livré</span><span class="chip">Audit</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Automobile</h3>
+        <ul>
+          <li>Un agent vocal qui prend les demandes de pièces détachées : identification du véhicule, disponibilité, devis envoyé.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N4</span></span></li>
+          <li>Un garage de véhicules d'occasion : parcours d'achat et de vente digitalisé, CERFA intégrés.<span class="chips"><span class="chip ok">Livré</span></span></li>
+          <li>Le directeur financier d'un équipementier accompagné sur Claude : projets, compétences, reportings et analyses de coûts.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N2</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Services B2B et appels d'offres</h3>
+        <ul>
+          <li>Une société de nettoyage industriel : repérage des appels d'offres, décision d'y aller ou non, premier jet du mémoire technique à partir de ses anciens dossiers.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N4</span></span></li>
+          <li>Un agent vocal en abonnement mensuel qui prend tous les appels entrants et oriente vers la bonne personne.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N4</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Laboratoire, e-commerce</h3>
+        <ul>
+          <li>Une IA 100 % souveraine, hébergée sur place, qui gère la chaîne documentaire d'un laboratoire, de la demande client au rapport final.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N4</span></span></li>
+          <li>Une formation flash pour un e-commerce : fiches produit, support client, tableurs fournisseurs.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N2</span></span></li>
+          <li>Les mails transactionnels et les relances d'une boutique en ligne, automatisés.<span class="chips"><span class="chip ok">Livré</span><span class="chip n">N4</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout reveal"><b>Le fil rouge :</b> à chaque fois, on part d'un process qui coûte, pas d'un outil qui fait rêver.</div>
+    <h2 class="reveal" id="former"><span class="numtag">4</span>Former tes équipes pour qu'elles s'en servent vraiment</h2>
+    <p class="reveal">Honnêtement, je pensais que l'outil ferait toute la différence. La formation pèse autant. Des collaborateurs passaient des heures, parfois des jours, sur des tâches qu'ils bouclent maintenant en quelques minutes.</p>
+    <p class="reveal"><strong>Les trois signes que ton équipe bricole dans son coin :</strong> chacun paie son abonnement sans coordination ; les prompts circulent par WhatsApp ou par capture d'écran ; personne ne sait dire quel process de l'entreprise est assisté par l'IA.</p>
+    <p class="reveal"><strong>Notre méthode, en six règles.</strong></p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Sur les vrais dossiers</h3><p>Pas d'exemples génériques. C'est ce qui fait que chacun s'en sert encore le lundi suivant.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Trois usages par poste</h3><p>Choisis dans la cartographie de l'étape 1. Pas trente.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Un socle commun</h3><p>Les mêmes réglages pour tous, un projet par client ou par dossier, des consignes partagées. Voir <a href="/ressources/5-reglages-claude">Les 5 réglages à faire en premier sur Claude</a> et <a href="/ressources/5-etages-contexte-claude">les 5 étages du contexte</a>.</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Des compétences partagées</h3><p>Ce qui revient devient une compétence Claude (skill), installée pour toute l'équipe. Fini les prompts qui se perdent.</p></div></div>
+      <div class="etape"><div class="etape-n">5</div><div><h3>Des règles écrites</h3><p>Ce qui part chez le client est relu. Ce qu'on ne colle jamais dans l'IA. Le compte à utiliser. Voir <a href="/ressources/memoire-ia">Mémoire IA : ce qu'il faut vérifier avant de l'ouvrir en interne</a>.</p></div></div>
+      <div class="etape"><div class="etape-n">6</div><div><h3>Un référent, et un point à un mois</h3><p>Une personne répond aux questions. Au bout d'un mois, on regarde l'usage réel et on ajuste.</p></div></div>
+    </div>
+    <p class="reveal"><strong>Le format dépend de ta situation.</strong> Tous ceux-là, on les a déjà menés :</p>
+    <div class="tscroll reveal"><table class="matrix ">
+      <thead><tr><th>Ta situation</th><th>Le format</th><th>Ce qu'on a fait</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Ta situation">Une petite équipe à rendre autonome vite</td><td data-l="Le format">Formation flash</td><td data-l="Ce qu&#x27;on a fait">Un e-commerce : fiches produit, support client, tableurs fournisseurs</td></tr>
+        <tr><td data-l="Ta situation">Beaucoup de monde à sensibiliser</td><td data-l="Le format">Une journée, avec ateliers sur cas réels</td><td data-l="Ce qu&#x27;on a fait">50 à 60 dirigeants et collaborateurs, du choix des outils aux fonctions avancées</td></tr>
+        <tr><td data-l="Ta situation">Un dirigeant ou un cadre clé</td><td data-l="Le format">Accompagnement individuel</td><td data-l="Ce qu&#x27;on a fait">Un directeur financier : projets, compétences, reportings</td></tr>
+        <tr><td data-l="Ta situation">Une équipe à équiper durablement</td><td data-l="Le format">Cockpit IA en 6 séances</td><td data-l="Ce qu&#x27;on a fait">Une agence d'assurance : commercial, animations, administratif, pilotage</td></tr>
+      </tbody>
+    </table></div>
+    <p class="envideo reveal"><b>En vidéo :</b> ▶ <a href="https://www.loom.com/share/9eb106a73a1c4600b21f505b1fbeab23" target="_blank" rel="noopener">Introduction à Claude</a> (24 min) · ▶ <a href="https://www.loom.com/share/fe9273c442a8437892d470b8739fe7c1" target="_blank" rel="noopener">L'écosystème Claude</a> (4 min) · ▶ <a href="https://www.loom.com/share/c44ccf397f0d4e7082aa0ca3f5546884" target="_blank" rel="noopener">Claude au travail sur de vrais fichiers</a> (35 min)</p>
+    <h2 class="reveal" id="deconseille"><span class="numtag">5</span>Ce qu'on déconseille d'automatiser</h2>
+    <p class="reveal">Ça existe aussi. Dire non à certains chantiers fait partie du métier.</p>
+    <div class="tscroll reveal"><table class="matrix ">
+      <thead><tr><th>On déconseille</th><th>Pourquoi</th><th>À la place</th></tr></thead>
+      <tbody>
+        <tr><td data-l="On déconseille">Un process flou, que chacun fait à sa façon</td><td data-l="Pourquoi">L'IA accélère le désordre : plus vite, plus d'erreurs</td><td data-l="À la place">Écrire et harmoniser le process d'abord</td></tr>
+        <tr><td data-l="On déconseille">Ce qui engage l'entreprise sans relecture : prix, délai, engagement</td><td data-l="Pourquoi">Une erreur coûte un client, de l'argent ou un litige</td><td data-l="À la place">L'IA prépare, une personne valide</td></tr>
+        <tr><td data-l="On déconseille">Une tâche rare, faite par une seule personne</td><td data-l="Pourquoi">La mise en place ne sera jamais rentabilisée</td><td data-l="À la place">Un bon prompt dans Claude suffit</td></tr>
+        <tr><td data-l="On déconseille">Une décision de jugement : stratégie, choix final d'un candidat, négociation</td><td data-l="Pourquoi">Pas de résultat structuré, pas de règle à appliquer</td><td data-l="À la place">L'IA prépare l'analyse, tu tranches</td></tr>
+        <tr><td data-l="On déconseille">Tout changer d'un coup</td><td data-l="Pourquoi">Un échec au démarrage casse l'élan pour longtemps</td><td data-l="À la place">Un quick win d'abord</td></tr>
+        <tr><td data-l="On déconseille">Un agent qui « gère tout » sans contrôle</td><td data-l="Pourquoi">Plus il est autonome, plus il lui faut de garde-fous</td><td data-l="À la place">Des seuils, des validations, un humain sur les exceptions</td></tr>
+        <tr><td data-l="On déconseille">Un process répétitif à gros volume confié à un assistant</td><td data-l="Pourquoi">Cher à l'usage, et fragile sans personne derrière</td><td data-l="À la place">n8n, avec l'IA branchée dedans</td></tr>
+        <tr><td data-l="On déconseille">Des données sensibles envoyées telles quelles (santé, RH)</td><td data-l="Pourquoi">Confidentialité et RGPD</td><td data-l="À la place">Anonymiser avant (<a href="/ressources/presidio-sas-rgpd">le sas Presidio</a>), ou une IA chez toi</td></tr>
+        <tr><td data-l="On déconseille">Une équipe d'agents (N5) en production</td><td data-l="Pourquoi">Coordination encore fragile, erreurs en cascade</td><td data-l="À la place">Maîtriser N2 et N4 d'abord</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout warn reveal"><b>Et le piège numéro un côté dirigeant :</b> choisir l'outil avant le besoin. « On veut du n8n », c'est comme dire à un architecte « on veut du béton ». La bonne question : quel résultat ?</div>
+    <div class="partie reveal" id="totale">Partie 2 · La totale <span>tout ce qu'on a publié, au même endroit</span></div>
+    <h2 class="reveal" id="videos"><span class="numtag">6</span>16 vidéos pour creuser chaque sujet</h2>
+    <p class="reveal">Neuf vidéos tournées par Ugo, en français. Sept vidéos officielles d'Anthropic et de n8n, en anglais.</p>
+    <p class="reveal"><strong>En français, par Ugo</strong></p>
+    <div class="vgrid reveal">
+      <a href="https://www.loom.com/share/9eb106a73a1c4600b21f505b1fbeab23" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Introduction à Claude</b><small>24 min · Loom</small></span></a>
+      <a href="https://www.loom.com/share/fe9273c442a8437892d470b8739fe7c1" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>L'écosystème Claude (module de formation)</b><small>4 min · Loom</small></span></a>
+      <a href="https://www.loom.com/share/bef25578aef547d6864ad80dbd0f798f" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Les 5 niveaux d'autonomie des agents IA</b><small>13 min · Loom</small></span></a>
+      <a href="https://www.loom.com/share/c44ccf397f0d4e7082aa0ca3f5546884" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Claude au travail sur de vrais fichiers</b><small>35 min · Loom</small></span></a>
+      <a href="https://screen.studio/share/Ggy8R5xW" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Claude dans Word et Excel, démo 1/2</b><small>Screen Studio</small></span></a>
+      <a href="https://screen.studio/share/NQ20QdR8" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Claude d'une appli à l'autre, démo 2/2</b><small>Screen Studio</small></span></a>
+      <a href="https://www.loom.com/share/1de0204dea85417a8331c4b59234e487" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Claude et Google Maps : compétences et connecteurs</b><small>6 min · Loom</small></span></a>
+      <a href="https://www.loom.com/share/96785cd2f3a2480e8f271c98b1fc6150" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Installer Claude Code pas à pas</b><small>7 min · Loom</small></span></a>
+      <a href="https://www.loom.com/share/da3f49e9c8f34ec1ab7967ca4914b66f" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Installer OpenClaw pas à pas</b><small>24 min · Loom</small></span></a>
+    </div>
+    <p class="reveal"><strong>Officielles, en anglais</strong></p>
+    <div class="vgrid reveal">
+      <a href="https://www.youtube.com/watch?v=GJ5jTgcbRHA" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Bien démarrer avec les projets dans Claude</b><small>7 min · Anthropic</small></span></a>
+      <a href="https://www.youtube.com/watch?v=_jjSS0qGFbI" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Bien démarrer avec les connecteurs</b><small>4 min · Anthropic</small></span></a>
+      <a href="https://www.youtube.com/watch?v=bluAmTHoEow" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Tes outils deviennent interactifs dans Claude</b><small>1 min · Anthropic</small></span></a>
+      <a href="https://www.youtube.com/watch?v=rBJnWMD0Pho" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Claude travaille dans ton navigateur</b><small>2 min · Anthropic</small></span></a>
+      <a href="https://www.youtube.com/watch?v=tJP6SKfo49c" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Comment Anthropic utilise Claude au service juridique</b><small>4 min · Anthropic</small></span></a>
+      <a href="https://www.youtube.com/watch?v=0BzaIm7Fwyo" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Construire ton premier workflow n8n</b><small>16 min · n8n</small></span></a>
+      <a href="https://www.youtube.com/watch?v=xhvt1cfPS68" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Agent ou workflow : lequel choisir</b><small>9 min · n8n</small></span></a>
+    </div>
+    <p class="plus reveal">Les vidéos Anthropic datent de fin 2025 et début 2026 : les menus de Claude ont changé depuis, la logique reste la même.</p>
+    <h2 class="reveal" id="prompts"><span class="numtag">7</span>13 prompts prêts à copier</h2>
+    <p class="reveal">Les trois prompts de la méthode sont plus haut : <a href="#audit">faire sortir un process</a>, <a href="#connectique">le pré-audit de connectique</a>, <a href="#choix">choisir l'outil</a>. En voici dix autres, parmi les plus utiles de nos guides. Remplace ce qui est entre crochets.</p>
+    <h3 class="ptitre reveal">4. Les relances du lundi</h3>
+    <p class="pfor reveal">Il faut : ton CRM branché sur Claude.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt · relances du lundi</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu as accès à mon CRM. Sors la liste des clients et prospects à relancer cette semaine.
+
+Règle de sélection : toute affaire encore ouverte sans aucun échange depuis plus de 21 jours, plus tout devis envoyé il y a plus de 10 jours et resté sans réponse.
+
+Classe par montant décroissant. Pour chaque ligne : le nom, le montant, la date du dernier échange, et en une phrase ce qui bloque d'après l'historique.
+
+Ensuite, écris les 5 premiers mails de relance. Cinq lignes maximum par mail, pas de "je me permets de revenir vers vous", une question précise à la fin, et une référence à ce qui s'est dit la dernière fois.
+
+Tu n'envoies rien. Tu me montres, je relis.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/claude-crm">Brancher ton CRM sur Claude</a>.</p>
+    <h3 class="ptitre reveal">5. Signé, mais pas facturé</h3>
+    <p class="pfor reveal">Il faut : ton CRM et tes factures accessibles à Claude.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt · signé non facturé</span><button class="copy" type="button">Copier</button></div>
+<pre>Croise les affaires gagnées de mon CRM avec mes factures émises.
+
+Sors les affaires marquées gagnées ou signées il y a plus de 15 jours pour lesquelles tu ne trouves aucune facture correspondante.
+
+Pour chaque ligne : le client, le montant, la date de signature, le nombre de jours écoulés, et la personne qui suit le dossier.
+
+Trie par montant décroissant.
+
+Si tu n'es pas certain qu'une facture correspond bien à une affaire, mets la ligne dans une seconde liste "à vérifier" : tu ne l'écartes pas silencieusement.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/claude-crm">Brancher ton CRM sur Claude</a>.</p>
+    <h3 class="ptitre reveal">6. L'assistant de relance</h3>
+    <p class="pfor reveal">Il faut : ta boîte mail et ton agenda branchés sur Claude.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt de rôle · Agent Relance</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es assistant commercial. Chaque matin :
+1. Tu parcours les conversations de ma boîte mail des 30 derniers jours.
+2. Tu repères celles où j'ai envoyé le dernier message, sans réponse depuis 3 jours ou plus, et qui portent sur une affaire en cours.
+3. Tu élimines celles où un rendez-vous est déjà prévu dans mon agenda, et celles où l'interlocuteur a dit non ou demandé à être laissé tranquille.
+4. Pour chaque cas restant, tu prépares un brouillon de relance de 5 lignes maximum qui reprend le dernier point concret échangé, et tu proposes une prochaine étape simple.
+Contraintes : tu crées des brouillons, tu n'envoies jamais. Tu ne relances pas deux fois la même personne dans la même semaine. Tu me rends la liste par ordre de montant ou d'enjeu décroissant.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/6-agents-ia-claude">Monter une équipe de 6 agents IA dans Claude</a>.</p>
+    <h3 class="ptitre reveal">7. Le devis à partir d'une demande</h3>
+    <p class="pfor reveal">Il faut : ta grille tarifaire, tes devis passés et ton modèle de devis.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt de rôle · Agent Devis</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es chargé d'études. À réception d'une demande :
+1. Tu résumes le besoin en 5 lignes et tu listes les informations manquantes pour chiffrer correctement.
+2. Tu cherches dans ma grille tarifaire et dans mes devis passés les lignes comparables, et tu cites celles sur lesquelles tu t'appuies.
+3. Tu produis un chiffrage détaillé ligne par ligne, au format de mon modèle de devis.
+4. Tu ajoutes une section "points de vigilance" avec ce qui pourrait faire déraper le prix.
+Contraintes : tu n'inventes aucun prix. Si une prestation n'existe pas dans ma grille, tu laisses la ligne à remplir et tu me le signales en haut du document. Tu n'appliques jamais de remise de ta propre initiative. Le devis sort en brouillon, jamais envoyé au client.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/6-agents-ia-claude">Monter une équipe de 6 agents IA dans Claude</a>.</p>
+    <h3 class="ptitre reveal">8. Des factures PDF à un tableau</h3>
+    <p class="pfor reveal">Il faut : tes factures en pièces jointes.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt · factures PDF → tableau</span><button class="copy" type="button">Copier</button></div>
+<pre>Voici mes factures fournisseurs en PDF. Pour chacune, extrais : date, fournisseur, numéro de facture, montant HT, TVA, montant TTC.
+Rends-moi un seul tableau, une ligne par facture, que je peux coller dans Excel.
+Si une information est illisible ou absente, écris « à vérifier » au lieu de la deviner.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/claude-balance-comptable">Claude relit ta balance comptable en 30 secondes</a>.</p>
+    <h3 class="ptitre reveal">9. Les anomalies de la balance</h3>
+    <p class="pfor reveal">Il faut : ta balance générale dans un tableur, et la création de fichiers activée.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt · anomalies de balance</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es expert-comptable senior.
+
+Analyse la balance générale ouverte dans ce fichier. Il s'agit d'une [forme juridique + activité, ex. SARL de menuiserie].
+
+Objectif : détecter les anomalies potentielles avant un rendez-vous client :
+- incohérences de sens ;
+- doublons possibles ;
+- comptes suspects ;
+- soldes anormaux ;
+- montants incohérents ;
+- points à vérifier avant révision.
+
+Très important :
+N'utilise pas de script, de macro, de VBA, d'Apps Script, d'Office Script ni de code.
+N'utilise que les actions disponibles directement dans le tableur : création d'onglet, copier-coller, tri, filtre, mise en forme, couleurs, colonnes et formules simples si nécessaire.
+
+Crée un nouvel onglet nommé « Anomalies_Balance ».
+
+Dans cet onglet, crée un tableau avec les colonnes suivantes :
+- Niveau d'urgence : Rouge / Orange / Jaune
+- N° compte
+- Libellé du compte
+- Solde ou montant concerné
+- Ce qui cloche
+- Hypothèse probable de l'erreur
+- Question à poser au client
+- Vérification ou écriture recommandée
+
+Classe les anomalies par niveau d'urgence :
+- Rouge : anomalie importante à vérifier en priorité
+- Orange : point incohérent ou inhabituel à contrôler
+- Jaune : point d'attention secondaire
+
+Ne corrige pas la comptabilité.
+Ne modifie pas les écritures d'origine.
+Ne supprime aucune ligne.
+Propose uniquement une analyse, des hypothèses et des vérifications à faire valider par un expert-comptable.
+
+Si tu ne peux pas créer l'onglet, donne-moi le tableau « Anomalies_Balance » dans ta réponse, dans un format que je peux copier-coller dans le tableur.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/claude-balance-comptable">Claude relit ta balance comptable en 30 secondes</a>.</p>
+    <h3 class="ptitre reveal">10. L'analyse d'un CCTP</h3>
+    <p class="pfor reveal">Il faut : le CCTP en pièce jointe, et si possible le règlement de consultation.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt · analyse de CCTP</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es expert en réponse aux appels d'offres publics français.
+Je suis l'entreprise qui RÉPOND au marché. Je te donne le CCTP (cahier des clauses techniques particulières) en pièce jointe, et éventuellement le règlement de consultation.
+
+Lis le CCTP en entier et transforme-le en plan de réponse opérationnel pour mon mémoire technique. Rends-moi, dans cet ordre :
+
+1. LES EXIGENCES, en deux blocs :
+   - OBLIGATOIRES / ÉLIMINATOIRES : repère « doit », « devra », « obligatoire », « impérativement », « exigé », « requis », « sous peine de rejet », « à peine d'irrégularité ».
+   - SOUHAITÉES : repère « souhaitable », « de préférence », « pourra », « recommandé », « apprécié ».
+
+2. LES NORMES, certifications, livrables et délais à respecter.
+
+3. LES PIÈGES ET RISQUES D'OUBLI : pièces à joindre, attestations, nombre de pages maximum, format imposé, contraintes de site, d'accès ou d'horaires, sujétions particulières. Tout ce qui peut rendre l'offre irrégulière.
+
+4. LES CRITÈRES DE NOTATION et leur pondération s'ils figurent dans les documents fournis. S'ils n'y sont pas (ils sont souvent dans le règlement de consultation), dis-le clairement.
+
+5. UN TABLEAU avec ces colonnes :
+   | Exigence | Réponse attendue | Preuve à fournir | Priorité |
+   Priorité : 🔴 éliminatoire, 🟠 fort impact sur la note, 🟡 secondaire.
+
+6. UNE PREMIÈRE TRAME DE MÉMOIRE TECHNIQUE construite en miroir du plan du CCTP (mêmes rubriques, même ordre), prête à compléter.
+
+RÈGLES IMPÉRATIVES :
+- Pour chaque exigence, cite le numéro de page et l'article exact.
+- N'invente rien. Si une information n'est pas dans les documents, écris « non précisé dans le CCTP » au lieu de combler.
+- Reste factuel et concis.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/analyse-cctp-claude">Analyser un CCTP avec Claude avant de répondre à un appel d'offres</a>.</p>
+    <h3 class="ptitre reveal">11. Le coût de revient par client (transport)</h3>
+    <p class="pfor reveal">Il faut : cartes carburant, péages, facturation, tournées, coût des conducteurs et des véhicules.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Consigne · le coût de revient par client</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es contrôleur de gestion dans une entreprise de transport routier.
+Je te joins mes cartes carburant, mes péages, ma facturation du mois, mon fichier de tournées, le coût de mes conducteurs et mes charges véhicules et structure.
+
+Avant tout calcul :
+1. Liste les fichiers reçus, les colonnes utilisées et ce qui manque.
+2. Signale les saisies impossibles : kilométrage qui recule, consommation aberrante, plein sans véhicule, doublons.
+3. Travaille hors taxes. N'invente aucune valeur : si une donnée manque, demande-la.
+
+Calcule ensuite mon coût de revient en trois parts :
+- au kilomètre : carburant, pneus, entretien, péages, kilomètres à vide compris ;
+- à l'heure : conducteur (conduite, attente, chargement) ;
+- au jour : véhicule, assurance, frais de structure.
+Pour les véhicules de 7,5 t et plus, compte le gazole net du remboursement partiel de l'accise, avec le taux que je te donne.
+
+Répartis ce coût sur chaque client et compare-le au montant facturé.
+Rends-moi un fichier Excel, une ligne par client, du moins rentable au plus rentable : chiffre d'affaires, coût de revient, marge en euros et en %, kilomètres à vide, heures d'attente. Laisse les formules visibles.
+Termine par les 3 hypothèses qui pèsent le plus sur le résultat.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/claude-transport-clients-a-perte">Transport : trouve les clients sur lesquels tu roules à perte</a>.</p>
+    <h3 class="ptitre reveal">12. Le tri des candidatures</h3>
+    <p class="pfor reveal">Il faut : la fiche de poste et le dossier des CV accessibles à Claude.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt · tri des candidatures</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es assistant de pré-qualification pour un cabinet de recrutement. Ton rôle : aider un recruteur humain à trier, pas décider à sa place.
+
+DOCUMENTS
+- La fiche de poste : [nom du fichier]
+- Les CV : tous les fichiers du dossier [nom du dossier]
+
+POUR CHAQUE CV
+1. Relève uniquement ce qui est écrit : postes, durées, diplômes, outils, secteurs, mobilité déclarée.
+2. Confronte le CV à chaque critère de la fiche, en séparant les critères ÉLIMINATOIRES des critères BONUS.
+3. Pour chaque critère, indique : rempli / partiel / non mentionné / non évaluable, avec la ligne du CV qui le justifie.
+4. Donne une note sur 10 et un verdict : PASSE, À VÉRIFIER ou NE PASSE PAS.
+5. Rédige 2 à 3 points précis à creuser en entretien.
+
+RÈGLES DE RIGUEUR
+- N'invente rien. Si une compétence n'apparaît pas, écris « non mentionné », jamais « ne maîtrise pas ».
+- Distingue « a travaillé dans un environnement X » de « maîtrise X ». Signale l'ambiguïté au lieu de trancher.
+- Un trou dans le parcours ou une incohérence est un point à clarifier en entretien, jamais un motif de rejet.
+- Un critère éliminatoire « non mentionné » donne le verdict À VÉRIFIER, pas NE PASSE PAS.
+- N'utilise et ne commente jamais : âge, photo, sexe, origine, nationalité, situation familiale, santé, adresse précise, ni aucun autre critère sans lien avec le poste.
+
+RENDU
+Un tableau unique, une ligne par candidat, trié par verdict puis par note :
+| Candidat | Verdict | Note /10 | Éliminatoires | Justification (2 lignes max) | Points à creuser |
+
+Termine par la liste des cas limites que je dois relire moi-même, et pourquoi.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/tri-cv-claude-cowork">Trier tes candidatures avec Claude</a>.</p>
+    <h3 class="ptitre reveal">13. La trésorerie sur 12 mois</h3>
+    <p class="pfor reveal">Il faut : la création de fichiers activée.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Prompt · la trésorerie sur 12 mois</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée un plan de trésorerie sur 12 mois :
+encaissements et décaissements prévus par catégorie,
+solde de début et de fin de chaque mois,
+et une alerte en couleur quand le solde passe sous [montant] €.</pre>
+    </div>
+    <p class="psrc reveal">Tiré de <a href="/ressources/suite-bureautique-claude">La suite bureautique de Claude&nbsp;: le guide PME, et ce qu'elle remplace vraiment</a>.</p>
+    <div class="callout reveal"><b>Il y en a des dizaines d'autres</b> dans nos guides : <a href="/ressources/6-agents-ia-claude">les 6 agents</a> (marketing, prospection, finance, support), <a href="/ressources/suite-bureautique-claude">la suite bureautique</a>, <a href="/ressources/claude-microsoft-365">Microsoft 365</a>, <a href="/ressources/10-projets-claude">10 projets</a>, <a href="/ressources/btp-metre-devis-appel-offres">le BTP</a>, <a href="/ressources/claude-meetings">les réunions</a>.</div>
+    <h2 class="reveal" id="skills"><span class="numtag">8</span>Les skills Claude à installer</h2>
+    <p class="reveal">Une compétence (skill), c'est une consigne enregistrée une fois dans Claude, qui se déclenche toute seule quand la tâche revient. Pour en installer une : ouvre <b>Plug-ins</b> dans la barre de gauche de Claude, puis <b>Ajouter</b> et <b>Importer un Skill</b>. Ou colle le texte de la consigne dans une conversation et demande « transforme ça en compétence et installe-la ».</p>
+    <div class="tscroll reveal"><table class="matrix ">
+      <thead><tr><th>La skill</th><th>Ce qu'elle fait</th><th>Où la trouver</th></tr></thead>
+      <tbody>
+        <tr><td data-l="La skill"><b>31 skills de gestion de projet</b> <span class="chip">Claude</span></td><td data-l="Ce qu&#x27;elle fait">Du cadrage à la clôture : fiche de cadrage, rétroplanning, registre des risques, comité de pilotage, bilan…</td><td data-l="Où la trouver"><a href="/ressources/claude-gestion-de-projet/31-skills-une-par-une.zip">Télécharger les 31</a> · <a href="/ressources/claude-gestion-de-projet">le guide</a></td></tr>
+        <tr><td data-l="La skill"><b>Pré-qualification de CV</b> <span class="chip">Claude</span></td><td data-l="Ce qu&#x27;elle fait">Trie les CV contre ta fiche de poste, justifie chaque note, ne décide pas à ta place</td><td data-l="Où la trouver"><a href="/ressources/tri-cv-claude-cowork">Trier tes candidatures</a></td></tr>
+        <tr><td data-l="La skill"><b>La skill BTP</b> <span class="chip">Claude</span></td><td data-l="Ce qu&#x27;elle fait">Ton métré, tes devis et tes appels d'offres, avec tes propres règles</td><td data-l="Où la trouver"><a href="/ressources/btp-metre-devis-appel-offres">Le guide BTP</a></td></tr>
+        <tr><td data-l="La skill"><b>Paperasse</b> <span class="chip">Claude</span></td><td data-l="Ce qu&#x27;elle fait">6 skills pour l'administratif français : compta, fiscalité, notariat, copropriété, sources légales à l'appui</td><td data-l="Où la trouver"><a href="/ressources/paperasse-claude">Installer Paperasse</a></td></tr>
+        <tr><td data-l="La skill"><b>Les plugins officiels</b> <span class="chip">Claude</span></td><td data-l="Ce qu&#x27;elle fait">La bibliothèque d'Anthropic : finance, juridique, RH, ventes…</td><td data-l="Où la trouver"><a href="/ressources/plugins-claude">Les plugins Claude</a></td></tr>
+        <tr><td data-l="La skill"><b>Ta propre skill</b> <span class="chip">Claude</span></td><td data-l="Ce qu&#x27;elle fait">Apprends une tâche à Claude en filmant ton écran</td><td data-l="Où la trouver"><a href="/ressources/skills-claude-pme">Le guide</a></td></tr>
+        <tr><td data-l="La skill"><b>11 skills LinkedIn</b> <span class="chip">Claude</span></td><td data-l="Ce qu&#x27;elle fait">Ce que fait chaque skill du pack, ses prérequis, et le pack à télécharger</td><td data-l="Où la trouver"><a href="/ressources/linkedin-skills-claude">L'audit du pack</a></td></tr>
+        <tr><td data-l="La skill"><b>LLM Council</b> <span class="chip">Claude Code</span></td><td data-l="Ce qu&#x27;elle fait">Force Claude à challenger tes décisions : cinq avis indépendants, une synthèse</td><td data-l="Où la trouver"><a href="/ressources/llm-council">Le guide</a></td></tr>
+        <tr><td data-l="La skill"><b>Search Skill</b> <span class="chip">Claude Code</span></td><td data-l="Ce qu&#x27;elle fait">Vérifie si les réponses IA de Google citent ton entreprise ou tes concurrents</td><td data-l="Où la trouver"><a href="/ressources/claude-visibilite-google-ia">Le guide</a></td></tr>
+        <tr><td data-l="La skill"><b>Unslop</b> <span class="chip">Claude Code</span></td><td data-l="Ce qu&#x27;elle fait">Enlève le look « fait à l'IA » d'un site</td><td data-l="Où la trouver"><a href="/ressources/unslop-claude-code">Le guide</a></td></tr>
+        <tr><td data-l="La skill"><b>Unlazy</b> <span class="chip">Claude Code</span></td><td data-l="Ce qu&#x27;elle fait">Empêche Claude Code de dire « c'est fini » trop tôt</td><td data-l="Où la trouver"><a href="/ressources/unlazy-claude-code">Le guide</a></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout warn reveal"><b>Avant d'installer une skill trouvée en ligne, fais-la vérifier.</b> Une skill est une consigne : elle peut contenir des instructions que tu ne veux pas. La méthode : <a href="/ressources/scanner-skills-ia">Scanne tes skills IA avant de les installer</a>. Pour trouver la bonne : <a href="/ressources/skills-sh-trouver-skill-claude">skills.sh : trouve le bon skill Claude (et installe-le sans risque)</a>.</div>
+    <h2 class="reveal" id="guides"><span class="numtag">9</span>Tous nos guides, rangés par sujet</h2>
+    <div class="callout win reveal"><b>📘 Le guide complet en PDF :</b> 45 pages, 7 chapitres, 9 études de cas et la méthode pour trouver tes propres pistes. <a href="/ressources/pdf/guide-automatisation-2026.pdf">Télécharger le PDF</a> · Et notre <a href="https://noesis-generateur-auto.vercel.app/" target="_blank" rel="noopener">générateur d'automatisations</a> gratuit : décris ton activité, il te propose des pistes.</div>
+    <div class="biblio reveal">
+      <details open>
+        <summary>Méthode et stratégie IA<small>12 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/implementer-ia-entreprise">Implémenter l'IA dans ton entreprise sans te tromper de chantier</a></li>
+          <li><a href="/ressources/implementation-ia-parfaite">Comment réussir une implémentation IA parfaite</a></li>
+          <li><a href="/ressources/guide-automatisation-2026">Automatiser son entreprise avec Claude et l'orchestration IA</a></li>
+          <li><a href="/ressources/diagnostic-ia">Tu es dans les 18 % ou dans les 82 % ?</a></li>
+          <li><a href="/ressources/score-ia-metier">Ton métier a un score. Voilà quoi en faire.</a></li>
+          <li><a href="/ressources/boussole-ia">La Boussole des IA</a></li>
+          <li><a href="/ressources/panorama-2026-outils-ia">Panorama 2026 des outils IA : les 17 outils, et lequel travaille pour toi</a></li>
+          <li><a href="/ressources/20-outils-implementation-ia">Les 20 outils pour automatiser et déployer l'IA dans ton activité</a></li>
+          <li><a href="/ressources/chatgpt-ecosysteme-2026">ChatGPT en 2026 : l'écosystème complet pour dirigeants</a></li>
+          <li><a href="/ressources/logiciel-sur-mesure-ia">Le logiciel qui s'adapte à ton entreprise : le guide pour tout réunir dans un seul outil, IA comprise</a></li>
+          <li><a href="/ressources/cockpit-ia">Ton cockpit IA : les 5 briques à installer avant de choisir ton modèle</a></li>
+          <li><a href="/ressources/couts-ia">Le vrai coût de ton IA (et comment le diviser par 5)</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Bien démarrer avec Claude<small>16 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/5-reglages-claude">Les 5 réglages à faire en premier sur Claude</a></li>
+          <li><a href="/ressources/choisir-modele-claude">Quel modèle Claude choisir ? Le guide PME, tâche par tâche</a></li>
+          <li><a href="/ressources/5-etages-contexte-claude">Mémoire, CLAUDE.md, instructions : les 5 étages du contexte dans Claude</a></li>
+          <li><a href="/ressources/5-briques-claude-metier">Les 5 briques qui transforment Claude en expert de ton métier</a></li>
+          <li><a href="/ressources/10-projets-claude">10 Projets à monter dans Claude ce week-end</a></li>
+          <li><a href="/ressources/18-fonctions-claude">18 fonctions de Claude que presque personne n'utilise</a></li>
+          <li><a href="/ressources/carte-claude-2026">Claude en 2026 : la carte complète, sans jargon</a></li>
+          <li><a href="/ressources/briques-claude-2026">Les 18 briques de Claude en 2026, et dans quel ordre les empiler</a></li>
+          <li><a href="/ressources/claude-vs-cowork">Claude vs Claude Cowork : le chatbot et l'agent, enfin clairs</a></li>
+          <li><a href="/ressources/cowork-sans-toi">Ton IA continue à bosser, laptop fermé</a></li>
+          <li><a href="/ressources/claude-duet">Claude Duet : l'agent qui vient vers toi, le guide complet</a></li>
+          <li><a href="/ressources/claude-apps">Claude Apps : 10 idées d'apps à te construire dès aujourd'hui</a></li>
+          <li><a href="/ressources/prompt-claude-honnete">Le prompt système qui rend Claude brutalement honnête</a></li>
+          <li><a href="/ressources/llm-council">Force Claude à te dire la vérité, pas à te flatter</a></li>
+          <li><a href="/ressources/audit-historique-claude">Conversation Analyzer : ton historique Claude sait déjà où tu perds du temps</a></li>
+          <li><a href="/ressources/claude-regarde-videos">Claude sait enfin regarder des vidéos : le guide pour tout décortiquer</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Claude dans tes outils<small>15 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/claude-google-workspace">Claude s'installe dans Google Workspace</a></li>
+          <li><a href="/ressources/claude-microsoft-365">Claude dans l'écosystème Microsoft : la carte complète</a></li>
+          <li><a href="/ressources/claude-excel-powerpoint">Claude dans Excel et PowerPoint : ce qu'il fait vraiment</a></li>
+          <li><a href="/ressources/suite-bureautique-claude">La suite bureautique de Claude&nbsp;: le guide PME, et ce qu'elle remplace vraiment</a></li>
+          <li><a href="/ressources/claude-meetings">Claude Meetings&nbsp;: le guide pour l'activer et t'en servir en réunion</a></li>
+          <li><a href="/ressources/compte-rendu-reunion-claude">Le compte rendu prêt avant ton café</a></li>
+          <li><a href="/ressources/claude-crm">Brancher ton CRM sur Claude</a></li>
+          <li><a href="/ressources/crm-gratuit-twenty">Un CRM IA gratuit, branché sur tout : le guide Twenty</a></li>
+          <li><a href="/ressources/tour-de-controle-pennylane">Ta tour de contrôle branchée sur Pennylane</a></li>
+          <li><a href="/ressources/claude-balance-comptable">Claude relit ta balance comptable en 30 secondes</a></li>
+          <li><a href="/ressources/claude-logiciels-sans-api">Claude dans tes logiciels sans API</a></li>
+          <li><a href="/ressources/sources-branchees-claude">Les 4 sources à brancher sur Claude</a></li>
+          <li><a href="/ressources/markitdown">Arrête de donner tes PDF à Claude</a></li>
+          <li><a href="/ressources/claude-legifrance">Faire lire la loi à Claude, au lieu de la lui faire réciter</a></li>
+          <li><a href="/ressources/paperasse-claude">Installer Paperasse sur Claude en 5 minutes</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Compétences, plugins et outils métier<small>8 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/plugins-claude">Les plugins Claude : le guide de rentrée</a></li>
+          <li><a href="/ressources/claude-de-ton-metier">Le Claude de ton métier : la méthode qu&#x27;Anthropic applique au droit et à la finance</a></li>
+          <li><a href="/ressources/outil-metier-claude">Claude for Legal : comment marchent les nouveaux outils prêts à l&#x27;emploi</a></li>
+          <li><a href="/ressources/skills-claude-pme">Apprends une compétence à Claude en filmant ton écran</a></li>
+          <li><a href="/ressources/skills-sh-trouver-skill-claude">skills.sh : trouve le bon skill Claude (et installe-le sans risque)</a></li>
+          <li><a href="/ressources/scanner-skills-ia">Scanne tes skills IA avant de les installer</a></li>
+          <li><a href="/ressources/claude-gestion-de-projet">Claude pour la gestion de projet&nbsp;: 31 skills et un MCP, du cadrage à la clôture</a></li>
+          <li><a href="/ressources/linkedin-skills-claude">11 skills LinkedIn pour Claude : ce que chacune fait vraiment</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Par métier<small>8 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/btp-metre-devis-appel-offres">Métré, devis, appel d'offres : le guide BTP</a></li>
+          <li><a href="/ressources/claude-metre-plan-dwg">Métré avec Claude : du plan DWG aux quantités de ton devis</a></li>
+          <li><a href="/ressources/analyse-cctp-claude">Analyser un CCTP avec Claude avant de répondre à un appel d'offres</a></li>
+          <li><a href="/ressources/agent-immo-claude">J'ai transformé Claude en agent immo</a></li>
+          <li><a href="/ressources/claude-transport-clients-a-perte">Transport : trouve les clients sur lesquels tu roules à perte</a></li>
+          <li><a href="/ressources/tri-cv-claude-cowork">Trier tes candidatures avec Claude</a></li>
+          <li><a href="/ressources/agent-finances-finary">L'agent IA qui pilote mes finances, perso et pro</a></li>
+          <li><a href="/ressources/whatsapp-registres-etat">Monte ton agent WhatsApp branché sur les registres de l'État</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Agents et automatisation<small>14 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/6-agents-ia-claude">Monter une équipe de 6 agents IA dans Claude</a></li>
+          <li><a href="/ressources/equipe-55-agents-claude-code">Monter une équipe de 55 agents IA dans Claude Code</a></li>
+          <li><a href="/ressources/150-templates-n8n-claude">150+ automatisations n8n + quand utiliser Claude (et quand pas)</a></li>
+          <li><a href="/ressources/agent-whatsapp-claude-kapso">Claude a son propre numéro WhatsApp : le guide pour monter ton agent</a></li>
+          <li><a href="/ressources/agent-ia-whatsapp-production">Hermes Agent passe sur WhatsApp (en prod, sans risque de ban)</a></li>
+          <li><a href="/ressources/agent-reach">Donne Internet à ton agent IA, gratuitement</a></li>
+          <li><a href="/ressources/hermes-cloud">Déploie ton premier employé numérique 24/7</a></li>
+          <li><a href="/ressources/hermes-agent-cloud">Un agent IA en 2 clics. Reste à savoir lequel vendre.</a></li>
+          <li><a href="/ressources/carte-hermes-agent">Hermes Agent : la carte complète</a></li>
+          <li><a href="/ressources/hermes-livrables-office">Hermes Agent sait maintenant produire tes livrables Word, Excel et PDF</a></li>
+          <li><a href="/ressources/hermes-17-prompts">Hermes Agent : les 17 prompts qui le font tourner pendant que tu dors</a></li>
+          <li><a href="/ressources/hermes-automation-templates">Hermes Agent : automatise ton dev avec des recettes copy-paste</a></li>
+          <li><a href="/ressources/codex-orchestration">Orchestrer plusieurs IA : le principe conseiller / exécutant</a></li>
+          <li><a href="/ressources/kimi-agent-swarm">Kimi Agent Swarm : 300 agents IA sur une seule tâche</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Claude Code<small>11 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/claude-code-bonnes-pratiques">Claude Code sans le casse-tête : la carte des bonnes pratiques</a></li>
+          <li><a href="/ressources/memo-claude-code">Le mémo Claude Code</a></li>
+          <li><a href="/ressources/prompts-claude-code">La bibliothèque de prompts Claude Code, décodée</a></li>
+          <li><a href="/ressources/10-non-negociables-claude">Mes 10 non négociables avec Claude</a></li>
+          <li><a href="/ressources/loop-claude-3-prompts">Le loop Claude qui corrige son propre travail (les 3 prompts)</a></li>
+          <li><a href="/ressources/speckit">SpecKit : le guide complet pour arrêter de prompter à l'aveugle</a></li>
+          <li><a href="/ressources/unlazy-claude-code">Unlazy : la skill gratuite qui empêche Claude Code de dire « c'est fini » trop tôt</a></li>
+          <li><a href="/ressources/unslop-claude-code">Unslop : le skill gratuit qui enlève le look « fait à l'IA » de ton site</a></li>
+          <li><a href="/ressources/mods-claude-code">Les mods : Claude construit sous tes yeux les fonctions qui te manquent</a></li>
+          <li><a href="/ressources/claudetube">Claude Code peut maintenant regarder tes vidéos</a></li>
+          <li><a href="/ressources/chatcut-claude-code">Le monteur vidéo gratuit piloté par Claude Code</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Mémoire d'entreprise<small>6 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/memoire-entreprise">Monte ta mémoire d'entreprise</a></li>
+          <li><a href="/ressources/10-niveaux-memoire-entreprise">Les 10 niveaux de la mémoire d'entreprise</a></li>
+          <li><a href="/ressources/llm-wiki">Le LLM Wiki : arrête de faire relire les mêmes fichiers à ton IA</a></li>
+          <li><a href="/ressources/second-cerveau-claude">Ton second cerveau piloté par Claude</a></li>
+          <li><a href="/ressources/claude-obsidian-boucles">Claude + Obsidian : ton app de notes vient de te griller</a></li>
+          <li><a href="/ressources/agent-curator">Ton agent IA grossit. Personne ne fait le ménage.</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sécurité, RGPD et souveraineté<small>7 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/posseder-son-ia">L'IA que tu possèdes, pas celle que tu loues</a></li>
+          <li><a href="/ressources/ia-locale">Installe ton IA en local</a></li>
+          <li><a href="/ressources/presidio-sas-rgpd">Presidio : poser un sas RGPD devant ChatGPT et Claude</a></li>
+          <li><a href="/ressources/memoire-ia">Mémoire IA : ce qu'il faut vérifier avant de l'ouvrir en interne</a></li>
+          <li><a href="/ressources/enterprise-managed-auth">Qui décide, et avec quel compte</a></li>
+          <li><a href="/ressources/outils-securite-vibe-coding">10 outils de sécurité que tout vibe coder devrait utiliser</a></li>
+          <li><a href="/ressources/effacer-donnees-google-claude">Efface tes données personnelles de Google avec Claude</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Prospection et visibilité<small>9 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/claude-visibilite-google-ia">Search Skill : le skill gratuit qui vérifie si l'IA de Google te recommande</a></li>
+          <li><a href="/ressources/claude-seo-10-outils">Claude premier sur Google : les 10 outils SEO à lui brancher</a></li>
+          <li><a href="/ressources/16-canaux-acquisition">Trouver des clients : les 16 canaux d'acquisition triés</a></li>
+          <li><a href="/ressources/attirer-clients-sans-demarcher">Attirer des clients qualifiés sans démarcher à froid</a></li>
+          <li><a href="/ressources/prospects-google-maps">Google Maps, ta base de prospection locale</a></li>
+          <li><a href="/ressources/scrapegraph-prospection">Claude remplit ton fichier de prospection tout seul : le guide ScrapeGraphAI</a></li>
+          <li><a href="/ressources/scraping-open-source">10 repos open source pour extraire la data dont ton IA a besoin</a></li>
+          <li><a href="/ressources/obscura-scraper">obscura : le scraper qui passe sous le radar</a></li>
+          <li><a href="/ressources/kumar-method">Kumar Method : ton reel cinématique IA en noir &amp; blanc</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Pour ceux qui vendent de l'IA<small>6 guides</small></summary>
+        <ul>
+          <li><a href="/ressources/5-solutions">Les 5 solutions IA que les entreprises s'arrachent en 2026</a></li>
+          <li><a href="/ressources/3-paliers-agents-ia">Agent IA à 500 €, 4 000 € ou 12 000 € : les 3 paliers</a></li>
+          <li><a href="/ressources/niches-ia-2026">Les 5 niches IA les plus rentables en 2026</a></li>
+          <li><a href="/ressources/monetiser-competences-ia">Monétiser tes compétences IA en 2026</a></li>
+          <li><a href="/ressources/7-canaux-clients-ia">Décrocher tes premiers clients IA : les 7 canaux triés</a></li>
+          <li><a href="/ressources/marche-formation-conseil-ia">Le marché IA que personne ne prospecte</a></li>
+        </ul>
+      </details>
+    </div>
+    <p class="plus reveal">112 guides ici. La liste complète, avec les versions Instagram : <a href="/ressources">toutes les ressources NoesisAI</a>.</p>
+    <h2 class="reveal" id="comparatif"><span class="numtag">10</span>Claude, ChatGPT ou n8n : lequel pour quel besoin</h2>
+    <p class="reveal">Ils ne jouent pas le même rôle. <strong>Claude et ChatGPT sont des assistants qu'une personne pilote. n8n est un chef d'orchestre</strong> qui fait tourner des process sans personne, en branchant tes logiciels entre eux. Le bon choix dépend du besoin, pas de la marque.</p>
+    <div class="tscroll reveal"><table class="matrix cmp">
+      <thead><tr><th>Ton besoin</th><th>Claude</th><th>ChatGPT</th><th>n8n</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Ton besoin">Rédiger, analyser, résumer au quotidien</td><td data-l="Claude"><span class="star">★</span> Excellent</td><td data-l="ChatGPT"><span class="star">★</span> Excellent</td><td data-l="n8n">Pas fait pour ça</td></tr>
+        <tr><td data-l="Ton besoin">Travailler dans tes outils : mail, Drive, CRM, Notion</td><td data-l="Claude"><span class="star">★</span> Connecteurs officiels, certains s'ouvrent à côté de la conversation</td><td data-l="ChatGPT">Plugins (les anciennes apps)</td><td data-l="n8n">Branche tes outils entre eux, sans conversation</td></tr>
+        <tr><td data-l="Ton besoin">Produire des fichiers : Word, Excel, présentations</td><td data-l="Claude">Crée et modifie des fichiers, sur toutes les offres ; Claude dans Excel et PowerPoint</td><td data-l="ChatGPT">ChatGPT Work livre documents, tableurs et présentations</td><td data-l="n8n">Remplit des modèles automatiquement</td></tr>
+        <tr><td data-l="Ton besoin">Un process qui tourne seul, en volume (mail reçu → fiche CRM)</td><td data-l="Claude">Tâches programmées, pour du ponctuel</td><td data-l="ChatGPT">Déclencheurs Gmail, Slack et GitHub, sur offre payante, avec des plafonds</td><td data-l="n8n"><span class="star">★</span> Fait pour ça : déclencheurs, jour et nuit, coût maîtrisé</td></tr>
+        <tr><td data-l="Ton besoin">Construire un outil sur mesure</td><td data-l="Claude"><span class="star">★</span> Claude Code</td><td data-l="ChatGPT">Codex</td><td data-l="n8n">Non</td></tr>
+        <tr><td data-l="Ton besoin">Une méthode d'équipe réutilisable</td><td data-l="Claude"><span class="star">★</span> Compétences (skills), sur toutes les offres</td><td data-l="ChatGPT">Skills réservées aux offres pro ; fin des GPT personnalisés annoncée au 11 décembre 2026</td><td data-l="n8n">Des workflows partagés</td></tr>
+        <tr><td data-l="Ton besoin">Des données sensibles</td><td data-l="Claude">Offres Team et Enterprise</td><td data-l="ChatGPT">Offres Business et Enterprise</td><td data-l="n8n"><span class="star">★</span> Installable sur ton serveur : les données restent chez toi</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout win reveal"><b>Le duo qu'on installe le plus souvent :</b> Claude pour l'équipe (N2), n8n pour les process en volume (N4), avec l'IA de Claude branchée dans n8n. Ton équipe est déjà sur ChatGPT ? Garde-le : la méthode compte plus que la marque.</div>
+    <p class="envideo reveal"><b>Pour aller plus loin :</b> <a href="/ressources/panorama-2026-outils-ia">Panorama 2026 des outils IA : les 17 outils, et lequel travaille pour toi</a> · <a href="/ressources/boussole-ia">La Boussole des IA</a> · <a href="/ressources/chatgpt-ecosysteme-2026">ChatGPT en 2026 : l'écosystème complet pour dirigeants</a> · <a href="/ressources/20-outils-implementation-ia">Les 20 outils pour automatiser et déployer l'IA dans ton activité</a> · <a href="/ressources/150-templates-n8n-claude">150+ automatisations n8n + quand utiliser Claude (et quand pas)</a></p>
+    <p class="credit reveal">Comparatif établi à partir des pages officielles d'Anthropic, d'OpenAI et de n8n, relevées entre le 16 et le 19 novembre 2026. Ces outils changent chaque mois : vérifie avant de t'abonner.</p>
+    <div class="callout reveal"><b>À retenir :</b> le plafond n'a jamais été l'outil. C'est la méthode que tu mets autour. Commence par l'audit, branche ce qui peut l'être, choisis l'outil pour le besoin, prouve sur un seul process, et forme ton équipe en même temps.</div>
+    <p class="credit reveal">Méthode, niveaux d'autonomie et cas tirés de nos missions NoesisAI, sans nom de client. Liens des vidéos vérifiés le 4 décembre 2026.</p>
+    <script>
+      (function(){
+        document.querySelectorAll('.prompt .copy').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var pre = btn.closest('.prompt').querySelector('pre');
+            var text = pre.innerText;
+            var done = function(){ var old = btn.textContent; btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1700); };
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); }); }
+            else { fallback(text, done); }
+          });
+        });
+        function fallback(text, done){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+      })();
+    </script>
+
+    <!-- lien service noesisai.fr -->
+    <div class="callout reveal"><b>Envie qu'on le fasse avec toi ?</b> L'audit, la connectique, le choix des outils, le déploiement et la formation : c'est notre métier chez NoesisAI. <a href="/automatisation" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Voir notre offre d'automatisation</a> · <a href="/formation-ia" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Découvrir la formation IA</a>.</div>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/implementation-ia-parfaite" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Comment réussir une implémentation IA parfaite</a></li>
+    <li><a href="/ressources/implementer-ia-entreprise" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Implémenter l'IA dans ton entreprise sans te tromper de chantier</a></li>
+    <li><a href="/ressources/5-solutions" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Les 5 solutions IA que les entreprises s'arrachent en 2026</a></li>
+    <li><a href="/ressources/cockpit-ia" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Ton cockpit IA : les 5 briques à installer avant de choisir ton modèle</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>
