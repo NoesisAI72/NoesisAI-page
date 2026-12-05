@@ -13,10 +13,19 @@ import { TESTIMONIALS } from "../../data/content";
 import { NotFound } from "../NotFound";
 
 /** Où mène le lien de retour : /projets si l'on vient de là (état passé par le lien), sinon le portfolio. */
+/** Pages du site qui mènent aux fiches, et libellé du lien de retour vers chacune. */
+const RETOURS: Record<string, { to: string; libelle: string }> = {
+  "/projets": { to: "/projets", libelle: "Tous les projets clients" },
+  "/logiciel-metier": { to: "/logiciel-metier#realisations", libelle: "Nos logiciels sur mesure" },
+  "/crm-sur-mesure": { to: "/crm-sur-mesure#realisations", libelle: "Retour au CRM sur mesure" },
+  "/erp-sur-mesure": { to: "/erp-sur-mesure#realisations", libelle: "Retour à l'ERP sur mesure" },
+};
+
 function lienRetour(state: unknown) {
-  const depuisProjets = (state as { retour?: string } | null)?.retour === "/projets";
-  return depuisProjets
-    ? { to: "/projets", libelle: "Tous les projets clients", state: { retour: "/projets" } }
+  const retour = (state as { retour?: string } | null)?.retour;
+  const page = retour ? RETOURS[retour] : undefined;
+  return page
+    ? { ...page, state: { retour } }
     : { to: "/portfolio#cas-clients", libelle: "Tous les cas clients", state: undefined };
 }
 

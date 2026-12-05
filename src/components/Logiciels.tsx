@@ -1,3 +1,4 @@
+import { Link, useLocation } from "react-router-dom";
 import { Section, SectionHeading, Reveal } from "./ui/Section";
 import { BoutonDemande } from "./DemandeInfos";
 import { Chevrons } from "./ui/Button";
@@ -54,10 +55,13 @@ type Showcase = {
   imageAlt: string;
   text: string;
   stats: { value: string; label: string }[];
+  /** Slug de la fiche portfolio détaillée (/portfolio/<cas>/). */
+  cas?: string;
 };
 
 /** Grande carte de réalisation : capture encadrée + texte + 3 points clés. */
 function ShowcaseCard({ item, reverse = false }: { item: Showcase; reverse?: boolean }) {
+  const { pathname } = useLocation();
   return (
     <Reveal>
       <article className="group overflow-hidden rounded-[2rem] border border-black/5 bg-[#f7f6fb] shadow-[0_40px_80px_-40px_rgba(76,29,149,0.35)]">
@@ -95,6 +99,15 @@ function ShowcaseCard({ item, reverse = false }: { item: Showcase; reverse?: boo
                 </div>
               ))}
             </dl>
+            {item.cas && (
+              <Link
+                to={`/portfolio/${item.cas}/`}
+                state={{ retour: pathname }}
+                className="mt-6 w-fit font-display text-sm font-semibold text-[#0b0b0f] underline decoration-brand-600/40 decoration-2 underline-offset-4 hover:decoration-brand-600"
+              >
+                Voir le projet en détail ↗
+              </Link>
+            )}
           </div>
         </div>
       </article>

@@ -376,6 +376,7 @@ export const LOGICIELS = {
   featured: {
     tag: "Logiciel métier · BTP · Suisse",
     client: "Muller and Comfort",
+    cas: "muller-and-comfort",
     image: "/projets/muller-devis.webp",
     imageAlt: "Création d'un devis dicté à la voix dans Müller Hub",
     text: "Avant, devis, prix, heures et factures se géraient à la main, entre des PDF fournisseurs et des fichiers Excel copiés-collés pour trois marques. Nous avons conçu Müller Hub : une seule application pour générer les devis à la voix grâce à l'IA, suivre les chantiers et leur marge réelle, centraliser la bibliothèque de prix et pointer les heures de chaque ouvrier.",
@@ -390,6 +391,7 @@ export const LOGICIELS = {
     {
       tag: "Application métier · Cabinet de placement",
       client: "ŌDAS Conseil",
+      cas: "odas-conseil",
       logo: "/logos/clients/odas-conseil-w.png",
       image: "/projets/odas-diffusion.webp",
       imageAlt: "Diffusion d'un CV aux cabinets situés dans la zone de mobilité du candidat",
@@ -403,6 +405,7 @@ export const LOGICIELS = {
     {
       tag: "Dashboard interne · Concession automobile · Martinique",
       client: "Ho Hio Hen Automobile",
+      cas: "ho-hio-hen-automobile",
       logo: "",
       image: "/projets/hohiohen-dashboard.webp",
       imageAlt: "Tableau de bord interne de suivi des appels et des demandes",
@@ -416,6 +419,7 @@ export const LOGICIELS = {
     {
       tag: "Site & réservation en ligne · Locations de prestige · Finistère",
       client: "Villa Chantalain & Villa des Légendes",
+      cas: "villa-chantalain-villa-des-legendes",
       logo: "",
       image: "/projets/villa-1.webp",
       image2: "/projets/villa-2.webp",
@@ -430,6 +434,7 @@ export const LOGICIELS = {
     {
       tag: "Logiciel de gestion · Charpente et menuiserie · Pays basque",
       client: "CCMN Etchart",
+      cas: "ccmn-etchart-logiciel",
       logo: "",
       image: "/projets/ccmn-factures.webp",
       image2: "/projets/ccmn-planning.webp",
@@ -537,8 +542,9 @@ export type Project = {
   /** true si l'image est une photo (affichée plein cadre, sans fenêtre). */
   photo?: boolean;
   kpi?: { value: string; label: string };
-  /** true si la fiche portfolio du même client décrit un autre projet : la carte ouvre la fenêtre. */
-  sansFiche?: boolean;
+  /** Slug de la fiche portfolio, quand le nom du client diffère de celui de la fiche
+      ou qu'un même client a plusieurs fiches. Sinon, la fiche est trouvée par son nom. */
+  fiche?: string;
   summary: string;
   before: string;
   solution: string;
@@ -604,14 +610,13 @@ export const PROJETS = {
         "Refonte des deux sites, pensés pour mettre en valeur chaque villa, avec réservation et paiement sécurisé en direct, sans intermédiaire, et un back-office pour gérer les réservations.",
     },
     {
-      // Logiciel de gestion ; la fiche portfolio ccmn-etchart décrit l'automatisation, d'où sansFiche.
       client: "CCMN Etchart",
       sector: "Charpente et menuiserie",
       country: "Pays basque",
       image: "/projets/ccmn-factures.webp",
       categories: ["Applications"],
       tags: ["Logiciel de gestion", "Devis", "Planning"],
-      sansFiche: true,
+      fiche: "ccmn-etchart-logiciel",
       summary: "Un logiciel de gestion sur mesure : devis, planning, heures, interventions et factures au même endroit.",
       before:
         "Les devis dans un logiciel à part, le planning dans un tableur, les heures et les factures fournisseurs suivies à la main.",
@@ -736,6 +741,7 @@ export const PROJETS = {
     },
     {
       client: "CCI Paris Île-de-France",
+      fiche: "cci-paris",
       sector: "Institutionnel",
       logo: "/logos/clients/cci-paris-w.png",
       image: "/formation/cci-1.webp",

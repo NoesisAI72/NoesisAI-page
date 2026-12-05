@@ -1209,6 +1209,107 @@ export const CAS_CLIENTS: CasClient[] = [
     ],
   },
   {
+    slug: "ccmn-etchart-logiciel",
+    nom: "CCMN Etchart",
+    logo: { src: `${L}/ccmn-etchart.png`, ratio: 0.89 },
+    resume:
+      "Logiciel de gestion sur mesure pour une entreprise de charpente, couverture et menuiserie : devis dictés, planning, heures, interventions, facturation et factures fournisseurs au même endroit.",
+    secteur: "Charpente et menuiserie",
+    pays: "Pays basque",
+    statut: "En cours",
+    services: ["Logiciel métier", "IA intégrée", "Application mobile"],
+    outils: ["Claude", "React", "Vercel"],
+    parties: [
+      {
+        type: "texte",
+        titre: "Contexte",
+        texte:
+          "CCMN Etchart (Charpentes et Menuiseries de la Nivelle) est une entreprise de **charpente, couverture, menuiserie et rénovation** installée à Saint-Pée-sur-Nivelle, au Pays basque. Une équipe de compagnons sur les chantiers, un bureau, et des clients particuliers comme professionnels : syndics, gestionnaires de biens et architectes.\n\nLes devis se montaient dans un logiciel à part, et tout le reste se gérait à la main ou dans des tableurs : planning, heures, interventions, factures fournisseurs.",
+      },
+      {
+        type: "liste",
+        titre: "Problématique",
+        ton: "probleme",
+        points: [
+          "Des devis montés dans un logiciel séparé du reste de l'activité",
+          "Un planning d'équipe tenu dans un tableur, chantier par chantier et jour par jour",
+          "Des heures et des paniers repas remontés à la main par les ouvriers",
+          "Des factures fournisseurs mensuelles qui mélangent plusieurs chantiers, à répartir ligne par ligne",
+          "Des demandes d'intervention reçues par mail, sans suivi jusqu'au rapport",
+        ],
+      },
+      {
+        type: "blocs",
+        titre: "Ce que fait le logiciel",
+        numerote: true,
+        blocs: [
+          {
+            titre: "Des devis dictés, au format du métier",
+            texte:
+              "Le gérant dicte son devis à la sortie du rendez-vous client. L'assistant pose les questions qui manquent et construit le devis **par ouvrages** : chapitres, fournitures, main d'œuvre de fabrication et de pose, au taux horaire de l'entreprise. Une bibliothèque d'ouvrages et de fournitures alimente les prix, le client ne voit que les ouvrages, et le PDF part avec les photos de chaque poste et les conditions générales.",
+          },
+          {
+            titre: "Planning et heures",
+            points: [
+              "Planning de l'équipe **à la demi-journée**, envoyé aux ouvriers",
+              "Pointage des heures sur téléphone : chantier, matin ou après-midi, panier repas, zone de déplacement",
+              "Pour chaque chantier, les heures et les fournitures consommées face à ce que prévoyait le devis",
+            ],
+          },
+          {
+            titre: "Interventions, du mail au rapport",
+            texte:
+              "Une demande arrive par mail et devient une fiche. Le gérant l'assigne à un ouvrier sur un créneau, l'ouvrier dicte son rapport sur place, et le bureau valide le rapport envoyé au client. Le tout se suit sur un tableau en colonnes, de « À assigner » à « Traitées ».",
+          },
+          {
+            titre: "Factures fournisseurs réparties par chantier",
+            texte:
+              "La facture mensuelle du fournisseur est déposée en PDF. Le logiciel la lit, reconnaît la **référence chantier** de chaque ligne, même écrite à la main sur le bon de livraison, et répartit les montants entre les chantiers, le stock et la visserie. Les lignes douteuses sont proposées, à confirmer d'un clic.",
+          },
+          {
+            titre: "Facturation",
+            texte:
+              "Factures simples, d'intervention et **de situation** : on saisit l'avancement de chaque ouvrage du devis accepté, et la situation se calcule toute seule, cumul moins déjà facturé, jusqu'au décompte général définitif.",
+          },
+        ],
+      },
+      {
+        type: "liste",
+        titre: "Principes de conception",
+        points: [
+          "Construit avec le gérant, à partir de sa façon de travailler : il raisonne en **heures et en fournitures**, pas en marges ni en pourcentages",
+          "Trois accès, gérant, bureau et ouvriers : chacun ne voit que ce qui le concerne",
+          "La même application sur ordinateur et sur téléphone, avec un minimum de texte à l'écran",
+        ],
+      },
+      {
+        type: "stack",
+        titre: "Stack technique",
+        outils: [
+          { nom: "Claude", role: "assistant de dictée des devis, des comptes rendus et des rapports" },
+          { nom: "React", role: "application web, sur ordinateur et sur téléphone" },
+          { nom: "Vercel", role: "hébergement" },
+        ],
+      },
+      {
+        type: "liste",
+        titre: "Résultats attendus",
+        ton: "resultat",
+        points: [
+          "Un seul outil au lieu d'un logiciel de devis, d'un tableur et de papiers",
+          "Des devis montés à la voix, sans repasser par le bureau",
+          "Des factures fournisseurs ventilées par chantier sans ressaisie",
+          "Une vue claire, chantier par chantier, des heures et des fournitures",
+        ],
+      },
+    ],
+    captures: [
+      { src: "/projets/ccmn-factures.webp", alt: "Facture fournisseur lue et répartie par chantier" },
+      { src: "/projets/ccmn-planning.webp", alt: "Planning de l'équipe à la semaine" },
+      { src: "/projets/ccmn-devis.webp", alt: "Devis par ouvrages : fournitures et main d'œuvre" },
+    ],
+  },
+  {
     slug: "cci-paris",
     nom: "CCI Paris",
     logo: { src: `${L}/cci-paris.png`, ratio: 4.0, fond: "#373cf5" },
@@ -1736,6 +1837,174 @@ export const CAS_CLIENTS: CasClient[] = [
           "Revue de l'existant sur Claude : ce qui est déjà en place et comment c'est utilisé",
           "Repérage des tâches répétitives et des points de friction",
           "Priorisation des pistes d'amélioration et d'automatisation",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "villa-chantalain-villa-des-legendes",
+    nom: "Villa Chantalain & Villa des Légendes",
+    resume:
+      "Deux sites sur mesure pour des villas de prestige du Finistère, avec réservation et paiement en direct, sans intermédiaire ni commission.",
+    secteur: "Locations de prestige",
+    pays: "France",
+    statut: "Livré",
+    site: "https://villachantalain.fr",
+    services: ["Site web", "Réservation en ligne", "Back-office"],
+    outils: ["Beds24"],
+    parties: [
+      {
+        type: "texte",
+        titre: "Contexte",
+        texte:
+          "Deux villas d'exception dans le Finistère, chacune pour **jusqu'à quatorze personnes**. La **Villa Chantalain** est une villa d'architecte classée cinq étoiles à Kerlouan, à trois minutes des plages de la Côte des Légendes. La **Villa des Légendes** est une construction contemporaine avec piscine intérieure chauffée, dans un parc arboré de 12 500 m² à Sizun, au cœur du Parc naturel régional d'Armorique.\n\nElles accueillent des familles en vacances, mais aussi des séminaires, des mariages et des week-ends entre amis.",
+      },
+      {
+        type: "liste",
+        titre: "Problématique",
+        ton: "probleme",
+        points: [
+          "Des sites qui ne reflétaient pas le standing des villas",
+          "Des réservations passées par des intermédiaires, avec leurs commissions",
+          "Des disponibilités, des tarifs et des réservations à gérer sans outil dédié",
+        ],
+      },
+      {
+        type: "blocs",
+        titre: "Solution déployée",
+        numerote: true,
+        blocs: [
+          {
+            titre: "Deux sites pensés pour donner envie",
+            texte:
+              "Un site par villa, construit sur mesure autour de la photo et du lieu : le cadre, la villa, l'expérience (spa, piscine, salle de sport, jeux), une visite en galerie, les alentours et les événements. Chaque section répond aux questions qu'un locataire se pose avant de réserver : capacité, chambres, équipements, accès.",
+          },
+          {
+            titre: "Réservation et paiement en direct",
+            points: [
+              "Calendrier des disponibilités et tarifs à jour **en temps réel**",
+              "Réservation et **paiement sécurisé** en ligne, avec confirmation immédiate",
+              "Sans intermédiaire ni commission",
+            ],
+          },
+          {
+            titre: "Back-office des réservations",
+            texte:
+              "Les propriétaires gèrent les réservations, les disponibilités et les tarifs des deux villas depuis un back-office unique.",
+          },
+          {
+            titre: "Événements et séminaires",
+            texte:
+              "Une section dédiée aux séminaires, aux mariages et aux EVG/EVJF, avec une demande de devis personnalisé par le formulaire de contact.",
+          },
+        ],
+      },
+      {
+        type: "stack",
+        titre: "Stack technique",
+        outils: [
+          { nom: "Sites sur mesure", role: "un site par villa, avec galerie et section événements" },
+          { nom: "Beds24", role: "moteur de réservation, calendrier en temps réel et paiement sécurisé" },
+        ],
+      },
+      {
+        type: "liste",
+        titre: "Résultats",
+        ton: "resultat",
+        points: [
+          "Deux vitrines à la hauteur des villas",
+          "Des réservations directes, sans commission",
+          "Des disponibilités et des tarifs toujours à jour",
+          "Une porte d'entrée pour les séminaires et les événements",
+        ],
+      },
+    ],
+    captures: [
+      { src: "/projets/villa-2.webp", alt: "Site de la Villa Chantalain" },
+      { src: "/projets/villa-1.webp", alt: "Site de la Villa des Légendes" },
+    ],
+  },
+  {
+    slug: "bunker-game",
+    nom: "Bunker Game",
+    logo: { src: "/logos/clients/bunker-game-w.png", fond: "#0b0b0f", ratio: 2.57 },
+    resume:
+      "Réceptionniste IA pour un escape game automatisé ouvert 24 h/24 à Montpellier : réponses aux questions, liens envoyés par SMS et transfert vers un responsable en cas d'urgence.",
+    secteur: "Loisirs",
+    pays: "France",
+    statut: "Livré",
+    site: "https://www.bunkergame.fr",
+    services: ["Agent vocal IA", "Automatisation N8N"],
+    outils: ["ElevenLabs", "OpenAI", "Twilio", "N8N"],
+    parties: [
+      {
+        type: "texte",
+        titre: "Contexte",
+        texte:
+          "Bunker Game est un **escape game entièrement automatisé** à Montpellier : seize défis qui mêlent escape game, action et quiz, dans un bunker privatisé pour chaque groupe. Il est **ouvert 24 h/24 et 7 j/7**, sur réservation en ligne, sans game master sur place : les joueurs entrent avec un QR code.\n\nSans personne à l'accueil, le téléphone reste le seul contact direct, à toute heure.",
+      },
+      {
+        type: "liste",
+        titre: "Problématique",
+        ton: "probleme",
+        points: [
+          "Des appels à toute heure, pour un lieu ouvert jour et nuit sans accueil sur place",
+          "Les mêmes questions qui reviennent : concept, tarifs, nombre de joueurs, horaires",
+          "Des demandes de groupes (entreprises, centres de loisirs, mairies) à orienter vers un devis",
+          "Des joueurs parfois bloqués à l'entrée, qui ont besoin d'un humain tout de suite",
+        ],
+      },
+      {
+        type: "blocs",
+        titre: "Solution déployée",
+        numerote: true,
+        blocs: [
+          {
+            titre: "Une réceptionniste qui répond comme un humain",
+            texte:
+              "L'assistant vocal décroche à toute heure. Il explique le concept, les tarifs, la capacité et le fonctionnement avec des réponses courtes et naturelles, détecte la langue de l'appelant, et ne pousse pas la vente quand on demande juste une information.",
+          },
+          {
+            titre: "Les bons liens, envoyés par SMS",
+            points: [
+              "Le **lien de réservation** quand l'appelant veut venir",
+              "Le **formulaire professionnel** pour les team buildings, les centres de loisirs et les mairies",
+              "L'adresse mail pour modifier ou annuler une réservation",
+              "Le numéro relu à voix haute, deux chiffres par deux chiffres, avant chaque envoi",
+            ],
+          },
+          {
+            titre: "Un humain quand il le faut",
+            texte:
+              "QR code qui ne fonctionne pas, groupe bloqué devant la porte, demande explicite de parler à quelqu'un : l'appel est **transféré immédiatement** au responsable.",
+          },
+          {
+            titre: "Le suivi des appels",
+            texte:
+              "Chaque appel remonte en temps réel dans un tableau de bord dédié, avec son enregistrement et sa transcription.",
+          },
+        ],
+      },
+      {
+        type: "stack",
+        titre: "Stack technique",
+        outils: [
+          { nom: "ElevenLabs", role: "voix naturelle et conversation en temps réel" },
+          { nom: "OpenAI", role: "compréhension des demandes" },
+          { nom: "Twilio", role: "numéro de téléphone et transfert d'appel" },
+          { nom: "N8N", role: "envoi des SMS : réservation, devis, modification" },
+          { nom: "Tableau de bord NoesisAI", role: "suivi des appels en temps réel" },
+        ],
+      },
+      {
+        type: "liste",
+        titre: "Résultats",
+        ton: "resultat",
+        points: [
+          "Tous les appels décrochés, de jour comme de nuit",
+          "Les questions courantes réglées sans mobiliser l'équipe",
+          "Les demandes de groupes orientées directement vers le devis",
+          "Le responsable n'est appelé que lorsque c'est vraiment utile",
         ],
       },
     ],

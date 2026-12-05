@@ -24,11 +24,17 @@ import { BlogArticle } from "./pages/blog/BlogArticle";
 import { PortfolioPage } from "./pages/portfolio/PortfolioPage";
 import { CasClientPage } from "./pages/portfolio/CasClientPage";
 
-/** Remonte en haut à chaque changement de route (sauf ancres #). */
+/** Remonte en haut à chaque changement de route ; avec une ancre #, descend jusqu'à la section
+    (le routeur ne le fait pas seul, par exemple au retour d'une fiche portfolio).
+    Corps entre accolades : scrollIntoView peut renvoyer une promesse, que React prendrait pour un nettoyage. */
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (!hash) window.scrollTo(0, 0);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ block: "start" });
   }, [pathname, hash]);
   return null;
 }

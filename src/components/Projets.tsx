@@ -19,10 +19,8 @@ import { CAS_CLIENTS, type CasClient } from "../data/portfolio";
 
 const casParSlug = (slug: string) => CAS_CLIENTS.find((c) => c.slug === slug);
 
-/** Projets dont le nom diffère de celui de leur fiche. */
-const FICHE_DU_PROJET: Record<string, string> = { "CCI Paris Île-de-France": "cci-paris" };
-const casDuProjet = (p: Project) =>
-  p.sansFiche ? undefined : CAS_CLIENTS.find((c) => c.slug === FICHE_DU_PROJET[p.client] || c.nom === p.client);
+/** Fiche portfolio du projet : par slug explicite (champ fiche), sinon par nom du client. */
+const casDuProjet = (p: Project) => CAS_CLIENTS.find((c) => (p.fiche ? c.slug === p.fiche : c.nom === p.client));
 
 /** Passé à la fiche : son lien de retour ramène à /projets plutôt qu'au portfolio. */
 const DEPUIS_PROJETS = { retour: "/projets" };
