@@ -21,7 +21,8 @@ const casParSlug = (slug: string) => CAS_CLIENTS.find((c) => c.slug === slug);
 
 /** Projets dont le nom diffère de celui de leur fiche. */
 const FICHE_DU_PROJET: Record<string, string> = { "CCI Paris Île-de-France": "cci-paris" };
-const casDuProjet = (p: Project) => CAS_CLIENTS.find((c) => c.slug === FICHE_DU_PROJET[p.client] || c.nom === p.client);
+const casDuProjet = (p: Project) =>
+  p.sansFiche ? undefined : CAS_CLIENTS.find((c) => c.slug === FICHE_DU_PROJET[p.client] || c.nom === p.client);
 
 /** Passé à la fiche : son lien de retour ramène à /projets plutôt qu'au portfolio. */
 const DEPUIS_PROJETS = { retour: "/projets" };
@@ -224,8 +225,11 @@ export function Projets({
   badge = PROJETS.badge,
   showAllLink = false,
   headingAs,
+  max,
 }: {
   limit?: number;
+  /** Plafond par onglet propre à la page (ex. /projets montre 5 applications, l'accueil 4). */
+  max?: Partial<Record<ProjectCategory, number>>;
   title?: string;
   subtitle?: string;
   badge?: string;
@@ -239,7 +243,8 @@ export function Projets({
   const all = PROJETS.items
     .filter((p) => p.categories[0] === filter)
     .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
-  const items = all.slice(0, Math.min(limit ?? MAX_PER_CATEGORY[filter], MAX_PER_CATEGORY[filter]));
+  const plafond = max?.[filter] ?? MAX_PER_CATEGORY[filter];
+  const items = all.slice(0, Math.min(limit ?? plafond, plafond));
 
   return (
     <Section id="projets" className="bg-white text-[#0b0b0f]">
@@ -278,7 +283,7 @@ export function Projets({
       >
         <AnimatePresence mode="popLayout">
           {items.map((p) => (
-            <ProjectCard key={p.client} p={p} onOpen={() => setOpen(p)} />
+            <ProjectCard key={`${p.client}-${p.categories[0]}`} p={p} onOpen={() => setOpen(p)} />
           ))}
         </AnimatePresence>
       </motion.div>

@@ -68,7 +68,7 @@ export function LogicielMetier() {
       <Logiciels />
       <PointsDeDepart />
       <MethodTimeline />
-      {/* Réalisations : Muller, ŌDAS Conseil, Ho Hio Hen */}
+      {/* Réalisations : Muller, ŌDAS Conseil, Ho Hio Hen, Villas, CCMN Etchart */}
       <Section id="realisations" className="bg-white">
         <SectionHeading badge="Réalisations" title={p.projects.title} subtitle={p.projects.subtitle} tone="light" />
         <div className="mt-10">

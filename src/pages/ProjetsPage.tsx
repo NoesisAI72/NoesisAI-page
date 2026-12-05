@@ -21,7 +21,12 @@ export function ProjetsPage() {
       <div className="relative pt-20">
         <HeroBackground />
         <div className="relative">
-          <Projets headingAs="h1" title="Nos projets clients" subtitle="Logiciels métier, agents vocaux, automatisations et formations : une sélection de missions, classées par type." />
+          <Projets
+            headingAs="h1"
+            title="Nos projets clients"
+            subtitle="Logiciels métier, agents vocaux, automatisations et formations : une sélection de missions, classées par type."
+            max={{ Applications: 5 }}
+          />
         </div>
       </div>
       <CtaSection title={FINAL_CTA.title} subtitle={FINAL_CTA.subtitle} />

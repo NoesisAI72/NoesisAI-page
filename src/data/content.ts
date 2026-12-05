@@ -427,6 +427,20 @@ export const LOGICIELS = {
         { value: "Back-office", label: "de gestion des réservations" },
       ],
     },
+    {
+      tag: "Logiciel de gestion · Charpente et menuiserie · Pays basque",
+      client: "CCMN Etchart",
+      logo: "",
+      image: "/projets/ccmn-factures.webp",
+      image2: "/projets/ccmn-planning.webp",
+      imageAlt: "Facture fournisseur répartie par chantier et planning de l'équipe dans le logiciel de CCMN Etchart",
+      text: "Une entreprise de charpente, couverture et menuiserie au Pays basque. Nous avons construit son logiciel de gestion sur mesure : les devis se font par ouvrages, dictés à la voix, le planning de l'équipe se remplit à la demi-journée, les ouvriers pointent leurs heures sur mobile, et chaque facture fournisseur est lue puis répartie automatiquement entre les chantiers.",
+      stats: [
+        { value: "Dictés", label: "devis par ouvrages, fournitures et heures" },
+        { value: "Par chantier", label: "factures fournisseurs lues et réparties automatiquement" },
+        { value: "Sur mobile", label: "planning de l'équipe et heures des ouvriers" },
+      ],
+    },
   ],
 };
 
@@ -523,6 +537,8 @@ export type Project = {
   /** true si l'image est une photo (affichée plein cadre, sans fenêtre). */
   photo?: boolean;
   kpi?: { value: string; label: string };
+  /** true si la fiche portfolio du même client décrit un autre projet : la carte ouvre la fenêtre. */
+  sansFiche?: boolean;
   summary: string;
   before: string;
   solution: string;
@@ -586,6 +602,21 @@ export const PROJETS = {
       before: "Des sites qui ne reflétaient pas le standing des villas, et des réservations à gérer sans outil dédié.",
       solution:
         "Refonte des deux sites, pensés pour mettre en valeur chaque villa, avec réservation et paiement sécurisé en direct, sans intermédiaire, et un back-office pour gérer les réservations.",
+    },
+    {
+      // Logiciel de gestion ; la fiche portfolio ccmn-etchart décrit l'automatisation, d'où sansFiche.
+      client: "CCMN Etchart",
+      sector: "Charpente et menuiserie",
+      country: "Pays basque",
+      image: "/projets/ccmn-factures.webp",
+      categories: ["Applications"],
+      tags: ["Logiciel de gestion", "Devis", "Planning"],
+      sansFiche: true,
+      summary: "Un logiciel de gestion sur mesure : devis, planning, heures, interventions et factures au même endroit.",
+      before:
+        "Les devis dans un logiciel à part, le planning dans un tableur, les heures et les factures fournisseurs suivies à la main.",
+      solution:
+        "Un seul outil pour toute l'entreprise : devis par ouvrages dictés à la voix, planning de l'équipe à la demi-journée, heures pointées sur mobile par les ouvriers, interventions suivies du mail jusqu'au rapport, facturation de situation, et factures fournisseurs lues puis réparties automatiquement entre les chantiers.",
     },
     {
       client: "FastParts",
