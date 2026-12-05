@@ -18,6 +18,12 @@ export const ORGANISATION = {
   ],
 };
 
+/** « 06 89 39 56 23 » -> « +33 6 89 39 56 23 » (format attendu par les moteurs). */
+function telInternational(t: string) {
+  const c = t.replace(/\s/g, "");
+  return c.startsWith("0") ? `+33 ${c.slice(1).replace(/(\d)(\d{2})(\d{2})(\d{2})(\d{2})/, "$1 $2 $3 $4 $5")}` : t;
+}
+
 /** Fiche complète de l'agence (accueil et À propos). Mêmes faits que le bloc « NoesisAI en bref »,
     les mentions légales et llms.txt : tout vient de src/data/identite.json. Les champs encore
     « À compléter » (SIREN, adresse...) ne sont pas envoyés aux moteurs. */
@@ -32,12 +38,18 @@ export function ficheOrganisation(description: string) {
     foundingDate: IDENTITE.creation.iso,
     founder: { "@type": "Person", "@id": `${SITE}/a-propos#ugo-sartini`, name: IDENTITE.fondateur.nom, url: `${SITE}/a-propos` },
     email: IDENTITE.contact.email,
-    contactPoint: { "@type": "ContactPoint", contactType: "sales", email: IDENTITE.contact.email, availableLanguage: ["fr"] },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: IDENTITE.contact.email,
+      ...(rempli(s.telephone) ? { telephone: telInternational(s.telephone) } : {}),
+      availableLanguage: ["fr"],
+    },
     areaServed: IDENTITE.zone,
     knowsAbout: ["Logiciel sur mesure", "Application métier", "CRM sur mesure", "ERP sur mesure", "Automatisation des processus", "Agents IA", "Intelligence artificielle", "Formation IA", "n8n", "Make"],
     ...(rempli(s.siren) ? { identifier: { "@type": "PropertyValue", propertyID: "SIREN", value: s.siren.replace(/\s/g, "") } } : {}),
     ...(rempli(s.tva) ? { vatID: s.tva.replace(/\s/g, "") } : {}),
-    ...(rempli(s.telephone) ? { telephone: s.telephone } : {}),
+    ...(rempli(s.telephone) ? { telephone: telInternational(s.telephone) } : {}),
     ...(rempli(a.rue) && rempli(a.code_postal) && rempli(a.ville)
       ? {
           address: {

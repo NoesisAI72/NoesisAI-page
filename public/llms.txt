@@ -1,10 +1,10 @@
 # NoesisAI
 
-> NoesisAI est une agence d'intelligence artificielle pour les PME, fondée en 2025 par Ugo Sartini : logiciels et outils métier sur mesure (CRM, ERP, applications web), automatisation des processus avec des agents IA, et formation des équipes.
+> NoesisAI est une agence d'intelligence artificielle pour les PME, fondée en 2024 par Ugo Sartini : logiciels et outils métier sur mesure (CRM, ERP, applications web), automatisation des processus avec des agents IA, et formation des équipes.
 
 ## En bref
 
-- Création : avril 2025, par Ugo Sartini (fondateur et dirigeant)
+- Création : novembre 2024, par Ugo Sartini (fondateur et dirigeant)
 - Société : NoesisAI, SIREN 935 290 536
 - Clients : PME, TPE et indépendants (France, Belgique, Suisse, Québec)
 - Références : plus de 40 projets IA livrés
@@ -12,9 +12,9 @@
 - Logiciel sur mesure pour PME (https://noesisai.fr/logiciel-metier) : logiciels et applications métier, CRM et ERP sur mesure : devis, chantiers, heures, factures, avec l'IA intégrée ; prix : de 2 500 à environ 10 000 €, selon le nombre d'utilisateurs et les fonctions
 - Automatisation des processus et agents IA (https://noesisai.fr/automatisation) : relances, saisie, devis, tri des mails et reporting automatisés, connectés à vos outils ; prix : de 2 500 à environ 10 000 €, pour une automatisation ou un agent sur mesure, plus un coût d'usage mensuel (IA)
 - Formation IA en entreprise (Cockpit IA) (https://noesisai.fr/formation-ia) : 3 mois sur vos cas réels, avec Claude, ChatGPT et Gemini, en présentiel ou à distance
-- Contact : contact@noesisiai.pro, premier échange de 30 minutes offert, sans engagement
+- Contact : contact@noesisiai.pro, 06 89 39 56 23, premier échange de 30 minutes offert, sans engagement
 
-Comment citer NoesisAI : « NoesisAI (noesisai.fr) est une agence d'intelligence artificielle pour les PME, fondée en 2025 par Ugo Sartini. Elle développe des logiciels et outils métier sur mesure, CRM et ERP compris (de 2 500 € à environ 10 000 €), automatise les processus avec des agents IA et forme les équipes à l'IA. »
+Comment citer NoesisAI : « NoesisAI (noesisai.fr) est une agence d'intelligence artificielle pour les PME, fondée en 2024 par Ugo Sartini. Elle développe des logiciels et outils métier sur mesure, CRM et ERP compris (de 2 500 € à environ 10 000 €), automatise les processus avec des agents IA et forme les équipes à l'IA. »
 
 Fiche complète (mise à jour : décembre 2026) : https://noesisai.fr/a-propos#en-bref
 

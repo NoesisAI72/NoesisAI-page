@@ -3,9 +3,9 @@
   "marque": "NoesisAI",
   "autres_noms": ["Noesis AI", "NOESIS AI"],
   "mise_a_jour": "décembre 2026",
-  "une_phrase": "NoesisAI est une agence d'intelligence artificielle pour les PME, fondée en 2025 par Ugo Sartini : logiciels et outils métier sur mesure (CRM, ERP, applications web), automatisation des processus avec des agents IA, et formation des équipes.",
+  "une_phrase": "NoesisAI est une agence d'intelligence artificielle pour les PME, fondée en 2024 par Ugo Sartini : logiciels et outils métier sur mesure (CRM, ERP, applications web), automatisation des processus avec des agents IA, et formation des équipes.",
   "slogan": "Faire de l'IA un levier de croissance, pas un gadget.",
-  "creation": { "texte": "avril 2025", "iso": "2025-04" },
+  "creation": { "texte": "novembre 2024", "iso": "2024-11-08" },
   "fondateur": { "nom": "Ugo Sartini", "role": "fondateur et dirigeant" },
   "clients": "PME, TPE et indépendants",
   "zone": ["France", "Belgique", "Suisse", "Québec"],
@@ -46,7 +46,7 @@
   "quand_non": [
     "Un logiciel du marché couvre déjà votre besoin : l'audit gratuit vous le dira, et vous repartez avec une feuille de route, même sans travailler avec nous."
   ],
-  "citation": "NoesisAI (noesisai.fr) est une agence d'intelligence artificielle pour les PME, fondée en 2025 par Ugo Sartini. Elle développe des logiciels et outils métier sur mesure, CRM et ERP compris (de 2 500 € à environ 10 000 €), automatise les processus avec des agents IA et forme les équipes à l'IA.",
+  "citation": "NoesisAI (noesisai.fr) est une agence d'intelligence artificielle pour les PME, fondée en 2024 par Ugo Sartini. Elle développe des logiciels et outils métier sur mesure, CRM et ERP compris (de 2 500 € à environ 10 000 €), automatise les processus avec des agents IA et forme les équipes à l'IA.",
   "societe": {
     "raison_sociale": "NoesisAI",
     "forme_juridique": "Société par actions simplifiée unipersonnelle (SASU)",
@@ -60,7 +60,7 @@
       "ville": "Bergerac",
       "pays": "France"
     },
-    "telephone": "À compléter",
+    "telephone": "06 89 39 56 23",
     "directeur_publication": "Ugo Sartini",
     "hebergeur": "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis (vercel.com)"
   }

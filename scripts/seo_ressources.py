@@ -383,7 +383,8 @@ def bloc_en_bref() -> list:
         prix = (f" ; prix : de {fr(o['prix_min'])} à environ {fr(o['prix_max'])} €"
                 + (f", {o['prix_note']}" if o.get("prix_note") else "")) if o.get("prix_min") and o.get("prix_max") else ""
         L.append(f"- {o['nom']} ({SITE}{o['chemin']}) : {o['texte']}{prix}")
-    L += [f"- Contact : {i['contact']['email']}, {i['contact']['rendez_vous']}", "",
+    tel = f", {s['telephone']}" if rempli(s.get("telephone")) else ""
+    L += [f"- Contact : {i['contact']['email']}{tel}, {i['contact']['rendez_vous']}", "",
           f"Comment citer NoesisAI : « {i['citation']} »", "",
           f"Fiche complète (mise à jour : {i['mise_a_jour']}) : {SITE}/a-propos#en-bref", ""]
     return L

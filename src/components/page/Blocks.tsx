@@ -282,7 +282,7 @@ export function RatingPill() {
       <span className="flex flex-col items-start leading-tight">
         <Stars value={r.value} outOf={r.outOf} className="text-sm" />
         <span className="mt-0.5 font-display text-xs text-slate-600">
-          <strong className="font-semibold text-[#0b0b0f]">{r.value.toLocaleString("fr-FR")}/{r.outOf}</strong> · avis de nos clients
+          <strong className="font-semibold text-[#0b0b0f]">{r.value.toLocaleString("fr-FR")}/{r.outOf}</strong> · avis {r.plateforme}
         </span>
       </span>
     </a>
@@ -320,7 +320,9 @@ export function TestimonialsSection({ headingAs }: { headingAs?: "h1" | "h2" } =
           </span>
           <div className="flex flex-col items-center sm:items-start">
             <Stars value={t.rating.value} outOf={t.rating.outOf} className="text-2xl" />
-            <span className="mt-1 text-sm text-slate-500">{t.rating.label}</span>
+            <a href={t.rating.source} target="_blank" rel="noopener noreferrer" className="mt-1 text-sm text-slate-500 underline decoration-black/20 underline-offset-4 hover:text-[#0b0b0f] hover:decoration-brand-600">
+              {t.rating.label}
+            </a>
           </div>
         </div>
         {filled(t.badges) && (

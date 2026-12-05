@@ -241,7 +241,8 @@ export const LEAD_MAGNET = {
 export const TESTIMONIALS = {
   badge: "Avis clients",
   /** Note moyenne affichée avec les étoiles. */
-  rating: { value: 4.8, outOf: 5, label: "de note moyenne sur nos avis clients" },
+  /** Note publique vérifiable : la fiche Sortlist (5/5, 2 avis au 05/12/2026). À remplacer par la note Google dès qu'elle existe. */
+  rating: { value: 5, outOf: 5, label: "2 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
   /** Badges à lauriers (texte libre ; la partie `strong` est en gras). */
   badges: [
     { text: "Plus de 40 projets", strong: "IA livrés" },
@@ -1177,7 +1178,7 @@ export const A_PROPOS = {
     role: "Fondateur et dirigeant de NoesisAI",
     photo: "/equipe/ugo-sartini.jpg",
     bio: [
-      "Ugo Sartini a fondé NoesisAI en avril 2025 avec une idée simple : faire de l'IA un levier de croissance mesurable pour les entreprises, pas un gadget de plus.",
+      "Ugo Sartini a fondé NoesisAI en novembre 2024 avec une idée simple : faire de l'IA un levier de croissance mesurable pour les entreprises, pas un gadget de plus.",
       "Avant de lancer l'agence, il a travaillé dans la finance et l'analyse de données : gestion de portefeuille chez Indosuez Wealth Management, puis business intelligence chez Cristal Group International, à Miami. En 2026, il a aussi rejoint l'équipe de lancement de Workforce AI, une start-up qui équipe les entreprises de services de réceptionnistes IA disponibles 24 heures sur 24.",
     ],
     terrain: {
