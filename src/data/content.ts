@@ -241,8 +241,8 @@ export const LEAD_MAGNET = {
 export const TESTIMONIALS = {
   badge: "Avis clients",
   /** Note moyenne affichée avec les étoiles. */
-  /** Note publique vérifiable : la fiche Sortlist (5/5, 2 avis au 05/12/2026). À remplacer par la note Google dès qu'elle existe. */
-  rating: { value: 5, outOf: 5, label: "2 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
+  /** Note publique vérifiable : la fiche Sortlist (5/5, 4 avis au 07/12/2026). À remplacer par la note Google dès qu'elle existe. */
+  rating: { value: 5, outOf: 5, label: "4 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
   /** Badges à lauriers (texte libre ; la partie `strong` est en gras). */
   badges: [
     { text: "Plus de 40 projets", strong: "IA livrés" },
@@ -281,6 +281,25 @@ export const TESTIMONIALS = {
       author: "Diane Ganzel",
       company: "CCMN Etchart",
       cas: "ccmn-etchart",
+      source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
+    },
+    {
+      // Avis public, texte repris mot pour mot de Sortlist (06/12/2026).
+      quote:
+        "J'ai surtout apprécié la pédagogie d'Ugo et sa façon de rendre l'IA accessible. Il a relié des notions comme les LLM, les connecteurs et les skills à des situations concrètes de mon agence, notamment les relances clients et le suivi de la conformité. Cela m'a aidée à voir comment intégrer l'IA à mes méthodes de travail pour gagner du temps au quotidien.",
+      author: "Hafida Belgra, agent général",
+      company: "Abeille Assurances",
+      logo: "/logos/clients/abeille-assurances-w.png",
+      cas: "abeille-assurances",
+      source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
+    },
+    {
+      // Avis public, texte repris mot pour mot de Sortlist (06/12/2026) : ce que le client a le plus apprécié (objectif : un audit de ses outils Claude).
+      // Signé « Muller » sur Sortlist : affiché « Gérant » pour ne pas le confondre avec Muller and Comfort.
+      quote: "La pertinence et l'analyse de mon environnement.",
+      author: "Gérant",
+      company: "Express Pare-Brise",
+      cas: "express-pare-brise",
       source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
     },
   ] as { quote: string; author: string; company: string; logo?: string; cas?: string; source?: { label: string; url: string } }[],

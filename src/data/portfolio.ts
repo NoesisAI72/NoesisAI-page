@@ -967,7 +967,7 @@ export const CAS_CLIENTS: CasClient[] = [
     resume: "Agent vocal IA pour le SAV et la prise de devis, intégré à Pennylane et Monday.",
     secteur: "BTP",
     pays: "France",
-    statut: "En cours",
+    statut: "Livré",
     services: ["Agent vocal IA", "Intégration CRM", "Automatisation N8N"],
     outils: ["N8N", "Pennylane", "Monday"],
     parties: [
@@ -1077,7 +1077,7 @@ export const CAS_CLIENTS: CasClient[] = [
       "Proposition de 3 processus LinkedIn : prospection ICP, monitoring stratégique de comptes clés, production de contenu automatisée.",
     secteur: "Industrie",
     pays: "France",
-    statut: "En cours",
+    statut: "Livré",
     services: ["Prospection LinkedIn", "Scraping & Enrichissement", "Automatisation N8N"],
     outils: ["Unipile", "Dropcontact", "N8N", "Telegram"],
     parties: [
@@ -1216,7 +1216,7 @@ export const CAS_CLIENTS: CasClient[] = [
       "Logiciel de gestion sur mesure pour une entreprise de charpente, couverture et menuiserie : devis dictés, planning, heures, interventions, facturation et factures fournisseurs au même endroit.",
     secteur: "Charpente et menuiserie",
     pays: "Pays basque",
-    statut: "En cours",
+    statut: "Livré",
     services: ["Logiciel métier", "IA intégrée", "Application mobile"],
     outils: ["Claude", "React", "Vercel"],
     parties: [
@@ -1543,7 +1543,7 @@ export const CAS_CLIENTS: CasClient[] = [
       "Application de recrutement en deux blocs : compte rendu d'entretien automatisé depuis Ringover vers Jarvi, et diffusion ciblée des CV aux cabinets clients.",
     secteur: "Cabinet de placement",
     pays: "France",
-    statut: "En cours",
+    statut: "Livré",
     site: "https://odas-conseil.fr",
     services: ["Logiciel métier", "Automatisation"],
     outils: ["Ringover", "Jarvi"],
@@ -1671,7 +1671,7 @@ export const CAS_CLIENTS: CasClient[] = [
       "Cockpit IA pour une agence générale d'assurance : formation à Claude et mise en place, en 6 séances, d'un cockpit qui couvre le commercial, les animations, l'administratif et le pilotage.",
     secteur: "Assurance",
     pays: "France",
-    statut: "En cours",
+    statut: "Livré",
     services: ["Formation IA", "Claude"],
     outils: ["Claude"],
     parties: [
@@ -1762,7 +1762,7 @@ export const CAS_CLIENTS: CasClient[] = [
       "Accompagnement de bout en bout : installation d'un serveur (VPS) et de N8N, mise en place d'un CRM Twenty et automatisations qui font remonter tous les prospects et clients de chaque canal, avec relances automatiques.",
     secteur: "Équipement de golf",
     pays: "France",
-    statut: "En cours",
+    statut: "Livré",
     site: "https://trolem.fr/",
     services: ["Intégration CRM", "Automatisation N8N"],
     outils: ["Twenty", "N8N", "VPS"],

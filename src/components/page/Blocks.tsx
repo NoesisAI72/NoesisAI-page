@@ -334,9 +334,9 @@ export function TestimonialsSection({ headingAs }: { headingAs?: "h1" | "h2" } =
         )}
       </Reveal>
 
-      <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {t.items.map((it, i) => (
-          <Reveal key={it.company} delay={(i % 4) * 0.08}>
+          <Reveal key={it.company} delay={(i % 3) * 0.08}>
             <figure className="flex h-full flex-col rounded-3xl border border-black/5 bg-white p-7">
               <Stars value={5} className="text-base" />
               <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-slate-700">“{it.quote}”</blockquote>
