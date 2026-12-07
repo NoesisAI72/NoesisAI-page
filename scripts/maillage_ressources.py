@@ -35,7 +35,7 @@ CLUSTERS = {
     "agents": ["6-agents-ia-claude", "equipe-55-agents-claude-code", "3-paliers-agents-ia", "guide-automatisation-2026", "150-templates-n8n-claude",
                "hermes-cloud", "hermes-agent-cloud", "carte-hermes-agent", "hermes-17-prompts",
                "hermes-automation-templates", "hermes-livrables-office", "agent-ia-whatsapp-production",
-               "agent-whatsapp-claude-kapso", "whatsapp-registres-etat", "agent-reach", "cowork-sans-toi"],
+               "agent-whatsapp-claude-kapso", "whatsapp-registres-etat", "agent-reach", "cowork-sans-toi", "entreprise-agents-ia-claude"],
     "clients": ["16-canaux-acquisition", "7-canaux-clients-ia", "attirer-clients-sans-demarcher",
                 "prospects-google-maps", "scrapegraph-prospection", "scraping-open-source", "obscura-scraper",
                 "linkedin-skills-claude", "monetiser-competences-ia", "niches-ia-2026", "marche-formation-conseil-ia",
