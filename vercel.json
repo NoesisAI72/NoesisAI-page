@@ -26,6 +26,10 @@
     {
       "source": "/ressources/claude-gestion-de-projet/skills/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/ressources/entreprise-agents-ia-claude/competences/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ],
   "redirects": [{ "source": "/agents-vocaux", "destination": "/automatisation", "permanent": true }],

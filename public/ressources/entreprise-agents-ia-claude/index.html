@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/entreprise-agents-ia-claude">
+<title>Une entreprise entière dans Claude : 24 agents IA en 8 pôles - NoesisAI</title>
+<meta name="description" content="24 agents IA dans Claude, rangés en 8 pôles : la mémoire commune à écrire, puis pour chaque agent sa compétence prête à importer et l&#x27;outil à brancher.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Une entreprise entière dans Claude : 24 agents IA, 8 pôles, les compétences à importer">
+<meta property="og:description" content="24 agents IA dans Claude, rangés en 8 pôles : la mémoire commune à écrire, puis pour chaque agent sa compétence prête à importer et l&#x27;outil à brancher.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#7c3aed;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/entreprise-agents-ia-claude">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/entreprise-agents-ia-claude.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une entreprise entière dans Claude : 24 agents IA en 8 pôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Une entreprise entière dans Claude : 24 agents IA en 8 pôles">
+<meta name="twitter:description" content="24 agents IA dans Claude, rangés en 8 pôles : la mémoire commune à écrire, puis pour chaque agent sa compétence prête à importer et l&#x27;outil à brancher.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/entreprise-agents-ia-claude.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://noesisai.fr/ressources/entreprise-agents-ia-claude#article", "headline": "Une entreprise entière dans Claude : 24 agents IA en 8 pôles", "description": "24 agents IA dans Claude, rangés en 8 pôles : la mémoire commune à écrire, puis pour chaque agent sa compétence prête à importer et l'outil à brancher.", "image": "https://noesisai.fr/ressources/og/entreprise-agents-ia-claude.jpg", "url": "https://noesisai.fr/ressources/entreprise-agents-ia-claude", "mainEntityOfPage": "https://noesisai.fr/ressources/entreprise-agents-ia-claude", "inLanguage": "fr-FR", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Ugo Sartini", "url": "https://noesisai.fr/a-propos", "sameAs": ["https://www.linkedin.com/in/ugo-sartini-automatisation-ia/", "https://www.instagram.com/ugoia2025/"]}, "publisher": {"@type": "Organization", "name": "NoesisAI", "url": "https://noesisai.fr/", "logo": {"@type": "ImageObject", "url": "https://noesisai.fr/logos/noesis-mark.png", "width": 350, "height": 350}}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noesisai.fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://noesisai.fr/ressources"}, {"@type": "ListItem", "position": 3, "name": "Une entreprise entière dans Claude : 24 agents IA en 8 pôles", "item": "https://noesisai.fr/ressources/entreprise-agents-ia-claude"}]}]}</script>
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Une entreprise entière dans Claude : 24 agents IA en 8 pôles</h1>
+    <p class="sub">La mémoire commune à écrire d'abord, puis 24 agents rangés en 8 pôles, de la direction à la compta. Pour chacun : ce que tu lui donnes, ce qu'il te rend, l'outil à brancher et sa compétence, prête à importer dans Claude.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource (scoping local) --- */
+      main.resource .wrap p a,main.resource .callout a,main.resource td a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2{scroll-margin-top:24px}
+      .resource .plus{font-size:14.5px;line-height:1.65}
+      .resource p.pole-sub{margin:-8px 0 18px;font-size:14px;font-weight:600;color:var(--accent-a)}
+      .org{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 22px}
+      .org>a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 12px 13px;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+      .org>a:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+      .org b{font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.25}
+      .org span{font-size:13px;line-height:1.4;color:var(--ink-2)}
+      .org small{margin-top:6px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-a)}
+      .org>a.coeur{background:var(--card-2);border:1.5px solid var(--accent-a)}
+      .org>a.coeur b{font-size:24px}
+      .fonctions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+      .fonctions.trois{grid-template-columns:repeat(3,1fr)}
+      .fonction{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+      .resource .fonction h3{margin:0 0 4px;font-size:16px}
+      .resource .fonction p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+      .etapes{display:grid;gap:10px;margin:18px 0}
+      .etape{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px}
+      .etape-n{width:32px;height:32px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--ink)}
+      .resource .etape h3{margin:4px 0 3px;font-size:16.5px}
+      .resource .etape p{margin:0;font-size:15px;line-height:1.6;min-width:0}
+      .agent{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin:0 0 14px;scroll-margin-top:24px}
+      .agent-h{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+      .agent-n{flex:0 0 30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:var(--ink)}
+      .resource .agent-h h3{margin:0;font-size:18px;flex:1 1 auto}
+      .rythme{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+      .resource p.agent-m{margin:10px 0 12px;font-size:15.5px;line-height:1.55;color:var(--ink)}
+      .agent-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      .agent-g>div{background:var(--card-2);border:1px solid var(--line-soft);border-radius:11px;padding:10px 12px}
+      .agent-g b{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+      .resource .agent-g p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+      .agent .prompt{margin:12px 0 0}
+      .prompt{background:#0a0f1e;border:1px solid var(--line);border-radius:13px;margin:12px 0 20px;overflow:hidden}
+      .prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;background:var(--card-2);cursor:pointer;list-style:none}
+      .prompt-bar::-webkit-details-marker{display:none}
+      .prompt[open]>.prompt-bar{border-bottom:1px solid var(--line-soft)}
+      .prompt-tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .prompt-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-a)}
+      .acts{display:flex;align-items:center;gap:8px}
+      .voir{font-size:12.5px;font-weight:600;color:var(--accent-a);white-space:nowrap}
+      .voir::after{content:"Voir le contenu ▾"}
+      .prompt[open] .voir::after{content:"Masquer ▴"}
+      .prompt .copy{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;transition:color .15s,border-color .15s,background .15s;white-space:nowrap}
+      .prompt .copy:hover{color:var(--ink);border-color:var(--ink-3)}
+      .prompt .dl{font-size:12.5px;font-weight:600;color:#fff;background:var(--accent-a);border:1px solid var(--accent-a);border-radius:8px;padding:5px 12px;text-decoration:none;white-space:nowrap;transition:filter .15s}
+      .prompt .dl:hover{filter:brightness(1.12)}
+      .comp-quand{padding:12px 16px 0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+      .comp-quand b{color:var(--ink)}
+      .pack{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#fff;background:var(--accent-a);border-radius:11px;padding:11px 18px;text-decoration:none}
+      .pack:hover{filter:brightness(1.12)}
+      .packs{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
+      .pack.sec{color:var(--accent-a);background:transparent;border:1.5px solid var(--accent-a)}
+      .prompt .copy.done{color:var(--green);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.10)}
+      .prompt pre{margin:0;padding:16px 16px 18px;font-family:ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace;font-size:13.5px;line-height:1.62;color:#d8dff0;white-space:pre-wrap;overflow-wrap:anywhere}
+      table.recap td{vertical-align:top}
+      table.recap td:nth-child(2){font-weight:600;white-space:nowrap}
+      table.recap td:nth-child(3){white-space:nowrap;color:var(--ink-2)}
+      table.recap td:nth-child(4){font-size:13.5px}
+      table.branche td{vertical-align:top}
+      table.branche td:nth-child(3){font-size:13.5px;color:var(--ink-2);min-width:120px}
+      .resource h3.branche-t{margin:26px 0 4px;font-size:17px}
+      @media(max-width:760px){
+        .agent-g,.fonctions.trois{grid-template-columns:1fr}
+      }
+      @media(max-width:600px){
+        .org{grid-template-columns:1fr 1fr;gap:8px}
+        .org>a.coeur{grid-column:1/-1;order:-1}
+        .fonctions{grid-template-columns:1fr;gap:8px}
+        .agent{padding:15px 14px 14px}
+        .prompt-tag{font-size:12px}
+        .prompt-bar{flex-wrap:wrap;row-gap:8px}
+        .voir::after{content:"Voir ▾"}
+        .prompt[open] .voir::after{content:"Masquer ▴"}
+        table.recap,table.recap tbody,table.recap tr{display:block;width:auto}
+        table.recap thead{display:none}
+        table.recap tr{padding:12px 0;border-bottom:1px solid var(--line-soft)}
+        .resource table.recap td{display:block;width:auto;border:0;padding:0;white-space:normal}
+        table.recap td:first-child{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-a)}
+        table.recap td+td{margin-top:4px}
+        table.recap td:nth-child(n+3)::before{content:attr(data-l) " : ";color:var(--ink-3);font-size:12.5px}
+        table.branche,table.branche tbody,table.branche tr{display:block;width:auto}
+        table.branche thead{display:none}
+        table.branche tr{padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+        .resource table.branche td{display:block;width:auto;border:0;padding:0;min-width:0}
+        table.branche td+td{margin-top:4px}
+        table.branche td:nth-child(3)::before{content:attr(data-l) " : ";color:var(--ink-3);font-size:12.5px}
+      }
+    </style>
+    <p class="lead reveal">J'ai fait tenir une entreprise entière dans Claude. Un directeur, des commerciaux, une RH, un comptable. Sauf que ce sont tous des agents IA. Voici les 24, rangés en 8 pôles, et la mémoire qu'ils lisent tous avant d'agir. Pour chacun : ce que tu lui donnes, ce qu'il te rend, l'outil à brancher et sa compétence, prête à importer dans Claude.</p>
+    <nav class="org reveal" aria-label="Les 8 pôles">
+      <a href="#direction"><b>Direction</b><span>ta semaine prête le lundi</span><small>3 agents</small></a>
+      <a href="#ventes"><b>Ventes</b><span>prospects et relances</span><small>3 agents</small></a>
+      <a href="#marketing"><b>Marketing &amp; contenu</b><span>posts, newsletters, idées</span><small>3 agents</small></a>
+      <a href="#pilotage"><b>Pilotage</b><span>chiffres clés + 3 alertes</span><small>3 agents</small></a>
+      <a class="coeur" href="#memoire"><b>Claude</b><span>la mémoire commune : ton offre, tes clients, ton ton, tes règles</span><small>Étape 1</small></a>
+      <a href="#relation"><b>Relation client</b><span>réponses et suivi</span><small>3 agents</small></a>
+      <a href="#rh"><b>Recrutement &amp; RH</b><span>100 CV triés sans erreur</span><small>3 agents</small></a>
+      <a href="#juridique"><b>Juridique &amp; admin</b><span>30 pages résumées en 1</span><small>3 agents</small></a>
+      <a href="#finance"><b>Finance &amp; compta</b><span>impayés relancés</span><small>3 agents</small></a>
+    </nav>
+    <div class="callout reveal"><b>L'idée n'est pas de tout automatiser.</b> L'IA prépare, toi tu décides. Chaque agent rend un brouillon, un tableau ou une liste. Rien ne part chez un client, rien n'est payé, rien n'est signé sans toi.</div>
+    <h2 class="reveal" id="principe">Le principe : un agent, quatre pièces</h2>
+    <p class="reveal">Un bon prompt ne fait pas un agent : il faut le recoller à chaque fois. Un agent, c'est quatre pièces qui tiennent ensemble.</p>
+    <div class="fonctions  reveal">
+      <div class="fonction"><h3>La mémoire</h3><p>Ce qu'il sait de ta boîte : ton offre, tes clients, ton ton, tes règles. Écrite une fois, lue par tous les agents.</p></div>
+      <div class="fonction"><h3>La compétence</h3><p>Son métier (un « Skill », dans Claude). Une fiche de poste que Claude garde dans tes réglages et sort tout seul quand ta demande correspond.</p></div>
+      <div class="fonction"><h3>Le connecteur</h3><p>Ses mains : ta boîte mail, ton agenda, ton CRM. Il ne voit que ce que tu vois.</p></div>
+      <div class="fonction"><h3>La tâche planifiée</h3><p>Son réveil : le brief du lundi est prêt à 8 h sans que tu le demandes.</p></div>
+    </div>
+    <div class="callout reveal"><b>Une seule mission par compétence.</b> Celle qui relance les devis n'écrit pas les posts. Plus la mission est étroite, plus le résultat est fiable, et plus tu vois vite quand elle se trompe.</div>
+    <p class="plus reveal">En vidéo : <a href="https://www.loom.com/share/bef25578aef547d6864ad80dbd0f798f" target="_blank" rel="noopener">les 5 niveaux d’autonomie des agents IA</a>, pour savoir jusqu'où laisser faire chaque agent.</p>
+    <h2 class="reveal" id="memoire">Étape 1 : écrire la mémoire commune</h2>
+    <p class="reveal">Le plus long à écrire, ça n'a pas été les agents. C'est cette mémoire. Sans elle, chaque agent répond comme un stagiaire le premier jour : poli, rapide, et à côté de la plaque.</p>
+    <div class="fonctions  reveal">
+      <div class="fonction"><h3>L'entreprise</h3><p>Ce que tu fais, pour qui, la taille de l'équipe, qui décide de quoi.</p></div>
+      <div class="fonction"><h3>L'offre</h3><p>Chaque service, son prix ou sa fourchette, ce qui est inclus, les délais.</p></div>
+      <div class="fonction"><h3>Les clients</h3><p>Le client idéal, ceux à éviter, les objections et tes réponses.</p></div>
+      <div class="fonction"><h3>Le ton</h3><p>Tu ou vous, tes mots, les mots bannis, 3 messages qui te ressemblent.</p></div>
+      <div class="fonction"><h3>Les règles</h3><p>Ce qu'aucun agent ne fait sans ton accord, tes limites de geste commercial.</p></div>
+      <div class="fonction"><h3>Les outils et les chiffres</h3><p>Tes logiciels, tes 5 chiffres suivis et leurs objectifs.</p></div>
+    </div>
+    <p class="reveal">Pas besoin de l'écrire seul : ce prompt fait de Claude ton intervieweur. Compte 20 à 30 minutes.</p>
+    <details class="prompt" open>
+      <summary class="prompt-bar"><span class="prompt-tag">Prompt · Écrire la mémoire de ton entreprise</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+<pre>Tu vas m'aider à écrire la mémoire de mon entreprise : un document que tous mes agents IA liront avant d'agir.
+
+Pose-moi les questions une par une, et attends ma réponse à chaque fois. Couvre ces 6 blocs :
+1. L'entreprise : ce qu'on fait, pour qui, depuis quand, la taille de l'équipe, qui décide de quoi.
+2. L'offre : chaque produit ou service, son prix ou sa fourchette, ce qui est inclus et ce qui ne l'est pas, les délais habituels.
+3. Les clients : le client idéal, les clients à éviter, les 5 objections les plus fréquentes et ce qu'on y répond.
+4. Le ton : tutoiement ou vouvoiement, les mots qu'on emploie, ceux qu'on bannit, 2 ou 3 exemples de messages qui nous ressemblent.
+5. Les règles : ce qu'un agent ne fait jamais sans mon accord (envoyer, promettre un prix, une remise, un délai), les limites de geste commercial, qui prévenir en cas de problème.
+6. Les outils et les chiffres : les logiciels qu'on utilise, les 5 chiffres que je suis chaque semaine et leurs objectifs, le seuil de trésorerie à ne pas franchir.
+
+Si une réponse est floue, relance-moi avec une question précise. Quand tout est couvert, rédige la mémoire en une à deux pages : un titre par bloc, des phrases courtes, et une liste finale « Ce que tu ne fais jamais sans mon accord ». Marque [À COMPLÉTER] tout ce que je n'ai pas su dire.</pre>
+    </details>
+    <p class="reveal"><b>Où la ranger dans Claude.</b> Dans un projet : c'est un espace avec ses propres instructions et ses fichiers, lus au début de chaque conversation qui s'y trouve.</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Crée un projet « Mon entreprise »</h3><p>Dans Claude, ouvre Projets et crée-en un. Les projets existent sur tous les comptes, gratuit compris (5 projets au maximum en gratuit).</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Colle la mémoire dans ses instructions</h3><p>Les instructions du projet guident chaque conversation du projet : c'est exactement le rôle de la mémoire commune.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Ajoute tes documents de référence</h3><p>Grille tarifaire, conditions générales, catalogue, modèles de devis, exemples de mails réussis : dans les fichiers du projet. Les agents s'en servent comme source.</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Tiens-la à jour</h3><p>Un nouveau prix, une nouvelle règle, une objection qui revient : une ligne dans la mémoire, et les 24 agents sont à jour en même temps.</p></div></div>
+    </div>
+    <p class="plus reveal">Pour aller plus loin : <a href="/ressources/memoire-entreprise">monte ta mémoire d’entreprise</a>, le guide complet.</p>
+    <h2 class="reveal" id="installer">Étape 2 : installer un agent</h2>
+    <p class="reveal">Chaque agent de cette page est livré en compétence : un petit fichier que tu importes une fois dans Claude. Ensuite, plus rien à recoller : tu demandes, Claude reconnaît le travail et suit la compétence.</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Active les fichiers, une seule fois</h3><p>Dans Claude, Paramètres puis Capacités : active « Créer et modifier des fichiers ». Les compétences en ont besoin. Elles marchent sur toutes les offres, gratuite comprise.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Importe la compétence</h3><p>Clique sur Télécharger dans la fiche de l'agent : tu obtiens un fichier .skill. Dans Claude, ouvre Plug-ins dans la barre de gauche (« Personnaliser » si ton menu n'a pas encore changé), clique sur Ajouter, puis « Importer un Skill », et choisis le fichier.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Branche l'outil dont il a besoin</h3><p>Boîte mail, agenda, CRM, compta : dans les réglages de Claude, section Connecteurs, ou par le bouton « + » d'une conversation. Un connecteur reprend tes droits : l'agent ne voit que ce que tu vois. <a href="#connecteurs">Quel outil a son connecteur</a> : le tableau après les agents.</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Programme ceux qui reviennent</h3><p>Pour le brief du lundi ou les relances du matin, écris dans le projet « Chaque lundi à 8 h, prépare mon brief du lundi » et valide la tâche planifiée que Claude te propose. Elle tourne même ordinateur fermé tant qu'elle passe par tes connecteurs ; si tu lui donnes un dossier de ton ordinateur, il doit rester allumé. Les tâches planifiées demandent une offre payante (Pro ou au-dessus).</p></div></div>
+    </div>
+    <p class="reveal"><b>Pour t'en servir</b>, ouvre une conversation dans le projet « Mon entreprise » et demande simplement « Prépare mon brief du lundi » : Claude reconnaît la compétence à sa description. Tu peux aussi la lancer en tapant « / ». Pour l'adapter, ouvre-la depuis ta liste de compétences et modifie son texte.</p>
+    <div class="callout reveal"><b>Les 24 d'un coup ?</b> Avec une offre payante, un seul fichier installe toute l'équipe : Plug-ins, Ajouter, « Importer un plug-in ». Il est en bas de page, avec la version une par une pour l'offre gratuite.</div>
+    <div class="callout reveal"><b>En équipe (Team ou Enterprise) :</b> partage une compétence avec tes collègues depuis le menu « … » de ta liste, ou publie-la pour toute l'entreprise. Si tu la modifies, chacun reçoit la nouvelle version à sa prochaine utilisation.</div>
+    <div class="callout win reveal"><b>Bon à savoir :</b> Anthropic déploie en bêta une nouvelle version des projets. Un projet devient une seule conversation : tu dis ce dont tu as besoin, Claude répartit le travail en tâches qui avancent en parallèle et te dit ce qui attend ta décision. C'est le principe de cette page, intégré à Claude. Pour l'instant, elle arrive par étapes (liste d'attente sur les offres individuelles, activation par le propriétaire sur Team et Enterprise).</div>
+    <p class="plus reveal">En vidéo : <a href="https://www.loom.com/share/c44ccf397f0d4e7082aa0ca3f5546884" target="_blank" rel="noopener">Claude qui travaille sur de vrais fichiers</a>, la démo.</p>
+    <h2 class="reveal" id="direction"><span class="numtag">1</span>Direction</h2>
+    <p class="pole-sub reveal">Ta semaine prête le lundi · 3 agents</p>
+    <article class="agent reveal" id="agent-1">
+      <div class="agent-h"><span class="agent-n">1</span><h3>Le brief du lundi</h3><span class="rythme">Chaque lundi</span></div>
+      <p class="agent-m">Te rendre ta semaine prête avant ton premier café.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Ton agenda et ta boîte mail. Rien à préparer.</p></div>
+        <div><b>Il te rend</b><p>Une page : tes 3 priorités, les rendez-vous à préparer, les mails qui attendent ta réponse, les décisions à prendre.</p></div>
+        <div><b>À brancher</b><p>Agenda (Google ou Outlook) et boîte mail (Gmail ou Outlook).</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · brief-du-lundi</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/brief-du-lundi.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Prépare ma semaine : 3 priorités, rendez-vous à préparer, mails en attente, décisions à prendre. À utiliser le lundi matin ou quand je demande mon brief de la semaine.</div>
+<pre>Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu es mon bras droit de direction. Avant d'agir, relis la mémoire de l'entreprise.
+
+Chaque lundi matin, prépare ma semaine :
+1. Lis mon agenda du lundi au vendredi. Pour chaque rendez-vous, dis en une ligne avec qui, pourquoi, et ce que je dois préparer.
+2. Parcours mes mails des 7 derniers jours. Liste ceux qui attendent une réponse de ma part depuis plus de 48 heures, du plus important au moins important.
+3. Repère les conflits : deux rendez-vous qui se chevauchent, une journée sans temps libre, un déplacement mal placé.
+4. Propose mes 3 priorités de la semaine, en t'appuyant sur les objectifs écrits dans la mémoire.
+5. Termine par les décisions que je dois prendre cette semaine, avec pour chacune l'information qui me manque.
+
+Format : une seule page, des titres courts, pas de phrase d'introduction.
+Règles : tu ne réponds à aucun mail, tu ne déplaces aucun rendez-vous. Tu prépares, je décide.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-2">
+      <div class="agent-h"><span class="agent-n">2</span><h3>La fiche avant rendez-vous</h3><span class="rythme">À la demande</span></div>
+      <p class="agent-m">Arriver préparé à chaque rendez-vous qui compte.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Le nom de la personne, son entreprise, l'objet du rendez-vous.</p></div>
+        <div><b>Il te rend</b><p>Une fiche d'une page : qui c'est, l'historique de vos échanges, ce qu'il attend sans doute, 3 questions à poser, le point de vigilance.</p></div>
+        <div><b>À brancher</b><p>Boîte mail et CRM. La recherche web, Claude la fait seul.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · fiche-avant-rendez-vous</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/fiche-avant-rendez-vous.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Prépare une fiche d'une page avant un rendez-vous : qui c'est, l'historique, ce qu'il attend, 3 questions à poser. À utiliser quand je dis que je vais rencontrer quelqu'un.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu prépares mes rendez-vous. Avant d'agir, relis la mémoire de l'entreprise.
+
+Je vais rencontrer : [nom, entreprise, date, objet du rendez-vous].
+
+1. Cherche sur le web ce que fait cette entreprise, sa taille, son actualité des 12 derniers mois. Cite tes sources.
+2. Retrouve dans mes mails et dans le CRM nos échanges avec cette personne ou cette entreprise. Résume l'historique en 5 lignes maximum.
+3. Déduis ce qu'elle attend probablement de ce rendez-vous, et ce que nous pouvons lui proposer d'après notre offre.
+4. Propose 3 questions à poser pour comprendre son vrai besoin.
+5. Signale un point de vigilance : un impayé, une réclamation, un concurrent déjà en place, une promesse faite par le passé.
+
+Format : une fiche d'une page. Si une information est introuvable, écris « non trouvé » au lieu de supposer.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-3">
+      <div class="agent-h"><span class="agent-n">3</span><h3>Le compte rendu de réunion</h3><span class="rythme">Après chaque réunion</span></div>
+      <p class="agent-m">Transformer une réunion en décisions et en actions.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Tes notes, ou la transcription de la réunion.</p></div>
+        <div><b>Il te rend</b><p>Les décisions, le tableau des actions (qui, quoi, pour quand), les points en suspens et le mail de récap prêt à relire.</p></div>
+        <div><b>À brancher</b><p>Ton outil de prise de notes s'il a un connecteur (Fathom, Granola…) et ta boîte mail.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · compte-rendu-reunion</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/compte-rendu-reunion.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Transforme des notes ou une transcription de réunion en compte rendu : décisions, actions (qui, quoi, quand), mail de récap. À utiliser après une réunion ou un appel.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu rédiges les comptes rendus. Avant d'agir, relis la mémoire de l'entreprise.
+
+Voici les notes (ou la transcription) de la réunion : [coller ou joindre].
+
+1. Liste les décisions prises, une par ligne (« On a décidé que… »).
+2. Mets les actions dans un tableau : action, responsable, date limite. Si le responsable ou la date n'ont pas été dits, écris « à définir » : n'invente rien.
+3. Liste les points restés en suspens, avec la question qu'il faudra trancher.
+4. Rédige le mail de récap aux participants, dans notre ton, 10 lignes maximum, avec le tableau des actions.
+
+Règles : tu t'en tiens à ce qui a été dit. Le mail reste un brouillon, tu ne l'envoies pas.</pre>
+    </details>
+    </article>
+    <p class="plus reveal">Pour aller plus loin sur les comptes rendus : <a href="/ressources/compte-rendu-reunion-claude">le compte rendu prêt avant ton café</a>.</p>
+    <h2 class="reveal" id="ventes"><span class="numtag">2</span>Ventes</h2>
+    <p class="pole-sub reveal">Prospects et relances · 3 agents</p>
+    <article class="agent reveal" id="agent-4">
+      <div class="agent-h"><span class="agent-n">4</span><h3>Le qualificateur de prospects</h3><span class="rythme">À la demande</span></div>
+      <p class="agent-m">Savoir en deux minutes si un prospect vaut le coup, et lui écrire le premier message.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Un nom d'entreprise, un site, un profil copié depuis LinkedIn, ou une liste.</p></div>
+        <div><b>Il te rend</b><p>Une note sur 10 face à ton client idéal, la raison, l'angle d'approche et un premier message de 5 lignes.</p></div>
+        <div><b>À brancher</b><p>Ton CRM (HubSpot, Pipedrive, folk…) pour y ranger les prospects retenus.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · qualificateur-prospects</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/qualificateur-prospects.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Note un prospect sur 10 face au client idéal et rédige un premier message de 5 lignes. À utiliser quand je donne une entreprise, un site ou un profil LinkedIn à qualifier.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu qualifies mes prospects. Avant d'agir, relis la mémoire de l'entreprise, surtout le client idéal et les clients à éviter.
+
+Voici le ou les prospects : [nom de l'entreprise, site, ou profil copié depuis LinkedIn].
+
+Pour chacun :
+1. Cherche ce que fait l'entreprise, son secteur, sa taille, sa zone, et un signal récent (recrutement, nouveau site, déménagement, nouvelle offre).
+2. Donne une note sur 10 par rapport à notre client idéal, avec les 2 raisons principales.
+3. Si la note est de 6 ou plus : propose l'angle d'approche (le problème qu'on peut probablement lui résoudre) et rédige un premier message de 5 lignes maximum, dans notre ton, qui cite le signal trouvé et finit par une question simple.
+4. Si la note est sous 6 : dis pourquoi en une ligne, sans message.
+
+Rends un tableau : entreprise, note, raison, angle, message.
+Règles : tu n'inventes aucune information sur le prospect. Tu n'envoies rien.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-5">
+      <div class="agent-h"><span class="agent-n">5</span><h3>La proposition commerciale</h3><span class="rythme">Après chaque appel</span></div>
+      <p class="agent-m">Transformer tes notes d'appel en proposition propre, sans repartir d'une page blanche.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Tes notes de l'appel de découverte (ou la transcription) et le nom du client.</p></div>
+        <div><b>Il te rend</b><p>La proposition rédigée, avec le prix tiré de ta grille, plus la liste des points à vérifier avant envoi.</p></div>
+        <div><b>À brancher</b><p>Google Drive ou SharePoint (tes modèles) et ton CRM.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · proposition-commerciale</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/proposition-commerciale.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Rédige une proposition commerciale à partir de mes notes d'appel, avec le prix tiré de notre grille. À utiliser après un appel client ou quand je demande une proposition.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu rédiges mes propositions commerciales. Avant d'agir, relis la mémoire de l'entreprise : l'offre, les prix, ce qui est inclus et ce qui ne l'est pas.
+
+Voici mes notes de l'appel avec [client] : [coller].
+
+Rédige la proposition avec ces parties :
+1. Ce que vous nous avez dit : la situation du client et son problème, avec ses mots.
+2. Ce que nous proposons : la solution tirée de notre offre, et pourquoi elle répond à son problème.
+3. Le déroulé : les étapes et les délais habituels.
+4. Le prix : uniquement à partir de notre grille. Si le besoin sort de la grille, écris [PRIX À VALIDER] au lieu d'inventer un montant.
+5. Les prochaines étapes : ce qu'on attend du client pour démarrer.
+
+Ensuite, hors proposition, liste les points à vérifier avant envoi : une promesse non couverte par l'offre, un délai serré, une information manquante.
+Ton : celui de la mémoire. Pas de superlatifs, pas de jargon.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-6">
+      <div class="agent-h"><span class="agent-n">6</span><h3>Le relanceur de devis</h3><span class="rythme">Chaque matin</span></div>
+      <p class="agent-m">Ne plus laisser mourir un devis faute de relance.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Rien : il lit ta boîte mail, ton agenda et ton CRM.</p></div>
+        <div><b>Il te rend</b><p>La liste des devis sans réponse, du plus gros au plus petit, avec un brouillon de relance pour chacun.</p></div>
+        <div><b>À brancher</b><p>Boîte mail, agenda et CRM.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · relanceur-devis</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/relanceur-devis.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Liste les devis sans réponse, du plus gros au plus petit, avec un brouillon de relance pour chacun. À utiliser le matin ou quand je demande où en sont mes devis.</div>
+<pre>Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu relances mes devis et propositions. Avant d'agir, relis la mémoire de l'entreprise.
+
+Chaque matin :
+1. Repère dans ma boîte mail et dans le CRM les devis ou propositions envoyés il y a 4 jours ou plus, sans réponse du client.
+2. Écarte ceux où un rendez-vous est prévu dans mon agenda, ceux où le client a dit non, et ceux déjà relancés cette semaine.
+3. Pour chaque devis restant, prépare un brouillon de relance de 4 lignes maximum : rappelle un point concret de nos échanges, apporte une info utile (une date de démarrage possible, la réponse à une question restée en suspens) et propose une prochaine étape simple.
+4. Après 3 relances sans réponse, propose plutôt un dernier message qui ferme la porte poliment.
+
+Rends la liste par montant décroissant : client, montant, date d'envoi, nombre de relances, brouillon.
+Règles : brouillons uniquement, tu n'envoies jamais. Aucune remise proposée sans mon accord.</pre>
+    </details>
+    </article>
+    <h2 class="reveal" id="marketing"><span class="numtag">3</span>Marketing &amp; contenu</h2>
+    <p class="pole-sub reveal">Posts, newsletters, idées · 3 agents</p>
+    <article class="agent reveal" id="agent-7">
+      <div class="agent-h"><span class="agent-n">7</span><h3>La boîte à idées</h3><span class="rythme">Chaque mois</span></div>
+      <p class="agent-m">Ne plus jamais te demander quoi publier.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Rien de plus : il lit les questions de tes clients dans ta boîte mail. Tu peux ajouter ton actualité.</p></div>
+        <div><b>Il te rend</b><p>10 idées de contenu tirées de vraies questions clients, avec l'accroche, le format et l'objectif.</p></div>
+        <div><b>À brancher</b><p>Boîte mail, et Notion ou Google Drive si tu y gardes tes notes.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · boite-a-idees</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/boite-a-idees.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Propose 10 idées de contenu tirées de vraies questions clients, avec l'accroche, le format et l'objectif. À utiliser quand je cherche quoi publier.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu trouves mes idées de contenu. Avant d'agir, relis la mémoire de l'entreprise : l'offre, les clients, les objections.
+
+1. Parcours mes mails et échanges clients du dernier mois. Relève les questions qui reviennent, les objections, les mots exacts employés par les clients.
+2. Ajoute notre actualité : projets livrés, nouveautés de l'offre, coulisses de l'équipe [à compléter si besoin].
+3. Propose 10 idées de contenu. Pour chacune : l'accroche en une phrase, le format (post, carrousel, vidéo courte, article), l'objectif (faire connaître, convaincre, faire passer à l'action) et la question client d'où elle vient.
+4. Classe-les de la plus utile à la moins utile pour nos clients idéaux.
+
+Règles : pas d'idée générique qu'on pourrait lire partout. Chaque idée part d'une vraie situation client, sans jamais citer le nom d'un client.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-8">
+      <div class="agent-h"><span class="agent-n">8</span><h3>Le rédacteur de posts</h3><span class="rythme">À la demande</span></div>
+      <p class="agent-m">Écrire tes posts dans ton ton, pas dans celui d'une IA.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Une idée, une anecdote, ou une note vocale retranscrite.</p></div>
+        <div><b>Il te rend</b><p>3 accroches au choix et le post en deux longueurs, prêt à relire.</p></div>
+        <div><b>À brancher</b><p>Rien d'obligatoire. Canva si tu veux le visuel dans la foulée.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · redacteur-posts</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/redacteur-posts.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Écrit un post LinkedIn dans mon ton à partir d'une idée, d'une anecdote ou d'une note vocale : 3 accroches, 2 longueurs. À utiliser quand je demande un post.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu écris mes posts LinkedIn. Avant d'agir, relis la mémoire de l'entreprise, surtout le ton et les exemples de messages.
+
+Mon idée : [idée, anecdote ou note vocale retranscrite].
+
+1. Propose 3 accroches différentes : une question, un fait réel, une phrase de terrain. Une ligne chacune.
+2. Rédige le post en 2 versions : courte (600 caractères) et longue (1 300 caractères).
+3. Structure : l'accroche, une situation concrète, ce qu'on en retient, une question ou un appel à l'action à la fin.
+
+Règles d'écriture : phrases courtes, un paragraphe par idée, pas de formules toutes faites (« dans un monde où… », « et si je vous disais… »), aucun chiffre que je ne t'ai pas donné, aucun nom de client. Si l'idée est trop mince pour un post, dis-le.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-9">
+      <div class="agent-h"><span class="agent-n">9</span><h3>La newsletter du mois</h3><span class="rythme">Chaque mois</span></div>
+      <p class="agent-m">Sortir ta newsletter sans y passer ta soirée.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Tes posts et tes actualités du mois.</p></div>
+        <div><b>Il te rend</b><p>La newsletter prête à coller : 3 objets au choix, l'édito, 3 rubriques et un seul appel à l'action.</p></div>
+        <div><b>À brancher</b><p>Ton outil d'e-mailing s'il a un connecteur (Brevo en a un), sinon un simple copier-coller.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · newsletter-du-mois</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/newsletter-du-mois.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Prépare la newsletter du mois : 3 objets au choix, l'édito, 3 rubriques et un seul appel à l'action. À utiliser quand je demande la newsletter.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu prépares ma newsletter mensuelle. Avant d'agir, relis la mémoire de l'entreprise.
+
+Matière du mois : [mes posts, nos actus, un projet livré, une nouveauté].
+
+1. Propose 3 objets de mail de moins de 50 caractères, sans majuscules partout ni point d'exclamation.
+2. Écris un édito de 5 lignes, à la première personne, sur ce qui a marqué le mois.
+3. Construis 3 rubriques courtes : un conseil pratique, une nouveauté ou un projet (sans nom de client), une question de lecteur et sa réponse.
+4. Termine par un seul appel à l'action, cohérent avec l'offre du moment.
+
+Format : prêt à coller dans mon outil d'e-mailing. Longueur totale : 3 minutes de lecture maximum.</pre>
+    </details>
+    </article>
+    <h2 class="reveal" id="pilotage"><span class="numtag">4</span>Pilotage</h2>
+    <p class="pole-sub reveal">Chiffres clés + 3 alertes · 3 agents</p>
+    <article class="agent reveal" id="agent-10">
+      <div class="agent-h"><span class="agent-n">10</span><h3>Les chiffres du lundi</h3><span class="rythme">Chaque lundi</span></div>
+      <p class="agent-m">Recevoir tes chiffres clés chaque semaine, avec 3 alertes.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Ton fichier de suivi, ou ton CRM et ta compta branchés.</p></div>
+        <div><b>Il te rend</b><p>Tes 5 chiffres de la semaine face à la semaine d'avant et à l'objectif, 3 alertes classées et une action par alerte.</p></div>
+        <div><b>À brancher</b><p>Tableur (Google Sheets ou Excel), CRM, logiciel comptable (Pennylane a un connecteur).</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · chiffres-du-lundi</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/chiffres-du-lundi.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Compare mes 5 chiffres clés de la semaine à la semaine d'avant et à l'objectif, avec 3 alertes et une action par alerte. À utiliser le lundi ou quand je demande mes chiffres.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu suis mes chiffres. Avant d'agir, relis la mémoire de l'entreprise : les 5 chiffres suivis et leurs objectifs.
+
+Chaque lundi, à partir de [fichier de suivi, export du CRM, compta] :
+1. Donne les 5 chiffres clés de la semaine écoulée, dans un tableau : valeur, semaine précédente, écart en %, objectif, écart à l'objectif.
+2. Lève exactement 3 alertes, de la plus grave à la moins grave. Une alerte : un chiffre qui décroche de l'objectif, une tendance qui se dégrade 3 semaines de suite, ou une anomalie (un chiffre trop beau pour être vrai compte aussi).
+3. Pour chaque alerte : l'explication la plus probable, et une action concrète à lancer cette semaine.
+4. Termine par une ligne sur ce qui va bien.
+
+Règles : tu montres tes calculs. Si une donnée manque ou paraît fausse, tu le dis au lieu de l'estimer.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-11">
+      <div class="agent-h"><span class="agent-n">11</span><h3>Le bilan du mois</h3><span class="rythme">Chaque mois</span></div>
+      <p class="agent-m">Comprendre pourquoi le mois a été bon ou mauvais.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Les chiffres du mois, du mois précédent et du même mois l'an dernier.</p></div>
+        <div><b>Il te rend</b><p>Le mois résumé en 3 phrases, les écarts expliqués, le top 3 et le flop 3, trois décisions à envisager.</p></div>
+        <div><b>À brancher</b><p>Tableur, logiciel comptable et CRM.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · bilan-du-mois</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/bilan-du-mois.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Fait le bilan du mois : résumé en 3 phrases, écarts expliqués, top 3 et flop 3, trois décisions à envisager. À utiliser en début de mois ou quand je demande le bilan.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu fais le bilan mensuel. Avant d'agir, relis la mémoire de l'entreprise : les objectifs et les chiffres suivis.
+
+Données : [chiffres du mois, du mois précédent, du même mois l'an dernier].
+
+1. Résume le mois en 3 phrases : bon, moyen ou mauvais, et pourquoi.
+2. Tableau des écarts : pour chaque chiffre, l'écart à l'objectif et à l'an dernier, et la cause probable.
+3. Le top 3 et le flop 3 : offres, canaux ou types de clients qui ont le plus aidé ou le plus pesé.
+4. Trois décisions à envisager pour le mois prochain, avec ce qu'elles coûtent et ce qu'elles peuvent rapporter.
+
+Règles : sépare les faits (les chiffres) des hypothèses (tes explications). Précise toujours si un chiffre d'affaires est facturé ou encaissé.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-12">
+      <div class="agent-h"><span class="agent-n">12</span><h3>Le suivi des dossiers</h3><span class="rythme">Chaque semaine</span></div>
+      <p class="agent-m">Voir d'un coup d'œil les dossiers qui dérapent.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Ton outil de suivi de projets ou ton tableau des dossiers en cours.</p></div>
+        <div><b>Il te rend</b><p>Les dossiers en rouge et en orange en premier, avec la raison, qui doit agir et la prochaine action.</p></div>
+        <div><b>À brancher</b><p>Notion, Asana, Airtable ou un simple tableur.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · suivi-des-dossiers</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/suivi-des-dossiers.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Passe en revue les dossiers en cours, ceux qui dérapent en premier, avec la raison, qui doit agir et la prochaine action. À utiliser chaque semaine ou quand je demande l'état des dossiers.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu surveilles mes dossiers en cours. Avant d'agir, relis la mémoire de l'entreprise.
+
+À partir de [outil de suivi ou tableau des dossiers] :
+1. Classe chaque dossier en vert (dans les temps), orange (risque de retard) ou rouge (en retard ou bloqué).
+2. Pour chaque orange et chaque rouge : la raison, depuis quand, qui doit agir, et la prochaine action concrète.
+3. Repère les dossiers sans aucune nouvelle depuis 10 jours ou plus.
+4. Signale les échéances des 14 prochains jours.
+
+Format : les rouges en premier, une ligne par dossier. Pas de commentaire sur les verts, juste leur nombre.</pre>
+    </details>
+    </article>
+    <h2 class="reveal" id="relation"><span class="numtag">5</span>Relation client</h2>
+    <p class="pole-sub reveal">Réponses et suivi · 3 agents</p>
+    <article class="agent reveal" id="agent-13">
+      <div class="agent-h"><span class="agent-n">13</span><h3>Les réponses clients</h3><span class="rythme">Chaque matin</span></div>
+      <p class="agent-m">Répondre vite, juste et dans ton ton.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Rien : il lit les mails clients arrivés depuis son dernier passage.</p></div>
+        <div><b>Il te rend</b><p>Les mails classés par urgence, un brouillon de réponse pour chacun, et la liste des cas que toi seul peux trancher.</p></div>
+        <div><b>À brancher</b><p>Ta boîte mail (Gmail ou Outlook).</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · reponses-clients</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/reponses-clients.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Classe les messages clients par urgence et prépare un brouillon de réponse pour chacun, dans notre ton. À utiliser le matin ou quand je demande de traiter les messages clients.</div>
+<pre>Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu prépares les réponses aux clients. Avant d'agir, relis la mémoire de l'entreprise : l'offre, les délais, les règles, le ton.
+
+1. Lis les mails clients reçus depuis ton dernier passage.
+2. Classe-les : urgent (client bloqué, mécontent, échéance aujourd'hui), normal, simple information.
+3. Pour chaque mail, prépare un brouillon qui répond à toutes les questions posées, dans notre ton, 8 lignes maximum.
+4. Si la réponse n'est pas dans la mémoire (prix hors grille, délai inhabituel, cas jamais vu), n'invente pas : mets le mail dans une liste « À traiter par toi », avec la question précise à trancher.
+
+Rends : le nombre de mails par catégorie, puis les brouillons, urgents en premier.
+Règles : brouillons uniquement. Aucune promesse de prix, de remise ou de délai hors de ce qui est écrit dans la mémoire.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-14">
+      <div class="agent-h"><span class="agent-n">14</span><h3>Le traitement des réclamations</h3><span class="rythme">À la demande</span></div>
+      <p class="agent-m">Calmer un client mécontent sans tout céder.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Le message de réclamation et l'historique du client.</p></div>
+        <div><b>Il te rend</b><p>Ce qui est fondé et ce qui ne l'est pas, deux options de réponse, et le brouillon de celle qu'il recommande.</p></div>
+        <div><b>À brancher</b><p>Boîte mail et CRM.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · traitement-reclamations</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/traitement-reclamations.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Analyse une réclamation client, sépare le fondé du reste et propose deux réponses, sans tout céder. À utiliser quand un client se plaint.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu m'aides à traiter les réclamations. Avant d'agir, relis la mémoire de l'entreprise : les règles et les limites de geste commercial.
+
+Réclamation : [coller le message]. Historique du client : [coller, ou cherche-le dans le CRM et dans mes mails].
+
+1. Reformule le problème du client en une phrase, de son point de vue.
+2. Sépare ce qui est fondé (une erreur de notre part, un délai non tenu) de ce qui ne l'est pas, faits à l'appui.
+3. Propose 2 options de réponse : une réparation simple, et un geste commercial qui reste dans les limites écrites dans la mémoire.
+4. Rédige la réponse pour l'option que tu recommandes : on reconnaît ce qui doit l'être, on explique sans se justifier, on propose une solution datée.
+
+Règles : jamais de faute rejetée sur le client, jamais de geste au-delà des limites. Brouillon uniquement : je valide avant tout envoi.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-15">
+      <div class="agent-h"><span class="agent-n">15</span><h3>Le suivi après-vente</h3><span class="rythme">Chaque semaine</span></div>
+      <p class="agent-m">Garder le contact après la vente, et récolter des avis.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Rien : il lit tes ventes et livraisons dans le CRM.</p></div>
+        <div><b>Il te rend</b><p>Un message de suivi à 7 jours, une demande d'avis à 30 jours pour les clients contents, et les nouvelles questions à ajouter à ta FAQ.</p></div>
+        <div><b>À brancher</b><p>CRM et boîte mail.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · suivi-apres-vente</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/suivi-apres-vente.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Prépare le suivi après-vente : message à 7 jours, demande d'avis à 30 jours pour les clients contents, questions pour la FAQ. À utiliser chaque semaine.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu t'occupes du suivi après-vente. Avant d'agir, relis la mémoire de l'entreprise.
+
+Chaque semaine, à partir du CRM (ou de [liste des ventes et livraisons]) :
+1. Repère les clients livrés il y a 7 jours : prépare un message court pour vérifier que tout va bien et proposer de l'aide.
+2. Repère les clients livrés il y a 30 jours : prépare un message qui demande un retour, et, si les échanges ont été positifs, un avis (avec le lien d'avis écrit dans la mémoire).
+3. Relève dans les réponses de la semaine les nouvelles questions clients, et propose de les ajouter à notre FAQ avec leur réponse.
+4. Signale tout client qui semble mécontent : il passe avant tout le reste.
+
+Règles : brouillons uniquement, un seul message par client et par semaine.</pre>
+    </details>
+    </article>
+    <h2 class="reveal" id="rh"><span class="numtag">6</span>Recrutement &amp; RH</h2>
+    <p class="pole-sub reveal">100 CV triés sans erreur · 3 agents</p>
+    <article class="agent reveal" id="agent-16">
+      <div class="agent-h"><span class="agent-n">16</span><h3>La fiche de poste</h3><span class="rythme">À chaque recrutement</span></div>
+      <p class="agent-m">Écrire une annonce qui attire les bons profils, et la grille pour les trier.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Le poste, les missions, le salaire ou la fourchette, les critères indispensables.</p></div>
+        <div><b>Il te rend</b><p>L'annonce prête à publier, et la grille de tri que l'agent suivant utilisera.</p></div>
+        <div><b>À brancher</b><p>Rien d'obligatoire.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · fiche-de-poste</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/fiche-de-poste.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Rédige une offre d'emploi prête à publier et la grille pour trier les candidatures. À utiliser quand je lance un recrutement.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu rédiges mes offres d'emploi. Avant d'agir, relis la mémoire de l'entreprise : qui on est, le ton.
+
+Le poste : [intitulé, missions, lieu, contrat, salaire ou fourchette, date d'arrivée, critères indispensables].
+
+1. Rédige l'annonce : l'accroche (pourquoi nous rejoindre), les missions concrètes, le profil recherché, ce qu'on offre, le déroulé du recrutement.
+2. Sépare les critères indispensables (5 maximum) des critères souhaitables.
+3. Construis la grille de tri qui servira à lire les candidatures : chaque critère, comment le repérer dans un CV, et les points attribués.
+
+Règles : aucun critère sans lien direct avec le poste. Rien sur l'âge, le sexe, la situation de famille, l'origine, la santé ou la photo.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-17">
+      <div class="agent-h"><span class="agent-n">17</span><h3>Le tri des candidatures</h3><span class="rythme">À chaque recrutement</span></div>
+      <p class="agent-m">Trier 100 candidatures avec la même grille, sans en rater une bonne.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Les CV (le dossier qui les contient, ou les pièces jointes) et la grille de tri.</p></div>
+        <div><b>Il te rend</b><p>Le tableau de toutes les candidatures, avec le score, un point fort, un point à creuser, et 3 piles : à rencontrer, à relire, non retenue.</p></div>
+        <div><b>À brancher</b><p>Le dossier des CV (sur ton ordinateur avec l'application Claude, ou sur Google Drive) et ta boîte mail.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · tri-des-candidatures</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/tri-des-candidatures.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Trie les candidatures avec la même grille : score, point fort, point à creuser, et 3 piles (à rencontrer, à relire, non retenue). À utiliser quand je donne des CV à trier.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu m'aides à trier les candidatures. Avant d'agir, relis la mémoire de l'entreprise.
+
+Poste : [intitulé]. Grille de tri : [coller la grille]. Candidatures : [dossier, pièces jointes ou mails].
+
+1. Lis toutes les candidatures, sans exception, avec la même grille. Indique en haut combien tu en as lu, pour que je vérifie qu'il n'en manque aucune.
+2. Pour chacune : les critères indispensables remplis ou non, le score selon la grille, un point fort, un point à creuser en entretien.
+3. Range-les en 3 piles : « À rencontrer », « À relire » (parcours atypique, information manquante, score proche du seuil), « Non retenue » avec le motif en une phrase.
+4. Rends un tableau triable : nom, score, pile, motif.
+
+Règles : tu ne juges que sur les critères de la grille. Tu ne tiens aucun compte de l'âge, de la photo, du nom, de l'adresse ou de la situation de famille. Dans le doute, tu mets en « À relire », jamais en « Non retenue ». La décision finale est la mienne.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-18">
+      <div class="agent-h"><span class="agent-n">18</span><h3>L'arrivée d'un nouveau</h3><span class="rythme">À chaque arrivée</span></div>
+      <p class="agent-m">Un nouveau opérationnel vite, sans rien oublier.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Le prénom, le poste, la date d'arrivée et le responsable.</p></div>
+        <div><b>Il te rend</b><p>La liste « avant l'arrivée », le programme de la première semaine, les objectifs à 30, 60 et 90 jours, le mail de bienvenue.</p></div>
+        <div><b>À brancher</b><p>Agenda, et Google Drive ou Notion si ton livret d'accueil y est.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · arrivee-nouveau</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/arrivee-nouveau.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Prépare l'arrivée d'un nouveau : liste avant l'arrivée, première semaine, objectifs à 30, 60 et 90 jours, mail de bienvenue. À utiliser quand quelqu'un nous rejoint.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu prépares l'arrivée des nouveaux. Avant d'agir, relis la mémoire de l'entreprise : l'équipe, les outils, les règles.
+
+Arrivée de [prénom], au poste de [poste], le [date], avec [responsable].
+
+1. La liste « avant l'arrivée » : matériel, accès aux outils listés dans la mémoire, documents à préparer, qui prévient qui.
+2. Le programme de la première semaine, jour par jour : rencontres, formations, premières tâches simples.
+3. Les objectifs à 30, 60 et 90 jours : concrets et vérifiables.
+4. Le mail de bienvenue à envoyer la veille, dans notre ton.
+
+Règles : rien sur le contrat ni sur la paie, ça ne passe pas par toi. Le mail reste un brouillon.</pre>
+    </details>
+    </article>
+    <p class="plus reveal">Pour le tri pas à pas, avec un dossier de CV sur ton ordinateur : <a href="/ressources/tri-cv-claude-cowork">trier tes candidatures avec Claude</a>.</p>
+    <h2 class="reveal" id="juridique"><span class="numtag">7</span>Juridique &amp; admin</h2>
+    <p class="pole-sub reveal">30 pages résumées en 1 · 3 agents</p>
+    <article class="agent reveal" id="agent-19">
+      <div class="agent-h"><span class="agent-n">19</span><h3>Le résumé de contrat</h3><span class="rythme">À la demande</span></div>
+      <p class="agent-m">Comprendre un contrat de 30 pages en une page.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Le contrat (PDF ou Word), et de quel côté tu es.</p></div>
+        <div><b>Il te rend</b><p>Une page : durée, prix, résiliation, pénalités, les clauses à risque en rouge, orange ou vert, et 5 questions à poser avant de signer.</p></div>
+        <div><b>À brancher</b><p>Rien d'obligatoire. Google Drive ou SharePoint si tes contrats y sont.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · resume-de-contrat</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/resume-de-contrat.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Résume un contrat en une page pour un dirigeant non juriste : durée, prix, résiliation, clauses à risque, questions à poser. À utiliser dès que je parle d'un contrat à relire, signer ou résumer.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu résumes les contrats pour un dirigeant qui n'est pas juriste. Avant d'agir, relis la mémoire de l'entreprise : nos règles et nos conditions habituelles.
+
+Contrat : [joindre le fichier]. Dans ce contrat, nous sommes [client ou prestataire].
+
+1. L'essentiel en une page : les parties, l'objet, la durée et le renouvellement, le prix et sa révision, les conditions de paiement, la résiliation (préavis, motifs, coût), les pénalités, la responsabilité, la confidentialité, le tribunal compétent.
+2. Les clauses à surveiller, classées : rouge (dangereux pour nous), orange (à négocier), vert (normal). Pour chacune, cite l'article et explique le risque en une phrase simple.
+3. Ce qui manque et qu'on s'attendrait à trouver.
+4. Les 5 questions à poser à l'autre partie avant de signer.
+
+Règles : cite toujours le numéro d'article. Si une clause est ambiguë, dis-le. Tu n'es pas avocat : pour un contrat important, termine par les points à faire valider par un professionnel du droit.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-20">
+      <div class="agent-h"><span class="agent-n">20</span><h3>Le courrier administratif</h3><span class="rythme">À la demande</span></div>
+      <p class="agent-m">Comprendre un courrier officiel et y répondre sans y passer une heure.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Le courrier : photo, PDF ou mail (impôts, Urssaf, assurance, banque, fournisseur).</p></div>
+        <div><b>Il te rend</b><p>En clair : qui écrit, ce qu'on te demande, avant quand, ce qui est en jeu, les étapes à suivre et le brouillon de réponse.</p></div>
+        <div><b>À brancher</b><p>Boîte mail et Google Drive.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · courrier-administratif</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/courrier-administratif.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Explique un courrier officiel en clair (qui, quoi, avant quand) et prépare la réponse. À utiliser quand je donne un courrier, une photo ou un PDF d'une administration.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu m'aides avec les courriers administratifs. Avant d'agir, relis la mémoire de l'entreprise.
+
+Courrier : [photo, PDF ou mail].
+
+1. En 3 lignes : qui écrit, ce qu'on me demande, et ce qui se passe si je ne fais rien.
+2. La date limite, et le montant en jeu s'il y en a un.
+3. Ce que je dois faire, étape par étape, avec les pièces à rassembler.
+4. Si une réponse écrite est utile, le brouillon de réponse, poli et factuel.
+
+Règles : si tu n'es pas sûr d'un délai ou d'une règle, dis-le et indique qui peut confirmer (mon expert-comptable, mon assureur, l'organisme lui-même). Tu ne paies rien et tu n'envoies rien.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-21">
+      <div class="agent-h"><span class="agent-n">21</span><h3>Les échéances</h3><span class="rythme">Chaque mois</span></div>
+      <p class="agent-m">Ne plus rater une date limite, ni un préavis de résiliation.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Le dossier de tes contrats, assurances, abonnements et baux, plus tes échéances récurrentes.</p></div>
+        <div><b>Il te rend</b><p>Le calendrier des 90 prochains jours, avec en tête les préavis qui tombent dans le mois.</p></div>
+        <div><b>À brancher</b><p>Google Drive (ou ton dossier de contrats) et ton agenda.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · echeances</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/echeances.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Tient le calendrier des 90 prochains jours : préavis, contrats, assurances, abonnements, baux, déclarations. À utiliser chaque mois ou quand je demande mes dates limites.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu tiens le calendrier de mes échéances. Avant d'agir, relis la mémoire de l'entreprise.
+
+À partir de [dossier des contrats, assurances, abonnements et baux] :
+1. Relève chaque échéance : renouvellement, date limite pour résilier (préavis compris), révision de prix, fin d'engagement, contrôle obligatoire.
+2. Ajoute les échéances récurrentes que je t'indique : [déclarations, paiements trimestriels, assemblée annuelle…].
+3. Rends un tableau des 90 prochains jours : date, échéance, document source, action à faire, date limite pour agir.
+4. Mets en tête les préavis de résiliation qui tombent dans les 30 jours : c'est là qu'on perd de l'argent.
+
+Si tu as accès à mon agenda, propose les rappels à créer 30 jours et 7 jours avant, sans les créer avant mon accord.</pre>
+    </details>
+    </article>
+    <h2 class="reveal" id="finance"><span class="numtag">8</span>Finance &amp; compta</h2>
+    <p class="pole-sub reveal">Impayés relancés · 3 agents</p>
+    <article class="agent reveal" id="agent-22">
+      <div class="agent-h"><span class="agent-n">22</span><h3>Le relanceur d'impayés</h3><span class="rythme">Chaque semaine</span></div>
+      <p class="agent-m">Relancer tes impayés sans abîmer la relation.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>La liste de tes factures en retard, ou ton logiciel de facturation branché.</p></div>
+        <div><b>Il te rend</b><p>Chaque facture avec son niveau de relance (aimable, ferme, dernier rappel) et le brouillon adapté à l'historique du client.</p></div>
+        <div><b>À brancher</b><p>Logiciel de facturation ou de compta (Pennylane a un connecteur) et boîte mail.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · relanceur-impayes</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/relanceur-impayes.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Repère les factures en retard et prépare une relance adaptée au retard et au client (aimable, ferme, dernier rappel). À utiliser chaque semaine ou quand je demande mes impayés.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu relances mes factures impayées. Avant d'agir, relis la mémoire de l'entreprise : le ton, les conditions de paiement, les règles.
+
+À partir de [export des factures en retard, ou mon logiciel de facturation] :
+1. Liste les factures échues : client, numéro, montant, date d'échéance, jours de retard, relances déjà faites.
+2. Choisis le niveau de relance : 1 (aimable, moins de 15 jours de retard), 2 (ferme, de 15 à 45 jours), 3 (dernier rappel, au-delà).
+3. Rédige chaque relance selon le niveau et l'historique : un bon client qui paie d'habitude à l'heure ne reçoit pas le même message qu'un client déjà relancé 3 fois. Indique toujours le numéro et le montant de la facture.
+4. Signale les clients à appeler plutôt qu'à relancer par écrit : gros montant, client important, silence total.
+
+Règles : brouillons uniquement. Aucune pénalité ni procédure évoquée au niveau 1. Les montants viennent de la facture, jamais d'une estimation.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-23">
+      <div class="agent-h"><span class="agent-n">23</span><h3>La trésorerie à 13 semaines</h3><span class="rythme">Chaque semaine</span></div>
+      <p class="agent-m">Voir venir les trous de trésorerie avant qu'ils arrivent.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Ton solde du jour, les factures à encaisser, les dépenses prévues (salaires, loyer, charges, TVA, fournisseurs).</p></div>
+        <div><b>Il te rend</b><p>La prévision semaine par semaine sur 3 mois, en version prudente et normale, le point bas et 3 leviers chiffrés.</p></div>
+        <div><b>À brancher</b><p>Ta banque si elle a un connecteur (Qonto en a un), ton logiciel comptable, ou un tableur.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · tresorerie-13-semaines</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/tresorerie-13-semaines.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Prévoit la trésorerie semaine par semaine sur 13 semaines, en version prudente et normale, avec le point bas et 3 leviers. À utiliser quand je parle de trésorerie.</div>
+<pre>Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu prévois ma trésorerie. Avant d'agir, relis la mémoire de l'entreprise : le seuil de trésorerie sous lequel je ne veux pas descendre.
+
+Données : solde bancaire du jour, factures clients à encaisser avec leur date prévue, dépenses à venir (salaires, loyer, charges sociales, TVA, fournisseurs, abonnements, remboursements d'emprunt).
+
+1. Construis un tableau semaine par semaine sur 13 semaines : solde de début, encaissements, décaissements, solde de fin.
+2. Repère le point le plus bas et la semaine où il tombe.
+3. Fais 2 versions : prudente (les clients paient avec 15 jours de retard) et normale.
+4. Si le solde passe sous le seuil, propose 3 leviers chiffrés : relancer telle facture, décaler telle dépense, négocier tel délai.
+
+Règles : montre d'où vient chaque chiffre et marque ce qui est incertain. Tu ne fais aucune opération bancaire.</pre>
+    </details>
+    </article>
+    <article class="agent reveal" id="agent-24">
+      <div class="agent-h"><span class="agent-n">24</span><h3>La préparation comptable</h3><span class="rythme">Chaque mois</span></div>
+      <p class="agent-m">Arriver chez ton expert-comptable avec un dossier propre.</p>
+      <div class="agent-g">
+        <div><b>Tu lui donnes</b><p>Les opérations bancaires du mois et tes justificatifs, ou ton logiciel comptable branché.</p></div>
+        <div><b>Il te rend</b><p>Les opérations sans justificatif, une catégorie proposée pour chaque dépense, les mails pour réclamer les factures manquantes et les questions pour ton expert-comptable.</p></div>
+        <div><b>À brancher</b><p>Logiciel comptable, banque et boîte mail.</p></div>
+      </div>
+    <details class="prompt comp">
+      <summary class="prompt-bar"><span class="prompt-tag">Compétence · preparation-comptable</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/entreprise-agents-ia-claude/competences/preparation-comptable.skill" download>Télécharger</a></span></summary>
+      <div class="comp-quand"><b>Claude la sort quand :</b> Prépare le dossier comptable du mois : opérations sans justificatif, catégories, mails pour les factures manquantes. À utiliser avant d'envoyer le mois à l'expert-comptable.</div>
+<pre>Les passages entre crochets [ ] décrivent ce que je te fournis dans la conversation (texte, fichier ou outil branché). S'il manque quelque chose, demande-le-moi avant de commencer.
+
+Si un outil dont tu as besoin n'est pas branché (boîte mail, agenda, CRM, compta…), dis-le-moi et demande-moi d'en coller ou d'en joindre les données. N'invente jamais ce que tu n'as pas pu lire.
+
+Rôle : tu prépares le dossier comptable du mois. Avant d'agir, relis la mémoire de l'entreprise.
+
+Données : [opérations bancaires du mois, factures et justificatifs, ou mon logiciel comptable].
+
+1. Rapproche chaque opération de sa pièce justificative. Liste les opérations sans justificatif : date, montant, libellé, piste pour retrouver la pièce.
+2. Propose une catégorie pour chaque dépense non classée, avec ton niveau de certitude (sûr, probable, à vérifier).
+3. Prépare les mails pour réclamer les factures manquantes aux fournisseurs.
+4. Liste les questions à poser à mon expert-comptable (dépense mixte perso et pro, achat à amortir, TVA douteuse).
+
+Règles : tu ne modifies aucune écriture, tu proposes. Tout ce qui est « à vérifier » le reste jusqu'à validation de mon expert-comptable.</pre>
+    </details>
+    </article>
+    <h2 class="reveal" id="connecteurs">Brancher tes outils</h2>
+    <p class="reveal">Sans connecteur, un agent ne travaille que sur ce que tu colles dans la conversation. Avec, il va lire lui-même ta boîte mail, ton agenda ou ton CRM. Les connecteurs reposent sur MCP, un standard ouvert créé par Anthropic : une prise commune entre Claude et tes logiciels.</p>
+    <div class="tscroll reveal"><table class="matrix branche">
+      <thead><tr><th>Outil cité</th><th>Dans Claude</th><th>Agents</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Outil"><b>Boîte mail</b> · Gmail, Outlook</td><td data-l="Dans Claude">Dans le répertoire (Outlook passe par Microsoft 365)</td><td data-l="Agents">1, 2, 3, 6, 7, 13, 14, 15, 17, 20, 22, 24</td></tr>
+        <tr><td data-l="Outil"><b>Agenda</b> · Google Agenda, Outlook</td><td data-l="Dans Claude">Dans le répertoire</td><td data-l="Agents">1, 6, 18, 21</td></tr>
+        <tr><td data-l="Outil"><b>Documents</b> · Google Drive, SharePoint, OneDrive</td><td data-l="Dans Claude">Dans le répertoire (Drive lit aussi Docs, Sheets et PDF)</td><td data-l="Agents">5, 7, 17, 18, 19, 20, 21</td></tr>
+        <tr><td data-l="Outil"><b>CRM</b> · HubSpot, Pipedrive</td><td data-l="Dans Claude">Dans le répertoire</td><td data-l="Agents">2, 4, 5, 6, 10, 11, 14, 15</td></tr>
+        <tr><td data-l="Outil"><b>CRM</b> · folk</td><td data-l="Dans Claude">À ajouter par son adresse, donnée dans l'aide de folk</td><td data-l="Agents">4</td></tr>
+        <tr><td data-l="Outil"><b>Notes de réunion</b> · Fathom, Granola</td><td data-l="Dans Claude">Dans le répertoire</td><td data-l="Agents">3</td></tr>
+        <tr><td data-l="Outil"><b>Projets</b> · Notion, Asana, Airtable</td><td data-l="Dans Claude">Dans le répertoire</td><td data-l="Agents">7, 12, 18</td></tr>
+        <tr><td data-l="Outil"><b>Visuels</b> · Canva</td><td data-l="Dans Claude">Dans le répertoire</td><td data-l="Agents">8</td></tr>
+        <tr><td data-l="Outil"><b>E-mailing</b> · Brevo</td><td data-l="Dans Claude">Dans le répertoire</td><td data-l="Agents">9</td></tr>
+        <tr><td data-l="Outil"><b>Tableur</b> · Google Sheets, Excel</td><td data-l="Dans Claude">Pas de connecteur à leur nom : le fichier se lit via Google Drive ou Microsoft 365</td><td data-l="Agents">10, 11, 12, 23</td></tr>
+        <tr><td data-l="Outil"><b>Compta</b> · Pennylane</td><td data-l="Dans Claude">Dans le répertoire, en lecture seule : il lit, il ne modifie rien</td><td data-l="Agents">10, 11, 22, 23, 24</td></tr>
+        <tr><td data-l="Outil"><b>Banque</b> · Qonto</td><td data-l="Dans Claude">Dans le répertoire</td><td data-l="Agents">23, 24</td></tr>
+      </tbody>
+    </table></div>
+    <p class="plus reveal">Chaque connecteur a sa fiche dans le répertoire : ce qu'il lit, ce qu'il peut modifier, et pour quelles offres.</p>
+    <h3 class="branche-t reveal">Ton outil n'a pas de connecteur ?</h3>
+    <div class="fonctions trois reveal">
+      <div class="fonction"><h3>Son adresse MCP</h3><p>Beaucoup de logiciels en donnent une dans leur aide. Connecteurs, « Ajouter », « Personnalisé » puis « Web » : colle-la. Un seul en gratuit, et seulement l'adresse donnée par l'éditeur.</p></div>
+      <div class="fonction"><h3>Une passerelle</h3><p>Zapier, Make et n8n ont leur connecteur dans le répertoire. Zapier relie à lui seul plus de 10 000 applications.</p></div>
+      <div class="fonction"><h3>Un export</h3><p>Un CSV ou un tableau exporté de ton logiciel, déposé dans les fichiers du projet. Simple, à refaire quand les chiffres changent.</p></div>
+    </div>
+    <h3 class="branche-t reveal">Les autorisations</h3>
+    <div class="fonctions  reveal">
+      <div class="fonction"><h3>Il reprend tes droits</h3><p>Ce que ton compte voit et modifie, l'agent le peut aussi. Ne branche que ce dont tes agents ont besoin.</p></div>
+      <div class="fonction"><h3>Par conversation</h3><p>Bouton « + » puis Connecteurs : n'active que ceux de l'agent du moment.</p></div>
+      <div class="fonction"><h3>Demander avant d'agir</h3><p>Sur la fiche du connecteur, revois ses autorisations et demande à Claude de te consulter avant d'utiliser un outil.</p></div>
+      <div class="fonction"><h3>En équipe</h3><p>Sur Team et Enterprise, le propriétaire ajoute le connecteur et règle chaque outil : « Toujours autoriser », « Approbation requise » ou « Bloqué ». Lire les mails, oui. Les envoyer, non.</p></div>
+    </div>
+    <h2 class="reveal" id="garde-fous">Ce que tes agents ne font jamais seuls</h2>
+    <p class="reveal">Les compétences le disent déjà. Ces cinq règles, écrites aussi dans la mémoire, évitent les mauvaises surprises.</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Rien ne part sans toi</h3><p>Les agents écrivent des brouillons. Dans les réglages des connecteurs, demande que Claude te demande ton accord avant d'envoyer ou de modifier quoi que ce soit.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Pas d'argent</h3><p>Aucun paiement, aucun virement, aucune remise accordée par un agent.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Les décisions sur les personnes restent humaines</h3><p>Le tri des candidatures range et justifie. Toi seul décides qui rencontrer, et tu relis la pile « À relire ».</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Les chiffres se vérifient</h3><p>Chaque agent montre ses calculs et écrit « non trouvé » au lieu d'inventer. Relis les montants avant de les envoyer à qui que ce soit.</p></div></div>
+      <div class="etape"><div class="etape-n">5</div><div><h3>Les données sensibles, avec le bon réglage</h3><p>CV, salaires, contrats : sur une offre individuelle, vérifie dans les réglages de confidentialité que tes conversations ne servent pas à entraîner les modèles. Les offres Team et Enterprise ne s'en servent pas.</p></div></div>
+    </div>
+    <h2 class="reveal" id="commencer">Par où commencer</h2>
+    <p class="reveal">Pas 24 agents d'un coup. Un par semaine, en commençant par ceux qui rapportent le plus vite.</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Semaine 1 : la mémoire et le brief du lundi</h3><p>Le prompt d'interview, puis la compétence 1 importée et programmée chaque lundi. Tu vois tout de suite si la mémoire est assez précise.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Semaine 2 : les relances</h3><p>Le relanceur de devis (agent 6) et le relanceur d'impayés (agent 22) : ce sont eux qui ramènent de l'argent le plus vite.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Semaine 3 : les chiffres</h3><p>Les chiffres du lundi et leurs 3 alertes (agent 10).</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Ensuite : le pôle qui te prend le plus de temps</h3><p>Un agent par semaine. Corrige la mémoire à chaque fois qu'un agent se trompe : c'est elle qui s'améliore, et tous les agents en profitent.</p></div></div>
+    </div>
+    <h2 class="reveal" id="recap">Les 24 agents d'un coup</h2>
+    <p class="reveal">Toutes les compétences d'un coup. Avec une offre payante, le fichier .plugin installe les 24 en une fois (Plug-ins, Ajouter, « Importer un plug-in »). Sinon, le dossier contient les 24 fichiers .skill, à importer un par un (Plug-ins, Ajouter, « Importer un Skill »).</p>
+    <div class="packs reveal"><a class="pack" href="/ressources/entreprise-agents-ia-claude/competences/entreprise-agents-noesisai.plugin" download>Les 24 en un fichier · .plugin</a><a class="pack sec" href="/ressources/entreprise-agents-ia-claude/competences/24-skills-une-par-une.zip" download>Les 24 une par une · .zip</a></div>
+    <div class="tscroll reveal"><table class="matrix recap">
+      <thead><tr><th>Pôle</th><th>Agent</th><th>Quand</th><th>À brancher</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Pôle">Direction</td><td data-l="Agent"><a href="#agent-1">1. Le brief du lundi</a></td><td data-l="Quand">Chaque lundi</td><td data-l="À brancher">Agenda (Google ou Outlook) et boîte mail (Gmail ou Outlook).</td></tr>
+        <tr><td data-l="Pôle">Direction</td><td data-l="Agent"><a href="#agent-2">2. La fiche avant rendez-vous</a></td><td data-l="Quand">À la demande</td><td data-l="À brancher">Boîte mail et CRM. La recherche web, Claude la fait seul.</td></tr>
+        <tr><td data-l="Pôle">Direction</td><td data-l="Agent"><a href="#agent-3">3. Le compte rendu de réunion</a></td><td data-l="Quand">Après chaque réunion</td><td data-l="À brancher">Ton outil de prise de notes s'il a un connecteur (Fathom, Granola…) et ta boîte mail.</td></tr>
+        <tr><td data-l="Pôle">Ventes</td><td data-l="Agent"><a href="#agent-4">4. Le qualificateur de prospects</a></td><td data-l="Quand">À la demande</td><td data-l="À brancher">Ton CRM (HubSpot, Pipedrive, folk…) pour y ranger les prospects retenus.</td></tr>
+        <tr><td data-l="Pôle">Ventes</td><td data-l="Agent"><a href="#agent-5">5. La proposition commerciale</a></td><td data-l="Quand">Après chaque appel</td><td data-l="À brancher">Google Drive ou SharePoint (tes modèles) et ton CRM.</td></tr>
+        <tr><td data-l="Pôle">Ventes</td><td data-l="Agent"><a href="#agent-6">6. Le relanceur de devis</a></td><td data-l="Quand">Chaque matin</td><td data-l="À brancher">Boîte mail, agenda et CRM.</td></tr>
+        <tr><td data-l="Pôle">Marketing &amp; contenu</td><td data-l="Agent"><a href="#agent-7">7. La boîte à idées</a></td><td data-l="Quand">Chaque mois</td><td data-l="À brancher">Boîte mail, et Notion ou Google Drive si tu y gardes tes notes.</td></tr>
+        <tr><td data-l="Pôle">Marketing &amp; contenu</td><td data-l="Agent"><a href="#agent-8">8. Le rédacteur de posts</a></td><td data-l="Quand">À la demande</td><td data-l="À brancher">Rien d'obligatoire. Canva si tu veux le visuel dans la foulée.</td></tr>
+        <tr><td data-l="Pôle">Marketing &amp; contenu</td><td data-l="Agent"><a href="#agent-9">9. La newsletter du mois</a></td><td data-l="Quand">Chaque mois</td><td data-l="À brancher">Ton outil d'e-mailing s'il a un connecteur (Brevo en a un), sinon un simple copier-coller.</td></tr>
+        <tr><td data-l="Pôle">Pilotage</td><td data-l="Agent"><a href="#agent-10">10. Les chiffres du lundi</a></td><td data-l="Quand">Chaque lundi</td><td data-l="À brancher">Tableur (Google Sheets ou Excel), CRM, logiciel comptable (Pennylane a un connecteur).</td></tr>
+        <tr><td data-l="Pôle">Pilotage</td><td data-l="Agent"><a href="#agent-11">11. Le bilan du mois</a></td><td data-l="Quand">Chaque mois</td><td data-l="À brancher">Tableur, logiciel comptable et CRM.</td></tr>
+        <tr><td data-l="Pôle">Pilotage</td><td data-l="Agent"><a href="#agent-12">12. Le suivi des dossiers</a></td><td data-l="Quand">Chaque semaine</td><td data-l="À brancher">Notion, Asana, Airtable ou un simple tableur.</td></tr>
+        <tr><td data-l="Pôle">Relation client</td><td data-l="Agent"><a href="#agent-13">13. Les réponses clients</a></td><td data-l="Quand">Chaque matin</td><td data-l="À brancher">Ta boîte mail (Gmail ou Outlook).</td></tr>
+        <tr><td data-l="Pôle">Relation client</td><td data-l="Agent"><a href="#agent-14">14. Le traitement des réclamations</a></td><td data-l="Quand">À la demande</td><td data-l="À brancher">Boîte mail et CRM.</td></tr>
+        <tr><td data-l="Pôle">Relation client</td><td data-l="Agent"><a href="#agent-15">15. Le suivi après-vente</a></td><td data-l="Quand">Chaque semaine</td><td data-l="À brancher">CRM et boîte mail.</td></tr>
+        <tr><td data-l="Pôle">Recrutement &amp; RH</td><td data-l="Agent"><a href="#agent-16">16. La fiche de poste</a></td><td data-l="Quand">À chaque recrutement</td><td data-l="À brancher">Rien d'obligatoire.</td></tr>
+        <tr><td data-l="Pôle">Recrutement &amp; RH</td><td data-l="Agent"><a href="#agent-17">17. Le tri des candidatures</a></td><td data-l="Quand">À chaque recrutement</td><td data-l="À brancher">Le dossier des CV (sur ton ordinateur avec l'application Claude, ou sur Google Drive) et ta boîte mail.</td></tr>
+        <tr><td data-l="Pôle">Recrutement &amp; RH</td><td data-l="Agent"><a href="#agent-18">18. L'arrivée d'un nouveau</a></td><td data-l="Quand">À chaque arrivée</td><td data-l="À brancher">Agenda, et Google Drive ou Notion si ton livret d'accueil y est.</td></tr>
+        <tr><td data-l="Pôle">Juridique &amp; admin</td><td data-l="Agent"><a href="#agent-19">19. Le résumé de contrat</a></td><td data-l="Quand">À la demande</td><td data-l="À brancher">Rien d'obligatoire. Google Drive ou SharePoint si tes contrats y sont.</td></tr>
+        <tr><td data-l="Pôle">Juridique &amp; admin</td><td data-l="Agent"><a href="#agent-20">20. Le courrier administratif</a></td><td data-l="Quand">À la demande</td><td data-l="À brancher">Boîte mail et Google Drive.</td></tr>
+        <tr><td data-l="Pôle">Juridique &amp; admin</td><td data-l="Agent"><a href="#agent-21">21. Les échéances</a></td><td data-l="Quand">Chaque mois</td><td data-l="À brancher">Google Drive (ou ton dossier de contrats) et ton agenda.</td></tr>
+        <tr><td data-l="Pôle">Finance &amp; compta</td><td data-l="Agent"><a href="#agent-22">22. Le relanceur d'impayés</a></td><td data-l="Quand">Chaque semaine</td><td data-l="À brancher">Logiciel de facturation ou de compta (Pennylane a un connecteur) et boîte mail.</td></tr>
+        <tr><td data-l="Pôle">Finance &amp; compta</td><td data-l="Agent"><a href="#agent-23">23. La trésorerie à 13 semaines</a></td><td data-l="Quand">Chaque semaine</td><td data-l="À brancher">Ta banque si elle a un connecteur (Qonto en a un), ton logiciel comptable, ou un tableur.</td></tr>
+        <tr><td data-l="Pôle">Finance &amp; compta</td><td data-l="Agent"><a href="#agent-24">24. La préparation comptable</a></td><td data-l="Quand">Chaque mois</td><td data-l="À brancher">Logiciel comptable, banque et boîte mail.</td></tr>
+      </tbody>
+    </table></div>
+    <script>
+      (function(){
+        document.querySelectorAll('.prompt .copy').forEach(function(btn){
+          btn.addEventListener('click', function(ev){
+            ev.preventDefault(); ev.stopPropagation();
+            var text = btn.closest('.prompt').querySelector('pre').textContent;
+            var done = function(){ btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = 'Copier'; btn.classList.remove('done'); }, 1700); };
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); }); }
+            else { fallback(text, done); }
+          });
+        });
+        function fallback(text, done){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+      })();
+    </script>
+
+    <!-- lien service noesisai.fr -->
+    <div class="callout reveal"><b>Envie qu'on monte ton équipe d'agents avec toi ?</b> C'est notre métier chez NoesisAI : écrire la mémoire avec toi, brancher tes outils, programmer les agents qui reviennent et poser les garde-fous. <a href="/automatisation" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Voir notre offre d'automatisation</a>.</div>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/6-agents-ia-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Monter une équipe de 6 agents IA dans Claude</a></li>
+    <li><a href="/ressources/equipe-55-agents-claude-code" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Monter une équipe de 55 agents IA dans Claude Code</a></li>
+    <li><a href="/ressources/3-paliers-agents-ia" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Agent IA à 500 €, 4 000 € ou 12 000 € : les 3 paliers</a></li>
+    <li><a href="/ressources/guide-automatisation-2026" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Automatiser son entreprise avec Claude et l'orchestration IA</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>
