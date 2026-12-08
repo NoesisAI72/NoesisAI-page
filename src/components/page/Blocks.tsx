@@ -289,6 +289,16 @@ export function RatingPill() {
   );
 }
 
+/** Place d'un avis dans la grille (4 colonnes, puis 6 sur grand écran ; chaque avis en occupe 2) :
+    centre la dernière rangée quand elle est incomplète. Classes écrites en entier pour Tailwind. */
+function placeAvis(i: number, n: number) {
+  const md = n % 2 === 1 && i === n - 1 ? "md:col-start-2" : "";
+  const r = n % 3;
+  const xl =
+    r === 1 && i === n - 1 ? "xl:col-start-3" : r === 2 && i === n - 2 ? "xl:col-start-2" : md ? "xl:col-start-auto" : "";
+  return ["md:col-span-2", md, xl].filter(Boolean).join(" ");
+}
+
 /** Témoignages clients (version claire) : note, distinctions et avis. */
 export function TestimonialsSection({ headingAs }: { headingAs?: "h1" | "h2" } = {}) {
   const t = TESTIMONIALS;
@@ -334,11 +344,12 @@ export function TestimonialsSection({ headingAs }: { headingAs?: "h1" | "h2" } =
         )}
       </Reveal>
 
-      <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {/* 2 avis par rangée, puis 3 sur grand écran ; une dernière rangée incomplète est centrée. */}
+      <div className="mt-12 grid gap-4 md:grid-cols-4 xl:grid-cols-6">
         {t.items.map((it, i) => (
-          <Reveal key={it.company} delay={(i % 3) * 0.08}>
+          <Reveal key={`${it.company}-${it.author}`} delay={(i % 3) * 0.08} className={placeAvis(i, t.items.length)}>
             <figure className="flex h-full flex-col rounded-3xl border border-black/5 bg-white p-7">
-              <Stars value={5} className="text-base" />
+              <Stars value={it.note ?? 5} className="text-base" />
               <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-slate-700">“{it.quote}”</blockquote>
               <figcaption className="mt-6 flex items-center justify-between gap-3 border-t border-black/5 pt-5">
                 <span>

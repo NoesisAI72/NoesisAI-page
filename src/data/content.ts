@@ -241,8 +241,8 @@ export const LEAD_MAGNET = {
 export const TESTIMONIALS = {
   badge: "Avis clients",
   /** Note moyenne affichée avec les étoiles. */
-  /** Note publique vérifiable : la fiche Sortlist (5/5, 4 avis au 07/12/2026). À remplacer par la note Google dès qu'elle existe. */
-  rating: { value: 5, outOf: 5, label: "4 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
+  /** Note publique vérifiable : la fiche Sortlist (4,91/5, 5 avis au 08/12/2026). À remplacer par la note Google dès qu'elle existe. */
+  rating: { value: 4.9, outOf: 5, label: "5 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
   /** Badges à lauriers (texte libre ; la partie `strong` est en gras). */
   badges: [
     { text: "Plus de 40 projets", strong: "IA livrés" },
@@ -302,7 +302,17 @@ export const TESTIMONIALS = {
       cas: "express-pare-brise",
       source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
     },
-  ] as { quote: string; author: string; company: string; logo?: string; cas?: string; source?: { label: string; url: string } }[],
+    {
+      // Avis public, texte repris mot pour mot de Sortlist (08/12/2026) : ce que le client a le plus apprécié (objectif : l'application de diffusion des CV par mail). Noté 4,5/5.
+      quote: "La phase d'audit afin de comprendre nos enjeux, contraintes et impondérables.",
+      author: "Mathieu Chauvin, directeur",
+      company: "ŌDAS Conseil",
+      logo: "/logos/clients/odas-conseil-w.png",
+      cas: "odas-conseil",
+      note: 4.5,
+      source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
+    },
+  ] as { quote: string; author: string; company: string; logo?: string; cas?: string; note?: number; source?: { label: string; url: string } }[],
 };
 
 export const FAQ = {
