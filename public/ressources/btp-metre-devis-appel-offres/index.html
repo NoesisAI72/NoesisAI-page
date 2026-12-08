@@ -376,6 +376,8 @@ body.gate-on .gate-card{transform:none}
       .bfam{font-family:'Poppins','Inter',sans-serif;font-weight:700;font-size:15.5px;color:var(--ink);margin:34px 0 4px;display:flex;align-items:center;gap:10px}
       .bfam::after{content:"";flex:1;height:1px;background:var(--line)}
       @media(max-width:620px){.bonus{grid-template-columns:1fr}.bcard.big .bt{font-size:21px}}
+      /* --- « Par quoi commencer » : sur mobile, lignes empilées, chaque cellule garde son intitulé --- */
+      @media(max-width:600px){table.debut,table.debut tbody,table.debut tr{display:block;width:auto}table.debut thead{display:none}table.debut tr{padding:12px 14px;border-bottom:1px solid var(--line-soft)}.resource table.debut td{display:block;width:auto;border:0;padding:0;font-size:14.5px}table.debut td:first-child{color:var(--ink);font-weight:600;font-size:15.5px}table.debut td+td{margin-top:4px}table.debut td+td::before{content:attr(data-l);color:var(--ink-3)}}
     </style>
 
     <p class="lead reveal">Un plan PDF, une heure devant toi, et un métré complet sur Excel avec les formules qui se recalculent quand tu changes une cote. Puis le devis, le dépouillement du DCE, le mémoire technique, le CCTP, le compte rendu de chantier. Voici <strong>les prompts exacts, la façon de relire ce qui sort, et la skill à copier</strong> pour que ton équipe produise toujours le même dossier.</p>
@@ -732,15 +734,15 @@ fiche-entreprise.md (effectif, matériel, références, certifications, organigr
 
     <h2 class="reveal">Par quoi commencer</h2>
     <p class="reveal">Tu ne peux pas tout attaquer la même semaine. Voici l'ordre que je conseille, du plus rapide à mettre en place au plus exigeant.</p>
-    <table class="matrix reveal">
+    <table class="matrix debut reveal">
       <thead><tr><th>Usage</th><th>Ce que tu dois fournir</th><th>Mise en place</th><th>Commencer par</th></tr></thead>
       <tbody>
-        <tr><td>6. Compte rendu de chantier</td><td>Une dictée après la visite</td><td>Immédiate</td><td><span class="star">★</span> Oui, aujourd'hui</td></tr>
-        <tr><td>3. Dépouillement DCE</td><td>Le dossier de consultation</td><td>Immédiate</td><td><span class="star">★</span> Oui, sur la prochaine consultation</td></tr>
-        <tr><td>1. Métré</td><td>Des plans cotés en PDF</td><td>Une demi-journée de test</td><td>Oui, après le test sur un chantier connu</td></tr>
-        <tr><td>4. Mémoire technique</td><td>RC, CCTP, tes anciens mémoires</td><td>Une heure de préparation</td><td>Quand ta trame est propre</td></tr>
-        <tr><td>2. Devis</td><td>Le métré et ta bibliothèque de prix</td><td>Une heure pour la bibliothèque</td><td>Juste après le métré</td></tr>
-        <tr><td>5. CCTP</td><td>Note de programme et descriptifs passés</td><td>Plusieurs itérations</td><td>Plus tard, et relu ligne à ligne</td></tr>
+        <tr><td data-l="">6. Compte rendu de chantier</td><td data-l="À fournir : ">Une dictée après la visite</td><td data-l="Mise en place : ">Immédiate</td><td data-l="Commencer : "><span class="star">★</span> Oui, aujourd'hui</td></tr>
+        <tr><td data-l="">3. Dépouillement DCE</td><td data-l="À fournir : ">Le dossier de consultation</td><td data-l="Mise en place : ">Immédiate</td><td data-l="Commencer : "><span class="star">★</span> Oui, sur la prochaine consultation</td></tr>
+        <tr><td data-l="">1. Métré</td><td data-l="À fournir : ">Des plans cotés en PDF</td><td data-l="Mise en place : ">Une demi-journée de test</td><td data-l="Commencer : ">Oui, après le test sur un chantier connu</td></tr>
+        <tr><td data-l="">4. Mémoire technique</td><td data-l="À fournir : ">RC, CCTP, tes anciens mémoires</td><td data-l="Mise en place : ">Une heure de préparation</td><td data-l="Commencer : ">Quand ta trame est propre</td></tr>
+        <tr><td data-l="">2. Devis</td><td data-l="À fournir : ">Le métré et ta bibliothèque de prix</td><td data-l="Mise en place : ">Une heure pour la bibliothèque</td><td data-l="Commencer : ">Juste après le métré</td></tr>
+        <tr><td data-l="">5. CCTP</td><td data-l="À fournir : ">Note de programme et descriptifs passés</td><td data-l="Mise en place : ">Plusieurs itérations</td><td data-l="Commencer : ">Plus tard, et relu ligne à ligne</td></tr>
       </tbody>
     </table>
     <p class="reveal"><strong>Pourquoi le compte rendu en premier.</strong> C'est celui qui demande le moins de préparation, dont le résultat se vérifie en trente secondes, et qui soulage tout de suite quelqu'un. Un usage qui rend service dès le premier jour fait accepter les cinq autres. Un métré raté en démo les enterre tous.</p>

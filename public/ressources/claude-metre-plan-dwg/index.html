@@ -392,6 +392,7 @@ body.gate-on .gate-card{transform:none}
       .qcard li:last-child{color:var(--ink);border-color:rgba(52,211,153,.4)}
       .qcard .rond{flex:0 0 14px;height:14px;border-radius:50%;border:1.6px solid var(--ink-3)}
       .qcard li:last-child .rond{border-color:var(--green);background:radial-gradient(circle,var(--green) 0 3.5px,transparent 4px)}
+      .resource .qcard ul li::before{display:none}
       .dl{display:inline-flex;align-items:center;gap:9px;margin:4px 0 6px;padding:10px 15px;border:1px solid var(--line);border-radius:11px;background:var(--card-2);color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none}
       .dl:hover{border-color:var(--ink-3)}
       .prompt{background:#ffffff;border:1px solid var(--line);border-radius:13px;margin:12px 0 20px;overflow:hidden;box-shadow:0 18px 44px -30px rgba(17,24,39,.3)}
@@ -407,13 +408,13 @@ body.gate-on .gate-card{transform:none}
         .plan-fig{padding:10px 10px 10px}
         table.formats,table.formats tbody,table.formats tr,table.limites,table.limites tbody,table.limites tr{display:block;width:auto}
         table.formats thead,table.limites thead{display:none}
-        table.formats tr,table.limites tr{padding:12px 0;border-bottom:1px solid var(--line-soft)}
+        table.formats tr,table.limites tr{padding:12px 14px;border-bottom:1px solid var(--line-soft)}
         .resource table.formats td,.resource table.limites td{display:block;width:auto;border:0;padding:0}
         table.formats td:first-child{color:var(--ink);font-weight:600}
         table.formats td+td,table.limites td+td{margin-top:6px}
         table.devis,table.devis tbody{display:block;width:auto}
         table.devis thead{display:none}
-        table.devis tr{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+        table.devis tr{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:11px 14px;border-bottom:1px solid var(--line-soft)}
         .resource table.devis td{border:0;padding:0}
         table.devis td:nth-child(3){grid-column:1/-1;font-size:13px;color:var(--ink-3)}
       }
