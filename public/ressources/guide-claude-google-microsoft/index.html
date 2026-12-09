@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/guide-claude-google-microsoft">
+<meta name="robots" content="noindex, follow">
+<title>Claude dans Google Workspace et Microsoft 365 : le guide complet - NoesisAI</title>
+<meta name="description" content="Claude dans Google Docs, Sheets, Slides et dans Word, Excel, PowerPoint, Outlook : l&#x27;installation, les cas d&#x27;usage prompt par prompt, les connecteurs, les limites et le déploiement en équipe.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude dans Google Workspace et Microsoft 365 : le guide complet">
+<meta property="og:description" content="Claude dans Google Docs, Sheets, Slides et dans Word, Excel, PowerPoint, Outlook : l&#x27;installation, les cas d&#x27;usage prompt par prompt, les connecteurs, les limites et le déploiement en équipe.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#7c3aed;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/guide-claude-google-microsoft">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/guide-claude-google-microsoft.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Claude dans Google Workspace et Microsoft 365 : le guide complet">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude dans Google Workspace et Microsoft 365 : le guide complet">
+<meta name="twitter:description" content="Claude dans Google Docs, Sheets, Slides et dans Word, Excel, PowerPoint, Outlook : l&#x27;installation, les cas d&#x27;usage prompt par prompt, les connecteurs, les limites et le déploiement en équipe.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/guide-claude-google-microsoft.jpg">
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Claude dans Google Workspace et Microsoft 365 : le guide complet</h1>
+    <p class="sub">Docs, Sheets et Slides, ou Word, Excel, PowerPoint et Outlook : Claude s'ouvre maintenant dans tes fichiers. L'installation de chaque côté, quoi lui demander app par app, le réglage cross-app que tout le monde rate, les connecteurs, les limites à connaître et le déploiement en équipe. À jour au 9 décembre 2026.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+/* --- composants spécifiques à cette ressource --- */
+.vidcard{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:26px 0;transition:border-color .2s,transform .15s}
+.vidcard:hover{border-color:var(--accent-a);transform:translateY(-1px)}
+.vidcard .thumb{position:relative;background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(139,92,246,.12));border-bottom:1px solid var(--line);height:150px;display:flex;align-items:center;justify-content:center}
+.vidcard .play{width:58px;height:58px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 34px -12px rgba(124,58,237,.6)}
+.vidcard .play svg{width:22px;height:22px;margin-left:3px}
+.vidcard .meta{padding:18px 20px}
+.vidcard .kicker{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-a);font-weight:600;margin-bottom:7px}
+.vidcard .vt{font-family:'Poppins','Inter',sans-serif;font-weight:700;font-size:18px;color:var(--ink);line-height:1.25;margin-bottom:6px}
+.vidcard .vd{font-size:14.5px;color:var(--ink-2)}
+.vidcard .go{margin-top:11px;font-size:13.5px;color:var(--accent-a);font-weight:600}
+.vidcard-first{margin-bottom:14px}
+.appcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0}
+.appcard .apphead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.appcard .appic{width:38px;height:38px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:700;font-size:15px;color:var(--accent-a)}
+.appcard h3{font-size:19px;margin:0}
+.appcard .tagline{font-size:13.5px;color:var(--ink-3);margin-top:2px}
+.appcard .yes li::before{background:var(--green)!important}
+.appcard .no li::before{background:var(--rose)!important}
+.appcard .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-top:16px}
+.prompt{background:var(--bg-soft);border:1px solid var(--line);border-left:3px solid var(--accent-b);border-radius:10px;padding:13px 16px;margin:12px 0;font-size:15px;color:var(--ink);font-style:italic}
+.prompt::before{content:"» ";color:var(--accent-b);font-style:normal;font-weight:700}
+.uc{border-top:1px solid var(--line-soft);padding-top:22px;margin-top:26px}
+.uc .ucn{display:inline-block;font-family:'Poppins';font-weight:700;font-size:12.5px;letter-spacing:.06em;color:var(--accent-a);margin-bottom:6px}
+.uc h3{font-size:18.5px;margin:0 0 8px}
+.resource code{background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:640px){.appcard{padding:18px 18px}}
+.som{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+.som>a{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.3;text-decoration:none;transition:border-color .15s}
+.som>a:hover{border-color:var(--ink-3)}
+.som b{flex:0 0 30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:14px}
+.som small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:2px}
+.resource h2[id],.resource h3[id]{scroll-margin-top:24px}
+.maj{font-size:13.5px;color:var(--ink-3);margin-top:-6px}
+@media(max-width:600px){.som{grid-template-columns:1fr;gap:8px}}
+    </style>
+
+    <p class="lead reveal">Tu travailles sans doute dans Google ou dans Microsoft, et dans Claude, dans un onglet à côté. Un tableau copié dans le chat, une réponse recollée dans le document, une mise en page qui saute, et on recommence le mois suivant. Depuis cet automne, Claude s'ouvre <strong>dans</strong> tes fichiers : Docs, Sheets et Slides chez Google, Word, Excel, PowerPoint et Outlook chez Microsoft. Cette page réunit les deux : l'installation de chaque côté, quoi lui demander app par app, les connecteurs, les limites à connaître et le déploiement en équipe.</p>
+    <div class="callout reveal"><b>En une phrase :</b> tu ouvres ton fichier, tu ouvres le panneau Claude (<em>Extensions → Claude</em> chez Google, <em>Accueil → Compléments</em> chez Microsoft), et il s'affiche à droite. Tu lui dis le résultat que tu veux, il fait le travail dans le fichier. Plus de copier-coller entre deux fenêtres, plus de mise en page qui saute.</div>
+    <div class="som reveal" aria-label="Sommaire">
+      <a href="#avant"><b>1</b><span>Ce qui change vraiment<small>Google ou Microsoft, le comparatif</small></span></a>
+      <a href="#google"><b>2</b><span>Chez Google<small>Docs, Sheets et Slides</small></span></a>
+      <a href="#microsoft"><b>3</b><span>Chez Microsoft<small>Word, Excel, PowerPoint, Outlook</small></span></a>
+      <a href="#cas"><b>4</b><span>10 cas d'usage<small>Prompt par prompt</small></span></a>
+      <a href="#connecteurs"><b>5</b><span>Les connecteurs<small>Quand Claude va chercher le fichier</small></span></a>
+      <a href="#cowork"><b>6</b><span>Programmer les tâches<small>L'étape d'après, avec Cowork</small></span></a>
+      <a href="#limites"><b>7</b><span>Les limites<small>Avant de promettre en interne</small></span></a>
+      <a href="#deploiement"><b>8</b><span>Le déploiement<small>Ce que tu pilotes, les checklists</small></span></a>
+    </div>
+
+    <h2 class="reveal" id="avant"><span class="numtag">1</span>Ce qui change vraiment : Claude dans le fichier</h2>
+<p class="reveal">Ce n'est pas « un nouveau modèle ». C'est un <strong>changement de lieu</strong>. Claude ne t'attend plus dans un onglet : il s'ouvre dans un panneau latéral, à droite de ton fichier ouvert, chez Google comme chez Microsoft. Il lit ce que tu as sous les yeux et écrit dedans.</p>
+<p class="reveal">La différence n'est pas cosmétique. Quand tu copies un tableau dans un chat, tu perds les formules, la mise en forme et la structure : tu envoies une photo de tes données. Quand Claude est <em>dans</em> le fichier, il voit les formules, les onglets, le masque des diapositives, les styles de paragraphe. Il ne recrée pas ton document : il le modifie.</p>
+    <div class="tscroll reveal"><table class="matrix">
+  <thead><tr><th>Le geste</th><th>Version « deux onglets »</th><th>Claude dans le fichier</th></tr></thead>
+  <tbody>
+    <tr><td>Interroger un modèle Excel</td><td>Tu copies une plage, il devine le reste</td><td>Il lit le classeur entier, formules comprises <span class="star">★</span></td></tr>
+    <tr><td>Modifier une hypothèse</td><td>Tu recopies le résultat à la main</td><td>Il change la cellule, les dépendances se recalculent</td></tr>
+    <tr><td>Construire un deck</td><td>Copier-coller + reformatage</td><td>Il génère sur ton masque de diapositives <span class="star">★</span></td></tr>
+    <tr><td>Retoucher un contrat</td><td>Tu réinsères le paragraphe à la main</td><td>Il écrit en suivi de modifications, tu acceptes ou refuses <span class="star">★</span></td></tr>
+    <tr><td>Traiter un fil de mails (Outlook)</td><td>Tu colles le fil dans le chat</td><td>Il lit le fil et les pièces jointes sur place</td></tr>
+    <tr><td>Passer d'une app à l'autre (Microsoft)</td><td>C'est toi qui fais le coursier</td><td>Le contexte suit tout seul</td></tr>
+  </tbody>
+</table></div>
+    <h3 class="reveal" id="comparatif">Google ou Microsoft : ce qui change d'un côté à l'autre</h3>
+    <div class="tscroll reveal"><table class="matrix">
+      <thead><tr><th></th><th>Google Workspace</th><th>Microsoft 365</th></tr></thead>
+      <tbody>
+        <tr><td>Les apps</td><td>Docs, Sheets, Slides</td><td>Word, Excel, PowerPoint, Outlook</td></tr>
+        <tr><td>Où il en est</td><td>En bêta depuis le 6 octobre</td><td>Disponible, Outlook compris depuis le 17 novembre</td></tr>
+        <tr><td>Abonnement Claude</td><td>Payant : Pro, Max, Ultra, Team, Enterprise</td><td>Payant : Pro, Max, Ultra, Team, Enterprise</td></tr>
+        <tr><td>Autre condition</td><td>Un compte Google autorisé à installer des applications du Marketplace</td><td>Un abonnement Microsoft 365 à jour (pas Office 2016 ou 2019)</td></tr>
+        <tr><td>Installation</td><td>Une seule, pour les trois outils</td><td>Une par application</td></tr>
+        <tr><td>Mails et agenda</td><td>Pas dans le panneau (connecteurs Gmail et Agenda depuis Claude)</td><td>Oui, avec l'add-in Outlook</td></tr>
+        <tr><td>D'une app à l'autre</td><td>Non, chaque fichier reste seul</td><td>Oui, avec le réglage cross-app <span class="star">★</span></td></tr>
+        <tr><td>Ce qu'il voit</td><td>Le fichier ouvert, plus tes connecteurs</td><td>Les fichiers ouverts, plus tes connecteurs</td></tr>
+      </tbody>
+    </table></div>
+    <p class="maj reveal">État au 9 décembre 2026, vérifié sur les pages officielles d'Anthropic.</p>
+    <p class="reveal">Tu es chez Google : lis la <a href="#google">partie 2</a>. Tu es chez Microsoft : les parties <a href="#microsoft">3</a> et <a href="#cas">4</a>. Les parties 5 à 8 valent pour les deux. Et si ton entreprise a un pied de chaque côté, tout s'applique.</p>
+
+    <h2 class="reveal" id="google"><span class="numtag">2</span>Chez Google : Docs, Sheets et Slides</h2>
+    <p class="reveal">Une seule installation, et Claude apparaît dans les trois outils. C'est encore en bêta : ça marche bien, avec quelques limites regroupées en fin de partie.</p>
+    <h3 class="reveal">L'installer en 2 minutes</h3>
+    <p class="reveal"><strong>Qui y a accès.</strong> C'est en bêta, ouvert à tous les abonnements payants de Claude (Pro, Max, Ultra, Team, Enterprise). Il faut aussi un compte Google autorisé à installer des applications depuis le Google Workspace Marketplace.</p>
+    <p class="reveal"><strong>Les étapes.</strong> 1) Cherche « Claude » dans le Google Workspace Marketplace et clique sur <em>Installer</em>. 2) Ouvre n'importe quel Doc, Sheet ou Slides, puis <em>Extensions → Claude → Open Claude</em>. 3) Google te demande deux autorisations : accepte. 4) Connecte-toi avec ton compte Claude dans le panneau. Une seule installation suffit pour les trois outils.</p>
+    <p class="reveal"><strong>Premier test.</strong> Demande-lui « Résume ce document en cinq points » ou « Que calcule la colonne F ? ». Tu verras tout de suite qu'il lit vraiment ton fichier.</p>
+    <div class="callout warn reveal"><b>Bouton grisé ou message « application non autorisée par votre administrateur » ?</b> C'est un réglage Google, pas Claude. La personne qui gère votre Google Workspace peut soit l'autoriser, soit l'installer d'un coup pour toute l'entreprise (ou seulement certaines équipes) depuis la console d'administration Google.</div>
+    <h3 class="reveal">Dans Google Sheets : les chiffres sans les formules</h3>
+    <p class="reveal"><strong>Ce qu'il sait faire.</strong> Écrire et réparer des formules, créer des tableaux croisés dynamiques, tracer de vrais graphiques Sheets, ajouter des onglets, nettoyer des données en vrac.</p>
+    <p class="reveal"><strong>Exemple.</strong> Tu pars d'une feuille vide, tu joins tes fichiers sources et tu demandes : « Monte un budget vs réel du T3, un onglet par équipe et un graphique de synthèse. Signale-moi qui dépasse. » Il construit, et il te dit où ça coince.</p>
+    <p class="reveal"><strong>À copier tel quel :</strong></p>
+    <div class="prompt reveal">Explique-moi comment le total en H42 est calculé et signale tout chiffre tapé en dur.</div>
+    <div class="prompt reveal">La colonne D a des dates dans trois formats différents. Mets-les toutes au même format.</div>
+    <div class="prompt reveal">Trouve pourquoi la recherche dans l'onglet Synthèse renvoie une erreur sur certaines lignes, et corrige.</div>
+    <div class="prompt reveal">Ajoute un graphique du chiffre d'affaires par trimestre.</div>
+    <h3 class="reveal">Dans Google Docs : réécrire sans rien perdre</h3>
+    <p class="reveal"><strong>Ce qu'il sait faire.</strong> Les petites retouches (une phrase, un titre) se font directement, sans abîmer la mise en forme autour. Pour les grosses réécritures, il peut te proposer ses modifications sous forme de cartes : chaque carte surligne le passage concerné, tu appliques ou tu ignores.</p>
+    <p class="reveal"><strong>Exemple.</strong> « Ce cahier des charges fait 14 pages. Ramène-le à 6 sans perdre une seule exigence numérotée. »</p>
+    <div class="prompt reveal">Réécris le résumé pour qu'il commence par la recommandation et tienne en un paragraphe.</div>
+    <div class="prompt reveal">Transforme les notes de la partie “Prochaines étapes” en tableau : responsable, action, échéance.</div>
+    <div class="prompt reveal">Repère dans ce contrat les termes utilisés mais jamais définis.</div>
+    <h3 class="reveal">Dans Google Slides : des slides qui ont la tête du reste</h3>
+    <p class="reveal"><strong>Ce qu'il sait faire.</strong> Créer de nouvelles slides à partir des mises en page et du thème de ta présentation, donc elles ressemblent aux autres. Puis vérifier son propre travail : éléments qui se chevauchent, texte qui déborde, texte difficile à lire.</p>
+    <div class="prompt reveal">La slide 7 est un mur de texte. Coupe-la en deux slides en gardant le style de la présentation.</div>
+    <div class="prompt reveal">Rends tous les titres de la présentation homogènes, moins de huit mots chacun.</div>
+    <div class="prompt reveal">Prépare une mise à jour de projet en cinq slides à partir des notes de la slide 1.</div>
+    <h3 class="reveal">Son autonomie, et les limites de la bêta</h3>
+    <p class="reveal"><strong>Tu choisis son autonomie.</strong> Par défaut (« Ask before edits »), il t'explique ce qu'il va faire et attend ton feu vert. En mode « Accept all edits », il enchaîne seul, mais s'arrête quand même avant d'ajouter un lien, une image venue d'internet, ou de retirer l'accès de quelqu'un.</p>
+    <p class="reveal"><strong>Tout est traçable.</strong> Ses modifications apparaissent sous ton nom dans l'historique des versions. Un retour en arrière se fait comme d'habitude : annuler, ou restaurer une version précédente.</p>
+    <div class="callout warn reveal"><b>Les limites de la bêta :</b> garde le panneau ouvert tant qu'il travaille (le fermer arrête la tâche). Utilise Chrome, Edge ou Safari (pas Firefox). Une grosse tâche est coupée par Google au bout de six minutes : découpe-la (un onglet ou dix slides à la fois). Dans Slides, ses graphiques sont des images, ils ne se mettent pas à jour tout seuls. Et dans Docs, il ne lit pas les commentaires.</div>
+
+    <h2 class="reveal" id="microsoft"><span class="numtag">3</span>Chez Microsoft : Word, Excel, PowerPoint et Outlook</h2>
+<p class="reveal">Quatre add-ins, quatre métiers différents. Voici, app par app, ce qui marche, et ce qui ne marche pas, pour que tu ne le découvres pas devant un client.</p>
+
+<div class="appcard reveal">
+  <div class="apphead"><div class="appic">X</div><div><h3>Excel</h3><div class="tagline">Disponible · plans Pro, Max, Ultra, Team, Enterprise</div></div></div>
+  <p><strong>L'idée.</strong> Claude lit ton classeur ouvert comme un analyste qui reprend un modèle hérité : il remonte les chaînes de calcul et te répond en citant les cellules. Chaque réponse contient des citations cliquables qui t'amènent directement sur la cellule concernée.</p>
+  <div class="lbl">Ce qu'il fait</div>
+  <ul class="yes">
+    <li>Répondre sur le classeur ouvert avec citation au niveau de la cellule</li>
+    <li>Modifier des hypothèses <em>sans casser les formules</em> : les cellules en aval se recalculent</li>
+    <li>Trouver la cause racine d'une erreur (#REF!, #DIV/0!) et proposer le correctif</li>
+    <li>Remplir un template existant ou construire un modèle depuis une description</li>
+    <li>Travailler sur des classeurs multi-onglets</li>
+    <li>Opérations Excel natives : tri, filtre, tableaux croisés dynamiques, mise en forme conditionnelle, listes déroulantes de validation</li>
+    <li>Te prévenir avant d'écraser des données existantes</li>
+  </ul>
+  <div class="lbl">Ce qu'il ne fait pas</div>
+  <ul class="no">
+    <li>Les macros et le VBA : non supportés</li>
+    <li>Les tables de données (data tables) : non supportées</li>
+    <li>Les livrables clients finaux sans relecture humaine, et les calculs critiques pour un audit sans vérification</li>
+  </ul>
+</div>
+
+<div class="appcard reveal">
+  <div class="apphead"><div class="appic">W</div><div><h3>Word</h3><div class="tagline">Disponible · plans Pro, Max, Ultra, Team, Enterprise</div></div></div>
+  <p><strong>L'idée.</strong> C'est l'add-in le plus sous-estimé. Claude ne « réécrit pas ton document » : il édite la sélection en conservant les styles, la numérotation et la mise en forme autour, et il peut poser ses modifications en <strong>suivi de modifications natif</strong>, que tu acceptes ou refuses dans le volet de révision de Word.</p>
+  <div class="lbl">Ce qu'il fait</div>
+  <ul class="yes">
+    <li>Répondre sur le document avec des citations cliquables vers la section</li>
+    <li>Éditer un passage sélectionné en héritant du style de paragraphe, de la police et de la numérotation autour</li>
+    <li>Le mode suivi de modifications : chaque édition arrive en révision, réversible avec le Ctrl+Z / Cmd+Z habituel</li>
+    <li>Traiter les fils de commentaires un par un : il édite le texte ancré et répond dans le fil en expliquant ce qu'il a changé</li>
+    <li>Résumer les redlines d'une contrepartie et signaler celles qui méritent d'être discutées</li>
+    <li>Remplir un modèle : les nouveaux titres, puces et lignes de tableau reprennent la mise en forme existante, sans casser la largeur des colonnes</li>
+    <li>Navigation sémantique : « trouve toutes les clauses qui touchent à la conservation des données », par le sens, pas par mot-clé</li>
+  </ul>
+  <div class="lbl">Ce qu'il ne fait pas</div>
+  <ul class="no">
+    <li>Les vieux fichiers <code>.doc</code> : il faut les enregistrer en <code>.docx</code> d'abord</li>
+    <li>Remplacer un jugement juridique ou financier, et rien ne part à une contrepartie sans relecture</li>
+  </ul>
+</div>
+
+<div class="appcard reveal">
+  <div class="apphead"><div class="appic">P</div><div><h3>PowerPoint</h3><div class="tagline">Disponible · plans Pro, Max, Ultra, Team, Enterprise</div></div></div>
+  <p><strong>L'idée.</strong> Le point qui change tout : Claude lit le <strong>masque des diapositives</strong>, les dispositions, les polices et la palette de ton deck, et génère dedans. C'est la différence entre « une IA qui fait des slides » et « une IA qui fait <em>tes</em> slides ».</p>
+  <div class="lbl">Ce qu'il fait</div>
+  <ul class="yes">
+    <li>Créer des diapositives sur ton template client ou corporate, dispositions et couleurs respectées</li>
+    <li>Modifier une diapositive précise sans régénérer tout le deck</li>
+    <li>Générer une structure de deck complète depuis une description</li>
+    <li>Transformer des puces en schémas, process flows et <strong>graphiques PowerPoint natifs</strong> : éditables, pas des images collées</li>
+    <li>Restructurer la narration : fusionner deux slides, réordonner, ajouter des slides de transition, créer un sommaire cohérent</li>
+    <li>Itérer sur un retour sans perdre la conformité au template</li>
+  </ul>
+  <div class="lbl">Ce qu'il ne fait pas</div>
+  <ul class="no">
+    <li>Remplacer ton jugement sur le design et le fil narratif</li>
+    <li>Les livrables clients finaux sans relecture</li>
+  </ul>
+</div>
+
+<div class="appcard reveal">
+  <div class="apphead"><div class="appic">O</div><div><h3>Outlook</h3><div class="tagline">Disponible depuis le 17 novembre · plans Pro, Max, Ultra, Team, Enterprise</div></div></div>
+  <p><strong>L'idée.</strong> C'est celui qui impressionne le plus en démo, et celui sur lequel il faut être le plus prudent en interne : il travaille sur ta boîte <em>et</em> ton agenda. Il est sorti de bêta le 17 novembre 2026.</p>
+  <div class="lbl">Ce qu'il fait</div>
+  <ul class="yes">
+    <li>Trier tes non-lus en trois piles : ce qui a besoin de toi, ce qu'il peut traiter pour relecture, et le bruit, chaque item avec une ligne de justification</li>
+    <li>Rédiger réponses, réponses à tous et transferts <strong>dans ton style</strong> (appris depuis tes messages envoyés), déposés <em>non envoyés</em> dans la fenêtre de rédaction Outlook</li>
+    <li>Résumer un long fil : ce qui est décidé, ce qui est ouvert, qui doit quoi, avec citation par email</li>
+    <li>Lire les pièces jointes <code>.docx</code> et <code>.xlsx</code> sans les ouvrir</li>
+    <li>Chercher dans ta boîte par sujet et pas seulement par mot-clé</li>
+    <li>Trouver un créneau sur les agendas visibles et préparer l'invitation dans le formulaire natif</li>
+    <li>Te préparer une note d'une page avant ton prochain rendez-vous</li>
+  </ul>
+  <div class="lbl">Ce qu'il ne fait pas</div>
+  <ul class="no">
+    <li><strong>Il n'envoie jamais</strong> : l'add-in ne demande même pas la permission d'envoi. Tout atterrit en brouillon, c'est toi qui cliques</li>
+    <li>Les PDF ne sont pas lus en pièce jointe : il faut les charger via le panneau latéral</li>
+    <li>Un <code>.pptx</code> en pièce jointe s'ouvre dans PowerPoint avec le fil chargé en contexte (via le mode cross-app), pas directement dans Outlook</li>
+    <li>Boîtes hébergées sur un Exchange on-premise : non supportées (Exchange Online requis)</li>
+  </ul>
+</div>
+    <h3 class="reveal">L'installation, en 10 minutes</h3>
+<p class="reveal"><strong>Les deux abonnements.</strong> Il t'en faut deux, et c'est là que 80 % des questions tombent : un <strong>plan Claude payant</strong> (Pro, Max, Ultra, Team ou Enterprise, le gratuit ne donne pas accès aux add-ins) <em>et</em> un <strong>abonnement Microsoft 365</strong>. Les add-ins ne remplacent pas ton abonnement Microsoft, ils s'ajoutent dedans.</p>
+
+<p class="reveal"><strong>Pour toi seul (3 clics).</strong> Tu vas sur la fiche « Claude for Microsoft 365 » dans Microsoft AppSource, tu cliques « Get it now », puis tu ouvres l'app, tu actives l'add-in et tu te connectes avec ton compte Claude. Ensuite tu retrouves Claude dans <em>Accueil &gt; Compléments</em> sur Windows, ou <em>Outils &gt; Compléments</em> sur Mac. Outlook a sa propre fiche : là, tu ouvres un email et tu cliques le bouton Claude dans le ruban du message.</p>
+
+<div class="callout reveal"><b>Si tu ne vois pas le bouton dans Outlook :</b> ouvre le menu « … » du volet de lecture, choisis <em>Personnaliser les actions</em>, et coche Claude sous <em>Applications</em>. Il apparaît ensuite sur chaque message et dans le ruban Accueil. C'est le blocage n°1 des premières minutes.</div>
+
+<p class="reveal"><strong>Pour une équipe.</strong> Là, c'est l'IT qui pilote, depuis le Microsoft 365 Admin Center : activer l'accès à l'Office Store (<em>Paramètres &gt; Paramètres de l'organisation &gt; Applications et services appartenant aux utilisateurs</em>), puis <em>Paramètres &gt; Applications intégrées &gt; Compléments</em>, chercher « Claude for Microsoft 365 » et l'affecter à l'organisation, à des groupes ou à des personnes. Si l'Office Store est fermé chez toi, Anthropic fournit un fichier manifeste XML par app à téléverser à la place. Compter quelques minutes pour les premiers utilisateurs, et jusqu'à 24 h pour un déploiement complet.</p>
+
+<div class="callout warn reveal"><b>Deux pièges de déploiement à connaître avant de promettre une date :</b><br>1) Outlook demande <strong>en plus</strong> un consentement Microsoft Graph accordé une fois par un Administrateur général du tenant. Si on l'oublie, chaque utilisateur voit « Nécessite l'approbation d'un administrateur » au premier usage.<br>2) Si l'organisation utilise Entra PIM pour les rôles admin, la page Applications intégrées ne reconnaît pas les rôles activés via PIM et le déploiement échoue. Il faut déployer depuis un compte dont le rôle est attribué en permanence (bug Microsoft connu).</div>
+
+<p class="reveal"><strong>Les versions qui ne marchent pas.</strong> C'est la mauvaise surprise la plus fréquente en entreprise : les add-ins ne tournent <em>pas</em> sur les licences perpétuelles ou en volume Office 2016 et 2019, ni sur iPad, ni sur Android. Il faut Office sur le web, ou Windows / Mac avec un abonnement Microsoft 365 à jour. Avant de promettre un déploiement, la première question à poser à l'IT, c'est : « on est sur des licences perpétuelles ou sur du 365 ? »</p>
+    <h3 class="reveal" id="cross-app">Le réglage cross-app que tout le monde rate</h3>
+<p class="reveal">Il n'existe que chez Microsoft : chez Google, chaque fichier reste seul. C'est le cœur du sujet, et c'est un simple interrupteur. Installer les quatre add-ins ne suffit pas : par défaut, sur certains plans, chaque add-in reste dans son coin. Le mode qui permet à Claude de lire dans une app et d'écrire dans une autre s'appelle <strong>« Let Claude work across files »</strong> et se trouve dans les <em>Réglages</em> du panneau latéral, <strong>dans chaque add-in</strong>.</p>
+
+<div class="callout reveal"><b>La règle exacte :</b> sur les plans <strong>Pro et Max</strong>, il est activé par défaut. Sur les plans <strong>Team et Enterprise</strong>, il est <strong>désactivé par défaut</strong>. Et il est <strong>par appareil</strong> : si tu changes de poste, tu le réactives. C'est très exactement pour ça que des équipes concluent « le cross-app ne marche pas chez nous » alors que rien n'a été allumé.</div>
+
+<p class="reveal"><strong>Le prérequis avant l'interrupteur.</strong> Il faut avoir installé les quatre add-ins <em>et</em> ouvert chaque app au moins une fois pour activer l'add-in. Un add-in jamais activé ne se connecte pas aux autres. Une fois le mode allumé, des indicateurs d'apps connectées apparaissent dans le panneau latéral quand d'autres sessions Excel, PowerPoint, Word ou Outlook sont liées : c'est le signal visuel que ça fonctionne.</p>
+
+<p class="reveal"><strong>Côté administrateur.</strong> Sur Team et Enterprise, le propriétaire de l'organisation contrôle la capacité elle-même : <em>Paramètres de l'organisation &gt; Office agents &gt; « Let Claude work across apps »</em>. Si ce réglage global est éteint, l'interrupteur individuel ne servira à rien. Deux niveaux, deux endroits : c'est là que ça coince en entreprise.</p>
+
+<div class="callout warn reveal"><b>La condition qu'on oublie de dire au client :</b> le mode cross-app fonctionne uniquement si tu te connectes <strong>avec ton compte Claude</strong>. Il n'est pas supporté quand l'organisation route l'IA via Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry ou une passerelle LLM interne. Beaucoup de grands comptes sont précisément dans ce cas : les add-ins fonctionnent, le cross-app non.</div>
+
+<p class="reveal"><strong>Le réglage bonus, dans la même fenêtre.</strong> Chaque add-in a un champ <em>Instructions</em> : des consignes persistantes appliquées à toutes tes conversations dans cette app. « Formate les nombres avec séparateur de milliers » dans Excel, « une puce = une ligne » dans PowerPoint, « ton formel » dans Word. Attention : ces instructions sont <strong>cloisonnées par app</strong>. Celles d'Excel ne s'appliquent pas dans Word. C'est un cloisonnement utile : c'est aussi une chose à répéter trois fois en formation.</p>
+
+<div class="callout win reveal"><b>Bonus discret :</b> les Skills que tu as activées dans ton compte Claude s'appliquent aussi dans les add-ins pendant une tâche cross-app. Une Skill « conventions de modélisation » côté Excel et une Skill « template de deck » côté PowerPoint : Claude utilise la bonne dans la bonne app au fil du workflow. C'est comme ça qu'on industrialise le style maison.</div>
+
+<p class="reveal"><strong>Les deux démos, dans l'ordre.</strong> La première montre l'add-in ouvert à côté du fichier : ce qu'il lit, ce qu'il écrit. La seconde enchaîne sur le passage d'une app à l'autre, une fois le mode cross-app allumé. Elles se suivent, regarde-les dans cet ordre.</p>
+
+<div class="vids">
+<a class="vidcard vidcard-first reveal" href="https://screen.studio/share/Ggy8R5xW" target="_blank" rel="noopener">
+  <div class="thumb"><div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+  <div class="meta">
+    <div class="kicker">Démo vidéo · 1/2</div>
+    <div class="vt">L'add-in en conditions réelles</div>
+    <div class="vd">Le panneau Claude ouvert à côté du fichier, ce qu'il lit, ce qu'il écrit.</div>
+    <div class="go">Regarder la démo →</div>
+  </div>
+</a>
+<a class="vidcard reveal" href="https://screen.studio/share/NQ20QdR8" target="_blank" rel="noopener">
+  <div class="thumb"><div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+  <div class="meta">
+    <div class="kicker">Démo vidéo · 2/2</div>
+    <div class="vt">Le passage d'une app à l'autre, sans copier-coller</div>
+    <div class="vd">Une seule demande, le contexte qui suit d'un fichier à l'autre.</div>
+    <div class="go">Regarder la démo →</div>
+  </div>
+</a>
+</div>
+
+    <h2 class="reveal" id="cas"><span class="numtag">4</span>10 cas d'usage, prompt par prompt</h2>
+    <p class="reveal">Ces dix cas viennent des add-ins Microsoft. Les quatre cas Excel se transposent presque tels quels dans Google Sheets. Le reste demande Microsoft : chez Google, les graphiques de Slides sont des images, Docs ne gère ni le suivi de modifications ni les commentaires, et il n'y a pas d'add-in pour la boîte mail.</p>
+<p class="reveal">Les prompts ci-dessous sont volontairement écrits comme on parle. Aucun n'a besoin d'être « bien formulé » : ce qui compte, c'est que le bon fichier soit ouvert et que tu sois précis sur ce que tu veux changer.</p>
+
+<div class="uc reveal">
+  <div class="ucn">CAS 01 · EXCEL</div>
+  <h3>Reprendre un modèle que tu n'as pas construit</h3>
+  <p>La situation classique : tu hérites d'un fichier de 12 onglets, personne ne sait plus d'où sort le chiffre du comité.</p>
+  <div class="prompt">Explique-moi comment le chiffre de la cellule C42 est calculé, en remontant toute la chaîne.</div>
+  <div class="prompt">Quelles hypothèses pilotent la prévision de marge brute ?</div>
+  <p><strong>Ce que tu obtiens :</strong> une explication avec des citations cliquables qui t'amènent sur chaque cellule citée. Tu vérifies au lieu de croire.</p>
+</div>
+
+<div class="uc reveal">
+  <div class="ucn">CAS 02 · EXCEL</div>
+  <h3>Tester un scénario sans casser le fichier</h3>
+  <div class="prompt">Passe le taux d'actualisation à 8 % et mets à jour tous les calculs dépendants.</div>
+  <div class="prompt">Fais varier le taux de croissance de 5 % à 10 % et montre-moi l'impact sur la valeur terminale.</div>
+  <p><strong>Ce que tu obtiens :</strong> les valeurs changent, les relations entre formules restent intactes, les cellules en aval se recalculent. C'est ce point précis qui rend la démo silencieuse en réunion.</p>
+</div>
+
+<div class="uc reveal">
+  <div class="ucn">CAS 03 · EXCEL</div>
+  <h3>Débusquer une erreur qui traîne depuis trois mois</h3>
+  <div class="prompt">Trouve la source de l'erreur #REF! dans l'onglet de synthèse.</div>
+  <div class="prompt">Explique pourquoi la cellule H15 renvoie #DIV/0.</div>
+  <p><strong>Ce que tu obtiens :</strong> la cause racine, pas juste le symptôme, et le correctif proposé.</p>
+</div>
+
+<div class="uc reveal">
+  <div class="ucn">CAS 04 · EXCEL</div>
+  <h3>Remplir un template au lieu de le remplir à la main</h3>
+  <div class="prompt">Remplis ce modèle avec les données de la balance ci-jointe et garde la structure existante.</div>
+  <div class="prompt">Trie ce tableau par CA décroissant, ajoute une mise en forme conditionnelle sur les marges sous 20 %, et crée une liste déroulante de validation sur la colonne Statut.</div>
+  <p><strong>Ce que tu obtiens :</strong> des opérations Excel natives, pas un export à recoller.</p>
+</div>
+
+<div class="uc reveal">
+  <div class="ucn">CAS 05 · EXCEL → POWERPOINT</div>
+  <h3>Envoyer les chiffres dans le deck, sur ton masque</h3>
+  <p>Le cas cross-app par excellence. Les deux fichiers doivent être ouverts et le mode cross-app allumé.</p>
+  <div class="prompt">Prends les chiffres de l'onglet Synthèse du classeur ouvert et construis-moi trois slides dans le deck ouvert, en utilisant la disposition « contenu une colonne » du masque.</div>
+  <p><strong>Ce que tu obtiens :</strong> des slides qui ressemblent aux tiennes. Pas de reformatage, pas de police qui saute.</p>
+</div>
+
+<div class="uc reveal">
+  <div class="ucn">CAS 06 · POWERPOINT</div>
+  <h3>Transformer des puces en visuel éditable</h3>
+  <div class="prompt">Transforme ces puces en schéma de processus.</div>
+  <div class="prompt">Crée un graphique en barres comparant le T1 et le T4 à partir de ce tableau.</div>
+  <p><strong>Ce que tu obtiens :</strong> des graphiques PowerPoint <strong>natifs</strong> et des schémas éditables, pas des images plates que personne ne pourra corriger la veille du comité.</p>
+</div>
+
+<div class="uc reveal">
+  <div class="ucn">CAS 07 · POWERPOINT</div>
+  <h3>Restructurer un deck existant sans tout refaire</h3>
+  <div class="prompt">Simplifie le texte de la slide 3, elle est trop dense.</div>
+  <div class="prompt">Fusionne les slides 5 et 6 en une seule slide de synthèse.</div>
+  <div class="prompt">Réordonne les slides pour commencer par les recommandations, et crée un sommaire qui reflète la nouvelle structure.</div>
+  <p><strong>Ce que tu obtiens :</strong> des retouches chirurgicales, slide par slide, sans régénérer l'ensemble.</p>
+</div>
+
+<div class="uc reveal">
+  <div class="ucn">CAS 08 · WORD</div>
+  <h3>Réécrire en suivi de modifications</h3>
+  <p>Le mode qui rend l'add-in acceptable dans un service juridique : rien n'est modifié en silence.</p>
+  <div class="prompt">Réécris la section 4.2 pour plafonner les dommages à 12 mois d'honoraires, et rends la clause réciproque.</div>
+  <div class="prompt">Resserre cette section et supprime les tournures passives.</div>
+  <p><strong>Ce que tu obtiens :</strong> l'ancien texte en suppression, le nouveau en insertion, dans le volet de révision natif de Word. Tu acceptes ou tu refuses, ligne par ligne.</p>
+</div>
+
+<div class="uc reveal">
+  <div class="ucn">CAS 09 · WORD</div>
+  <h3>Traiter les commentaires et les redlines de la contrepartie</h3>
+  <div class="prompt">Traite mes commentaires ouverts un par un.</div>
+  <div class="prompt">Résume ce que la contrepartie a modifié et signale ce qui mérite d'être rediscuté.</div>
+  <p><strong>Ce que tu obtiens :</strong> pour chaque commentaire, le passage ancré est édité <em>et</em> Claude répond dans le fil en expliquant ce qu'il a fait. Sur les redlines, un classement par gravité au lieu d'une lecture ligne à ligne.</p>
+</div>
+
+<div class="uc reveal">
+  <div class="ucn">CAS 10 · OUTLOOK</div>
+  <h3>Vider la boîte du lundi matin</h3>
+  <div class="prompt">Qu'est-ce qui a besoin de moi ?</div>
+  <div class="prompt">Prépare des réponses pour tout ce que tu peux traiter.</div>
+  <div class="prompt">Sur ce fil : qu'est-ce qui a été décidé, qu'est-ce qui reste ouvert, et qui doit quoi ?</div>
+  <div class="prompt">Prépare-moi pour mon rendez-vous de 14 h.</div>
+  <p><strong>Ce que tu obtiens :</strong> un tri en trois piles avec une ligne de justification par item, des brouillons dans ton style déposés <em>non envoyés</em>, un résumé de fil avec citation par email, et une note d'une page avant ton rendez-vous. Rien ne part sans ton clic.</p>
+</div>
+    <h3 class="reveal" id="combo">Le combo « lundi matin » : une demande, quatre applications</h3>
+<p class="reveal">Quand les quatre add-ins sont installés, le mode cross-app allumé et les fichiers ouverts, tu peux formuler la chose en une seule fois. C'est ce moment qui fait basculer une équipe.</p>
+<div class="prompt reveal">Lis le modèle Excel ouvert : formules et hypothèses comprises. Reporte les chiffres du T4 dans le deck ouvert en respectant le masque de diapositives. Rédige dans le document Word ouvert une note d'une page qui explique les écarts. Puis prépare, sans l'envoyer, le mail au comité avec les trois points à retenir.</div>
+<p class="reveal">Une demande. Quatre applications. Zéro copier-coller. Et si le <a href="#connecteurs">connecteur Microsoft 365</a> est branché, Claude va chercher tout seul le document SharePoint, le fil Outlook ou la conversation Teams dont il a besoin pour travailler.</p>
+
+    <h2 class="reveal" id="connecteurs"><span class="numtag">5</span>L'autre moitié : les connecteurs, quand Claude va chercher le fichier</h2>
+    <p class="reveal">Beaucoup de gens mélangent deux choses différentes, chez Google comme chez Microsoft. Le panneau travaille <strong>dans</strong> le fichier que tu as ouvert. Le connecteur, branché dans Claude, <strong>va chercher</strong> les fichiers, les mails ou l'agenda dont il a besoin. La confusion coûte cher en réunion : mettons-les à plat.</p>
+    <div class="tscroll reveal"><table class="matrix">
+      <thead><tr><th></th><th>Le panneau dans le fichier</th><th>Le connecteur depuis Claude</th></tr></thead>
+      <tbody>
+        <tr><td>Tu pars de…</td><td>Ton fichier déjà ouvert</td><td>Une conversation dans Claude</td></tr>
+        <tr><td>Idéal pour</td><td><span class="star">★</span> Retravailler un fichier existant</td><td>Créer un fichier, ou un travail sur plusieurs fichiers</td></tr>
+        <tr><td>Ce qu'il voit</td><td>Le fichier ouvert, plus les connecteurs activés</td><td>Ce que tu as déjà le droit de voir, pas plus</td></tr>
+        <tr><td>Chez Google</td><td>Docs, Sheets, Slides</td><td>Drive, Gmail, Agenda, et en bêta Docs, Sheets, Slides pour créer des fichiers</td></tr>
+        <tr><td>Chez Microsoft</td><td>Word, Excel, PowerPoint, Outlook</td><td>SharePoint, OneDrive, Outlook, Teams <span class="star">★</span></td></tr>
+        <tr><td>Mise en place</td><td>Installation depuis le Marketplace (Google) ou AppSource (Microsoft)</td><td>À activer dans Claude (sur Team et Enterprise, par le propriétaire du compte)</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="reveal">Chez Google</h3>
+    <p class="reveal">Depuis une conversation, les connecteurs Google Drive, Gmail et Agenda laissent Claude chercher dans tes fichiers, tes mails et ton agenda. Les connecteurs Docs, Sheets et Slides, encore en bêta, lui font créer ou modifier un fichier Google directement depuis la conversation. Sur Team et Enterprise, un propriétaire du compte les active d'abord. Claude n'atteint que ce que tu peux déjà ouvrir dans Google.</p>
+    <h3 class="reveal">Chez Microsoft : le connecteur Microsoft 365</h3>
+    <p class="reveal"><strong>Ce que fait le connecteur.</strong> Il permet à Claude de chercher et d'analyser du contenu à travers SharePoint, OneDrive, Outlook et Teams sur ton compte professionnel. C'est ce qui transforme « je lui donne le doc » en « il va chercher le doc dont il a besoin ». Et il est disponible sur <strong>tous</strong> les plans, y compris le gratuit, ce qui en fait souvent la meilleure première marche avant même de parler d'add-ins.</p>
+    <p class="reveal"><strong>Les conditions.</strong> Avec un compte Microsoft professionnel (rattaché à un tenant Entra), le consentement d'un Administrateur général Entra est nécessaire au niveau du tenant. Sur Team et Enterprise, le propriétaire de l'organisation active d'abord le connecteur dans les paramètres de l'organisation ; les membres se connectent ensuite individuellement. <strong>Nouveau depuis le 2 novembre :</strong> un compte personnel (Outlook.com, Hotmail, Live, MSN) se branche aussi, sans administrateur, sur les offres Gratuit, Pro, Max et Ultra. Il donne accès à Outlook et OneDrive, mais pas à SharePoint ni à Teams.</p>
+    <div class="callout win reveal"><b>Le point de sécurité qui rassure vraiment un dirigeant :</b> le connecteur fonctionne en <strong>permissions déléguées</strong>. Claude agit au nom de chaque utilisateur et ne peut accéder qu'à ce que cette personne a déjà le droit de voir. Il n'ouvre aucune porte nouvelle dans le SharePoint. Et par défaut, c'est <strong>lecture seule</strong>.</div>
+    <p class="reveal"><strong>Les outils d'écriture, en option.</strong> Si l'administrateur les active, ce qui demande un consentement mis à jour, Claude peut aussi rédiger et envoyer des mails, gérer des événements d'agenda, créer et mettre à jour des fichiers. Toujours dans les limites des droits de l'utilisateur. C'est un choix d'organisation, pas un réglage individuel : à traiter comme une décision, pas comme une case à cocher.</p>
+    <h3 class="reveal">Le vrai levier : tes connecteurs et tes skills te suivent</h3>
+    <p class="reveal"><strong>Ce qui change tout.</strong> Connecté avec ton compte Claude, le panneau retrouve les mêmes connecteurs (les outils que tu as branchés à Claude : CRM, Google Drive…) et les mêmes skills (tes méthodes enregistrées) que dans Claude.</p>
+    <p class="reveal"><strong>Exemple.</strong> Tu demandes une revue client trimestrielle en slides. Claude va chercher l'historique du compte dans ton CRM (Salesforce par exemple) et les notes d'appel dans ton Google Drive. Tu enregistres ce format comme une skill : la prochaine fois, n'importe qui dans l'équipe sort la même présentation, dans le même ordre, avec la même rigueur.</p>
+    <p class="reveal">Chez Microsoft, même idée : les skills de ton compte s'appliquent aussi dans les add-ins pendant une tâche cross-app, la bonne dans la bonne app (voir <a href="#cross-app">le réglage cross-app</a>).</p>
+    <div class="callout win reveal"><b>Pourquoi c'est important pour un dirigeant :</b> tu ne gagnes pas seulement du temps sur un fichier. Tu figes <em>ta façon de faire</em> une fois, et elle devient le standard de toute l'équipe.</div>
+
+    <h2 class="reveal" id="cowork"><span class="numtag">6</span>L'étape d'après : programmer les tâches dans Cowork</h2>
+<p class="reveal">Une fois que les tâches du lundi sont formulées proprement, l'étape suivante n'est plus de les <em>lancer</em>, mais de les <em>programmer</em>. C'est le rôle de Claude Cowork, l'espace de travail agentique de Claude, disponible sur les plans payants.</p>
+<p class="reveal">On y décrit une tâche en plusieurs étapes une fois, et on la planifie. <strong>Les tâches programmées tournent dans le cloud</strong> : ton ordinateur n'a pas besoin d'être allumé, ni l'app ouverte. Le lundi matin, le travail est déjà fait quand tu arrives.</p>
+<div class="callout warn reveal"><b>À dire clairement en interne :</b> Cowork et les panneaux dans Google ou Microsoft sont deux produits distincts. Les panneaux travaillent dans le fichier que tu as ouvert, en temps réel, avec toi. Cowork exécute des tâches en plusieurs étapes, y compris programmées, dans son propre espace. On ne « programme » pas un add-in Excel ni le panneau de Google Sheets. Confondre les deux, c'est promettre quelque chose qui n'existe pas.</div>
+    <p class="reveal"><strong>En vidéo :</strong> <a href="https://www.loom.com/share/c44ccf397f0d4e7082aa0ca3f5546884" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">ma démo de Claude Cowork sur de vrais fichiers</a>.</p>
+
+    <h2 class="reveal" id="limites"><span class="numtag">7</span>Les limites à connaître avant de promettre quoi que ce soit en interne</h2>
+<h3 class="reveal">Limite 1 : Claude ne travaille que sur ce qui est ouvert</h3>
+<p class="reveal">C'est <em>la</em> limite structurante des add-ins, et celle qui déçoit le plus quand on ne l'a pas dite. Claude peut lire et écrire uniquement dans les fichiers <strong>actuellement ouverts</strong> dans Excel, PowerPoint ou Word, et dans l'email ou l'événement ouvert dans Outlook. Il ne peut pas créer, ouvrir, fermer ni changer de fichier tout seul. « Va me chercher les 40 fichiers du dossier et compile-les » n'est pas un cas d'usage add-in. L'orchestration de fichiers, c'est le terrain du connecteur ou de Cowork.</p>
+    <p class="reveal">Chez Google, c'est la même règle. Pas le reste de ton Drive, ni tes mails, sauf si tu actives un connecteur. Il ne peut ni partager le fichier, ni donner un accès, ni changer le propriétaire, même si tu le lui demandes. Une exception à connaître : si tu acceptes l'autorisation des graphiques Google natifs, Claude peut aussi ouvrir et modifier tes autres feuilles de calcul.</p>
+<p class="reveal">Corollaire pratique : Claude traite les fichiers ouverts <strong>en séquence</strong>. Si les modifications n'apparaissent pas dans l'autre app, il faut souvent simplement attendre la fin de l'action en cours, puis lui demander de relire le fichier.</p>
+
+<h3 class="reveal">Limite 2 : l'injection de prompt est un vrai risque, pas une clause de style</h3>
+<p class="reveal">Un fichier venu de l'extérieur (template téléchargé, classeur fournisseur, contrat de la contrepartie, pièce jointe d'un inconnu) peut contenir des <strong>instructions cachées</strong> destinées à Claude et pas à toi. Dans du texte, un commentaire, un en-tête, une signature. Les tests d'Anthropic ont identifié des scénarios où l'add-in peut être manipulé pour extraire des informations sensibles, modifier des données critiques ou effectuer des actions destructrices s'il agit sans vérification.</p>
+<p class="reveal">Le garde-fou existe : quand Claude propose une opération risquée, il demande une confirmation. Mais un garde-fou ne vaut que si quelqu'un lit la confirmation. La règle à poser en interne : <strong>on n'utilise les add-ins que sur des fichiers de confiance</strong>, et on part d'une copie propre avant de laisser Claude modifier largement.</p>
+    <div class="callout warn reveal"><b>Données sensibles, côté Google :</b> Anthropic indique ne pas entraîner ses modèles sur ces contenus. En revanche, l'extension n'est pas prévue pour des données de santé, et un fichier reçu de l'extérieur peut contenir des consignes cachées : relis ce que Claude propose avant de valider, surtout sur ces fichiers-là.</div>
+
+<h3 class="reveal">Limite 3 : la gouvernance n'est pas au niveau du reste</h3>
+<p class="reveal">C'est la limite qui bloque en comité de direction, et il vaut mieux l'annoncer soi-même que se la faire opposer. À ce jour, pour les add-ins Microsoft 365 :</p>
+<ul class="reveal">
+  <li>Les entrées et sorties sont supprimées côté Anthropic sous <strong>30 jours</strong>, avec quelques exceptions documentées.</li>
+  <li>Les add-ins <strong>n'héritent pas</strong> des réglages de rétention personnalisés que ton organisation a pu définir.</li>
+  <li>L'activité <strong>n'apparaît pas</strong> dans les journaux d'audit Enterprise, l'API de conformité ni les exports de données. <em>Exception :</em> les organisations Enterprise peuvent router la télémétrie d'audit de Claude for Outlook vers leur propre collecteur OpenTelemetry, donc vers leur SIEM.</li>
+  <li>L'historique de conversation est stocké <strong>localement dans le navigateur</strong>, pas sur les serveurs d'Anthropic : il n'est pas synchronisé entre appareils, et il s'efface depuis les Réglages.</li>
+</ul>
+    <p class="reveal">Côté Google, les conversations restent elles aussi dans ton navigateur, fichier par fichier, et ne suivent pas d'un appareil à l'autre. Les modifications, elles, sont tracées sous ton nom dans l'historique des versions.</p>
+<p class="reveal">Traduction pour un dirigeant : c'est parfaitement utilisable, mais ce n'est pas encore un outil que la conformité peut tracer comme le reste du SI. À dire au début du projet, pas à la fin.</p>
+
+<div class="callout reveal"><b>Le reste des angles morts côté Microsoft, en vrac :</b> pas de macros ni de VBA et pas de tables de données dans Excel · pas de <code>.doc</code> legacy dans Word (enregistrer en <code>.docx</code>) · pas de PDF lus en pièce jointe dans Outlook · pas d'Exchange on-premise · pas d'iPad ni d'Android · pas de licences perpétuelles 2016/2019 · le mode cross-app indisponible via Bedrock, Vertex AI, Azure AI Foundry ou une passerelle LLM · et la liste de modèles disponibles dans les add-ins est un sous-ensemble de celle de Claude.ai.</div>
+
+    <h2 class="reveal" id="deploiement"><span class="numtag">8</span>Le déployer dans ton équipe</h2>
+    <p class="reveal">Séparer ce que tu pilotes toi-même de ce qui doit passer par l'IT évite 90 % des allers-retours.</p>
+    <p class="reveal"><strong>Ce que tu pilotes.</strong> Choisir 3 tâches récurrentes qui coûtent du temps (le reporting mensuel, le compte rendu client, la présentation commerciale). Définir à quoi ressemble « un bon livrable » pour chacune. Décider qui laisse Claude modifier sans demander (le mode « Accept all edits » chez Google).</p>
+    <p class="reveal"><strong>Ce qui se délègue.</strong> L'installation pour toute l'entreprise, le branchement des connecteurs (CRM, Drive ou SharePoint), la transformation de tes 3 formats en skills partagées, et la formation de l'équipe à bien formuler ses demandes.</p>
+    <h3 class="reveal">La checklist côté Google</h3>
+    <div class="tscroll reveal"><table class="matrix">
+      <thead><tr><th>Étape</th><th>Qui</th><th>Où</th></tr></thead>
+      <tbody>
+        <tr><td>Vérifier l'offre Claude (payante)</td><td>Toi</td><td>Réglages du compte</td></tr>
+        <tr><td>Autoriser Claude dans le Marketplace, ou l'installer pour tous</td><td>Admin Google Workspace</td><td>Console d'administration Google <span class="star">★</span></td></tr>
+        <tr><td>Installer, puis ouvrir le panneau une première fois</td><td>Toi</td><td>Extensions → Claude</td></tr>
+        <tr><td>Activer les connecteurs Google</td><td>Propriétaire du compte Claude, puis toi</td><td>Paramètres de Claude, Connecteurs</td></tr>
+        <tr><td>Choisir qui passe en « Accept all edits »</td><td>Toi</td><td>Sélecteur de mode du panneau</td></tr>
+        <tr><td>Poser la règle « fichiers de confiance uniquement »</td><td>Toi</td><td>Note interne d'une page</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="reveal">La checklist côté Microsoft</h3>
+
+    <div class="tscroll reveal"><table class="matrix">
+  <thead><tr><th>Étape</th><th>Qui</th><th>Où</th></tr></thead>
+  <tbody>
+    <tr><td>Vérifier le plan Claude (payant) et l'abonnement Microsoft 365</td><td>Toi</td><td>Réglages du compte</td></tr>
+    <tr><td>Vérifier qu'on n'est pas sur des licences Office perpétuelles 2016/2019</td><td>IT</td><td>Parc logiciel</td></tr>
+    <tr><td>Installer les 4 add-ins et les activer une fois chacun</td><td>Toi</td><td>Microsoft AppSource</td></tr>
+    <tr><td>Déploiement à l'échelle de l'organisation</td><td>IT</td><td>Microsoft 365 Admin Center <span class="star">★</span></td></tr>
+    <tr><td>Consentement Microsoft Graph pour Outlook</td><td>IT (Admin général)</td><td>Lien de consentement tenant</td></tr>
+    <tr><td>Activer « Let Claude work across apps » au niveau organisation</td><td>Propriétaire org.</td><td>Paramètres org. &gt; Office agents</td></tr>
+    <tr><td>Activer « Let Claude work across files » dans chaque add-in</td><td>Toi, sur chaque poste</td><td>Réglages du panneau latéral <span class="star">★</span></td></tr>
+    <tr><td>Renseigner les Instructions persistantes par app</td><td>Toi</td><td>Réglages de chaque add-in</td></tr>
+    <tr><td>Brancher le connecteur Microsoft 365</td><td>IT + toi</td><td>Consentement Entra, puis Connecteurs</td></tr>
+    <tr><td>Décider si les outils d'écriture du connecteur sont activés</td><td>Direction + IT</td><td>Décision, pas case à cocher</td></tr>
+    <tr><td>Poser la règle « fichiers de confiance uniquement »</td><td>Toi</td><td>Note interne d'une page</td></tr>
+  </tbody>
+</table></div>
+    <div class="callout win reveal"><b>Lecture rapide :</b> installe le panneau (une fois chez Google, les quatre add-ins chez Microsoft), ouvre chaque app une fois, allume « Let Claude work across files » partout côté Microsoft, branche tes connecteurs, et commence par un seul travail récurrent, celui du lundi. Le vrai gain vient après : quand tes formats maison deviennent des skills et que toute l'équipe produit le même niveau de qualité, dans les outils qu'elle utilise déjà.</div>
+    <p class="reveal">Copier-coller entre deux onglets, ce n'est pas utiliser l'IA. C'est faire le coursier entre deux logiciels. Pendant que tout le monde attend le prochain agent autonome, la vraie marge est là : dans les outils déjà ouverts sur ton écran.</p>
+
+    <!-- lien service noesisai.fr -->
+    <div class="callout reveal"><b>Envie d'aller plus loin ?</b> On forme les dirigeants et leurs équipes à Claude, ChatGPT et Gemini, directement sur leurs propres cas. <a href="/formation-ia" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Découvrir la formation IA NoesisAI</a>.</div>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/suite-bureautique-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">La suite bureautique de Claude : le guide PME, et ce qu'elle remplace vraiment</a></li>
+    <li><a href="/ressources/claude-excel-powerpoint" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Claude dans Excel et PowerPoint : ce qu'il fait vraiment</a></li>
+    <li><a href="/ressources/claude-vs-cowork" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Claude vs Claude Cowork : le chatbot et l'agent, enfin clairs</a></li>
+    <li><a href="/ressources/claude-meetings" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Claude Meetings : le guide pour l'activer et t'en servir en réunion</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>
