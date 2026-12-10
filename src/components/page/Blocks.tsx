@@ -300,49 +300,7 @@ function placeAvis(i: number, n: number) {
   return ["md:col-span-2", md, xl].filter(Boolean).join(" ");
 }
 
-/** Aperçu de la vraie fiche Sortlist (captures) : tout le bloc mène aux avis publics. */
-function ApercuSortlist() {
-  const a = TESTIMONIALS.apercu;
-  return (
-    <Reveal className="mx-auto mt-12 max-w-[26rem] md:max-w-4xl">
-      <a
-        href={a.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group block overflow-hidden rounded-3xl border border-black/5 bg-white shadow-[0_24px_60px_-32px_rgba(30,20,60,0.35)]"
-      >
-        <span className="flex items-center gap-3 border-b border-black/5 px-5 py-3">
-          <span className="flex gap-1.5" aria-hidden>
-            <span className="h-2.5 w-2.5 rounded-full bg-black/10" />
-            <span className="h-2.5 w-2.5 rounded-full bg-black/10" />
-            <span className="h-2.5 w-2.5 rounded-full bg-black/10" />
-          </span>
-          <span className="truncate text-xs text-slate-500">{a.adresse}</span>
-        </span>
-        <span className="relative block px-3 pt-3 md:px-2 md:pt-1">
-          <picture>
-            <source media="(min-width: 768px)" srcSet={a.image} />
-            <img
-              src={a.imageMobile}
-              alt={a.alt}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[800/1290] w-full object-cover object-top md:aspect-[1568/900]"
-            />
-          </picture>
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white to-white/0 md:h-12" aria-hidden />
-        </span>
-        <span className="relative flex justify-center px-5 pb-6 pt-1">
-          <span className="rounded-full bg-[#0b0b0f] px-5 py-2.5 font-display text-sm font-semibold text-white transition-colors group-hover:bg-brand-600">
-            {a.lien} ↗
-          </span>
-        </span>
-      </a>
-    </Reveal>
-  );
-}
-
-/** Témoignages clients (version claire) : note, distinctions, aperçu de la fiche Sortlist et avis. */
+/** Témoignages clients (version claire) : note, distinctions et avis. */
 export function TestimonialsSection({ headingAs }: { headingAs?: "h1" | "h2" } = {}) {
   const t = TESTIMONIALS;
   return (
@@ -386,8 +344,6 @@ export function TestimonialsSection({ headingAs }: { headingAs?: "h1" | "h2" } =
           </div>
         )}
       </Reveal>
-
-      <ApercuSortlist />
 
       {/* 2 avis par rangée, puis 3 sur grand écran ; une dernière rangée incomplète est centrée. */}
       <div className="mt-12 grid gap-4 md:grid-cols-4 xl:grid-cols-6">

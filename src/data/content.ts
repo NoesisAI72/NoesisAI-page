@@ -243,15 +243,6 @@ export const TESTIMONIALS = {
   /** Note moyenne affichée avec les étoiles. */
   /** Note publique vérifiable : la fiche Sortlist (4,92/5, 6 avis au 10/12/2026). À remplacer par la note Google dès qu'elle existe. */
   rating: { value: 4.9, outOf: 5, label: "6 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
-  /** Aperçu de la vraie fiche : captures des derniers avis (10/12/2026), en affichage large et en affichage étroit de Sortlist. */
-  apercu: {
-    adresse: "sortlist.fr/agency/noesisai",
-    lien: "Voir les 6 avis sur Sortlist",
-    url: "https://www.sortlist.fr/agency/noesisai#reviews",
-    image: "/avis/sortlist-avis.webp",
-    imageMobile: "/avis/sortlist-avis-mobile.webp",
-    alt: "Capture de la fiche Sortlist de NoesisAI : avis de Sylvain Isambourg, président chez Bunkergame, noté 5/5 le 8 décembre 2026. « Rapidité, efficacité… ils ont répondu toujours très rapidement »",
-  },
   /** Badges à lauriers (texte libre ; la partie `strong` est en gras). */
   badges: [
     { text: "Plus de 40 projets", strong: "IA livrés" },
