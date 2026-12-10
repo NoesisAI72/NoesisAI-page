@@ -335,6 +335,34 @@ body.gate-on .gate-card{transform:none}
       <span class="av">US</span>
       <span>Par <b>Ugo Sartini</b></span>
     </div>
+    <!-- newsletter:debut -->
+    <script>try{if(localStorage.getItem('noesis_newsletter_ok')==='1')document.documentElement.classList.add('nl-ok')}catch(e){}</script>
+    <section class="nl" aria-labelledby="nl-titre">
+      <form id="nl-form" novalidate>
+        <p class="nl-titre" id="nl-titre">Reçois les prochaines ressources par mail</p>
+        <p class="nl-phrase">Les nouvelles ressources et un cas concret d'IA en entreprise, 1 à 2 mails par mois.</p>
+        <div class="nl-ligne">
+          <div class="nl-champ">
+            <label for="nl-prenom">Prénom (facultatif)</label>
+            <input id="nl-prenom" name="firstName" type="text" autocomplete="given-name" maxlength="100">
+          </div>
+          <div class="nl-champ">
+            <label for="nl-email">Email</label>
+            <input id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <label class="nl-case" for="nl-accord">
+            <input id="nl-accord" name="consent" type="checkbox" required>
+            <span id="nl-accord-texte">J'accepte de recevoir la newsletter de NoesisAI (1 à 2 mails par mois). Je peux me désinscrire à tout moment.</span>
+          </label>
+          <button class="nl-envoi" type="submit">Je m'inscris</button>
+        </div>
+        <input class="nl-piege" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="nl-mention">Ton email sert uniquement à t'envoyer la newsletter. <a href="/confidentialite">Confidentialité</a></p>
+      </form>
+      <p class="nl-message" id="nl-message" role="status" aria-live="polite"></p>
+    </section>
+    <script defer src="/ressources/newsletter.js"></script>
+    <!-- newsletter:fin -->
   </div>
 </header>
 
@@ -579,6 +607,12 @@ body.gate-on .gate-card{transform:none}
       <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
     </div>
     <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <!-- newsletter-case:debut -->
+    <label class="gate-news" for="gate-newsletter">
+      <input id="gate-newsletter" name="newsletter" type="checkbox">
+      <span>Je veux aussi recevoir la newsletter NoesisAI (1 à 2 mails par mois, désinscription en un clic).</span>
+    </label>
+    <!-- newsletter-case:fin -->
     <button class="gate-submit" type="submit">Débloquer la suite →</button>
     <div class="gate-err" id="gate-err" role="alert"></div>
     <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
@@ -653,9 +687,16 @@ body.gate-on .gate-card{transform:none}
       ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
       source:'LinkedIn'
     };
+    /* newsletter:debut */
+    payload.newsletter=!!(form.newsletter&&form.newsletter.checked);
+    if(payload.newsletter){
+      payload.consentText=form.querySelector('.gate-news span').textContent.trim();
+      payload.page=location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop();
+    }
+    /* newsletter:fin */
     fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
-      .then(function(){ unlock(true); })
+      .then(function(){ /* newsletter:debut */ if(payload.newsletter){ try{localStorage.setItem('noesis_newsletter_ok','1');}catch(e){} } /* newsletter:fin */ unlock(true); })
       .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
   });
 })();

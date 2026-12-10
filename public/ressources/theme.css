@@ -149,6 +149,58 @@ html body #lead-gate{background:linear-gradient(to bottom,rgba(255,255,255,0) 0%
 html body .gate-card{background:#fff;box-shadow:0 -10px 50px -24px rgba(17,24,39,.22),0 30px 60px -30px rgba(17,24,39,.3)}
 html body .gate-lock{background:#f5f3ff;border:1px solid #ddd6fe;box-shadow:none}
 html body .gate-field input:focus{border-color:var(--accent-a);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+/* carte toujours posée en bas, mais défilable quand l'écran est trop court pour elle */
+html body #lead-gate{align-items:flex-start;overflow-y:auto;overscroll-behavior:contain}
+html body .gate-card{margin-top:auto}
+
+/* ---------- newsletter : bloc sous l'auteur + case du formulaire ----------
+   HTML posé par scripts/bloc_newsletter.py. « nl-ok » = visiteur déjà inscrit. */
+html body .nl{margin-top:26px;padding:18px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+html.nl-ok body .nl,html.nl-ok body .gate-news,html body .nl [hidden],html body .gate-news[hidden]{display:none}
+html body .nl-titre{font-family:'Poppins','Inter',sans-serif;font-weight:600;font-size:17px;line-height:1.3;letter-spacing:-0.02em;color:var(--ink);text-wrap:balance}
+html body .nl-phrase{margin-top:3px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+html body .nl-ligne{display:grid;grid-template:"prenom email envoi" "accord accord accord" / minmax(0,1fr) minmax(0,1.6fr) auto;gap:10px;align-items:end;margin-top:12px}
+html body .nl-champ label{display:block;margin-bottom:4px;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--ink-2)}
+html body .nl-champ input{
+  width:100%;height:44px;padding:0 13px;background:#fff;border:1px solid rgba(11,11,15,.22);border-radius:11px;
+  font:inherit;font-size:16px;color:var(--ink)
+}
+html body .nl-champ input[aria-invalid="true"]{border-color:var(--rose)}
+html body .nl-envoi{
+  grid-area:envoi;height:44px;padding:0 20px;background:#0b0b0f;color:#fff;border:0;border-radius:11px;cursor:pointer;
+  font-family:'Poppins','Inter',sans-serif;font-weight:600;font-size:15px;white-space:nowrap
+}
+html body .nl-envoi:hover{background:#000}
+html body .nl-envoi:disabled{opacity:.6;cursor:default}
+html body .nl-piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+html body .nl-case,html body .gate-news{display:flex;align-items:flex-start;gap:10px;cursor:pointer;color:var(--ink-2);text-align:left}
+html body .nl-case{grid-area:accord;padding:4px 0;font-size:13.5px;line-height:1.5}
+html body .gate-news{margin:2px 0 8px;padding:4px 0;font-size:13px;line-height:1.45}
+html body .nl-case input,html body .gate-news input{flex:0 0 auto;width:22px;height:22px;margin:0;accent-color:var(--accent-a);cursor:pointer}
+html body .nl-mention{margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+html body .nl-mention a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+html body .nl-message:empty{display:none}
+html body .nl-erreur{margin-top:8px;font-size:14px;font-weight:500;color:#be123c}
+html body .nl-succes{font-size:15.5px;font-weight:600;color:var(--green)}
+html body .nl input:focus-visible,html body .nl-envoi:focus-visible,html body .nl-mention a:focus-visible,html body .gate-news input:focus-visible{
+  outline:2px solid var(--accent-a);outline-offset:2px
+}
+@media(max-width:620px){
+  html body .nl{margin-top:22px;padding:14px 16px 12px}
+  html body .nl-titre{font-size:16px}
+  html body .nl-phrase{font-size:14px;line-height:1.45}
+  /* la case passe au-dessus du bouton : on la coche avant d'envoyer */
+  html body .nl-ligne{grid-template:"prenom" "email" "accord" "envoi" / minmax(0,1fr);gap:8px;margin-top:10px}
+  html body .nl-champ label{margin-bottom:2px}
+  html body .nl-envoi{width:100%}
+  html body .nl-case{font-size:13px;line-height:1.45}
+  html body .nl-mention{margin-top:8px;font-size:12px}
+}
+@media(max-height:700px){
+  html body .gate-news{margin:0 0 4px;padding:2px 0;font-size:12.5px;line-height:1.4}
+  html body .gate-news ~ .gate-err{min-height:0;margin-top:6px}
+  html body .gate-news ~ .gate-note{margin-top:6px}
+}
 
 /* ---------- page d'accueil des ressources (/ressources) ---------- */
 html body .hero::before{display:none}

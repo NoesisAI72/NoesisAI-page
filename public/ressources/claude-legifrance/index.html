@@ -302,6 +302,34 @@ footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:cent
       <span class="av">US</span>
       <span>Par <b>Ugo Sartini</b></span>
     </div>
+    <!-- newsletter:debut -->
+    <script>try{if(localStorage.getItem('noesis_newsletter_ok')==='1')document.documentElement.classList.add('nl-ok')}catch(e){}</script>
+    <section class="nl" aria-labelledby="nl-titre">
+      <form id="nl-form" novalidate>
+        <p class="nl-titre" id="nl-titre">Reçois les prochaines ressources par mail</p>
+        <p class="nl-phrase">Les nouvelles ressources et un cas concret d'IA en entreprise, 1 à 2 mails par mois.</p>
+        <div class="nl-ligne">
+          <div class="nl-champ">
+            <label for="nl-prenom">Prénom (facultatif)</label>
+            <input id="nl-prenom" name="firstName" type="text" autocomplete="given-name" maxlength="100">
+          </div>
+          <div class="nl-champ">
+            <label for="nl-email">Email</label>
+            <input id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <label class="nl-case" for="nl-accord">
+            <input id="nl-accord" name="consent" type="checkbox" required>
+            <span id="nl-accord-texte">J'accepte de recevoir la newsletter de NoesisAI (1 à 2 mails par mois). Je peux me désinscrire à tout moment.</span>
+          </label>
+          <button class="nl-envoi" type="submit">Je m'inscris</button>
+        </div>
+        <input class="nl-piege" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="nl-mention">Ton email sert uniquement à t'envoyer la newsletter. <a href="/confidentialite">Confidentialité</a></p>
+      </form>
+      <p class="nl-message" id="nl-message" role="status" aria-live="polite"></p>
+    </section>
+    <script defer src="/ressources/newsletter.js"></script>
+    <!-- newsletter:fin -->
   </div>
 </header>
 
