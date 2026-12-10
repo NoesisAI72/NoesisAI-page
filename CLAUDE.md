@@ -25,8 +25,23 @@ Ne pas y toucher.
   - titre de page au format `<Titre> - NoesisAI` ;
   - ne rien ajouter **dans** `main.resource` qui changerait sa hauteur sans raison ;
   - changer un titre change le libellé des nouveaux prospects dans Notion : le signaler.
+- **Newsletter (Brevo)** : deux points d'entrée, posés par `scripts/bloc_newsletter.py` entre des
+  marqueurs `newsletter` (ne rien y écrire à la main). Style dans `theme.css`.
+  - Bloc sous `.byline`, dans `header.head` : `public/ressources/newsletter.js` envoie à
+    `/api/newsletter`, qui inscrit dans la liste Brevo puis garde la preuve dans la base Notion
+    (« Ressource » finit par « (newsletter) » : ces personnes n'ont pas demandé à être recontactées).
+  - Case du formulaire lead, envoyée à `/api/lead` : Notion d'abord, Brevo ensuite. Un échec Brevo
+    n'empêche jamais de débloquer la ressource.
+  - Règles CNIL : case décochée par défaut, jamais obligatoire pour lire la ressource, texte qui ne parle
+    que de la newsletter. Preuve (date et heure, texte exact, page, email) dans le corps de la fiche
+    Notion, plus les colonnes « Newsletter » et « Newsletter le » si elles existent.
+  - Visiteur inscrit : localStorage `noesis_newsletter_ok` = `'1'`, le bloc et la case sont masqués.
+  - Code commun dans `api/_newsletter.js` (le `_` évite d'en faire une route). Variables Vercel :
+    `BREVO_API_KEY` et `BREVO_LIST_ID` (liste « Newsletter opt-in », jamais les listes importées 4 et 5).
+  - Brevo peut bloquer les adresses IP inconnues (Paramètres, Sécurité, IP autorisées), et celles de
+    Vercel changent : une erreur 401 « unrecognised IP address » dans les logs vient de là.
 - **Versions `-instagram`** (tunnel Skool des DM Instagram) : `noindex`, hors sitemap, pas de
-  bloc « À lire aussi ». Ne pas les rediriger.
+  bloc « À lire aussi », pas de newsletter. Ne pas les rediriger.
 
 ## Publier une nouvelle ressource
 
@@ -38,7 +53,8 @@ Ne pas y toucher.
 4. Lancer `uv run --with pillow python3 scripts/seo_ressources.py` : il sort les images intégrées en
    base64 dans `public/ressources/img/` (avec leurs dimensions, pour que la hauteur de `main.resource`
    ne bouge pas), crée l'image d'aperçu `public/ressources/og/<slug>.jpg`, écrit les balises d'aperçu et
-   les données structurées entre `<!-- seo:debut -->` et `<!-- seo:fin -->`, et régénère `public/llms.txt`.
+   les données structurées entre `<!-- seo:debut -->` et `<!-- seo:fin -->`, pose le bloc newsletter et
+   la case du formulaire (`scripts/bloc_newsletter.py`), et régénère `public/llms.txt`.
    Ne rien écrire à la main entre ces deux marqueurs : le script les réécrit.
    Les dates de publication et de mise à jour viennent de git : un commit purement technique qui
    touche beaucoup de ressources commence par « SEO : » pour qu'elles ne soient pas datées du jour.

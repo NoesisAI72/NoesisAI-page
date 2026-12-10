@@ -13,10 +13,12 @@
   4. régénère public/llms.txt (sommaire du site pour les assistants IA) ;
   5. blog (content/blog/*.md publiés) : image d'aperçu public/og/blog/<slug>.jpg et entrées du
      plan du site entre <!-- blog:debut --> et <!-- blog:fin --> dans public/sitemap.xml ;
-  6. pose la balise Google Tag Manager juste après <head> (scripts/balise_gtm.py).
+  6. pose la balise Google Tag Manager juste après <head> (scripts/balise_gtm.py) ;
+  7. pose l'inscription à la newsletter : bloc sous l'auteur et case du formulaire
+     (scripts/bloc_newsletter.py).
 
-Ne touche ni au <title> (il sert d'étiquette aux prospects dans Notion), ni au texte, ni au
-script du formulaire.
+Ne touche ni au <title> (il sert d'étiquette aux prospects dans Notion), ni au texte. Dans le
+script du formulaire, seules les lignes entre les marqueurs « newsletter » sont réécrites.
 """
 from __future__ import annotations
 
@@ -33,6 +35,7 @@ from datetime import date
 from pathlib import Path
 
 from balise_gtm import poser_gtm  # balise Google Tag Manager après <head>
+from bloc_newsletter import poser_newsletter  # bloc newsletter et case du formulaire
 
 RACINE = Path(__file__).resolve().parent.parent
 RESS = RACINE / "public" / "ressources"
@@ -512,6 +515,8 @@ def main(argv: list) -> None:
                      clair=True)
         h = bloc_head(h, slug, url, titre, description, noindex, hub)
         h = poser_gtm(h)
+        if not hub:
+            h = poser_newsletter(h, slug)
         f.write_text(h, encoding="utf-8")
         apres += len(h.encode())
         pages.append({"slug": slug, "titre": titre, "description": description, "url": url, "noindex": noindex, "hub": hub})
