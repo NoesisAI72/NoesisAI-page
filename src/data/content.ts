@@ -241,8 +241,17 @@ export const LEAD_MAGNET = {
 export const TESTIMONIALS = {
   badge: "Avis clients",
   /** Note moyenne affichée avec les étoiles. */
-  /** Note publique vérifiable : la fiche Sortlist (4,91/5, 5 avis au 08/12/2026). À remplacer par la note Google dès qu'elle existe. */
-  rating: { value: 4.9, outOf: 5, label: "5 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
+  /** Note publique vérifiable : la fiche Sortlist (4,92/5, 6 avis au 10/12/2026). À remplacer par la note Google dès qu'elle existe. */
+  rating: { value: 4.9, outOf: 5, label: "6 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
+  /** Aperçu de la vraie fiche : captures des derniers avis (10/12/2026), en affichage large et en affichage étroit de Sortlist. */
+  apercu: {
+    adresse: "sortlist.fr/agency/noesisai",
+    lien: "Voir les 6 avis sur Sortlist",
+    url: "https://www.sortlist.fr/agency/noesisai#reviews",
+    image: "/avis/sortlist-avis.webp",
+    imageMobile: "/avis/sortlist-avis-mobile.webp",
+    alt: "Capture de la fiche Sortlist de NoesisAI : avis de Sylvain Isambourg, président chez Bunkergame, noté 5/5 le 8 décembre 2026. « Rapidité, efficacité… ils ont répondu toujours très rapidement »",
+  },
   /** Badges à lauriers (texte libre ; la partie `strong` est en gras). */
   badges: [
     { text: "Plus de 40 projets", strong: "IA livrés" },
@@ -310,6 +319,15 @@ export const TESTIMONIALS = {
       logo: "/logos/clients/odas-conseil-w.png",
       cas: "odas-conseil",
       note: 4.5,
+      source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
+    },
+    {
+      // Avis public, texte repris mot pour mot de Sortlist (08/12/2026) : ce que le client a le plus apprécié (objectif : un service téléphonique IA pour le service client).
+      quote: "Rapidité, efficacité… ils ont répondu toujours très rapidement.",
+      author: "Sylvain Isambourg, président",
+      company: "Bunker Game",
+      logo: "/logos/clients/bunker-game-w.png",
+      cas: "bunker-game",
       source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
     },
   ] as { quote: string; author: string; company: string; logo?: string; cas?: string; note?: number; source?: { label: string; url: string } }[],
