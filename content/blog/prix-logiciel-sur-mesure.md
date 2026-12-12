@@ -2,7 +2,7 @@
 titre: "Combien coûte un logiciel sur mesure pour une PME ?"
 description: "De 2 500 à 10 000 € chez NoesisAI, contre 15 000 € et plus en agence : ce qui fait le prix d'un logiciel sur mesure, et un simulateur pour estimer le vôtre."
 date: 2026-11-14
-maj: 2026-12-04
+maj: 2026-12-12
 categorie: logiciel-metier
 mot_cle: "logiciel sur mesure prix"
 brouillon: false
@@ -11,6 +11,8 @@ faq:
     r: "Avec le simulateur de cet article : nombre d'utilisateurs, rôles, étapes couvertes, connexions à vos outils, IA et reprise des données donnent une fourchette immédiate, comparée aux grilles des agences. Le devis précis se fait après un premier échange offert."
   - q: "Quel est le prix d'un logiciel sur mesure ?"
     r: "Chez NoesisAI, de 2 500 € à environ 10 000 € pour une PME, selon le nombre d'utilisateurs et les fonctionnalités. Les agences de développement classiques annoncent plutôt 15 000 à 50 000 € pour une première version, et jusqu'à 150 000 € pour une application complète."
+  - q: "Combien coûte un CRM ou un ERP sur mesure ?"
+    r: "Avec notre simulateur, un CRM sur mesure pour une équipe commerciale de 8 personnes revient à environ 7 000 à 9 000 € HT, un ERP qui couvre devis, planning, stocks et factures à environ 9 500 à 10 000 € HT pour une première version. Un outil de devis et de planning pour une petite équipe démarre autour de 4 000 €."
   - q: "Faut-il payer un abonnement après la mise en ligne ?"
     r: "Il reste l'hébergement et, si l'outil contient de l'IA, sa consommation : en général quelques dizaines d'euros par mois pour une PME. Les évolutions que vous demandez sont chiffrées à part. Il n'y a pas de licence à payer par utilisateur."
   - q: "Logiciel sur mesure ou logiciel du marché : que choisir ?"
@@ -31,6 +33,19 @@ Chez NoesisAI, un logiciel sur mesure pour une PME coûte de **2 500 € à en
 | Un logiciel métier qui couvre plusieurs étapes et plusieurs services, avec des droits par rôle | jusqu'à 10 000 € environ | 15 000 à 50 000 € |
 
 Les chiffres des agences viennent des grilles que des sociétés de développement françaises affichent sur leur site (relevé de novembre 2026). Pour une application complète reliée à de nombreux logiciels, ces grilles montent jusqu'à 150 000 €. Ces agences facturent en général de 500 à 700 € HT la journée de développement : un projet de deux mois à une personne coûte donc de 20 000 à 28 000 €.
+
+## Prix par type d'outil : CRM, ERP, devis, application
+
+Voici ce que donne notre simulateur pour les outils qu'on nous demande le plus. Ce sont des configurations types : la vôtre peut être plus simple ou plus complète.
+
+| Outil | Configuration type | Chez NoesisAI | Grilles publiées par des agences |
+|---|---|---|---|
+| Outil de devis et de planning | 3 personnes, devis et planning, agenda connecté, reprise de vos fichiers Excel | 4 000 à 5 000 € | 7 000 à 15 000 € |
+| Application terrain (chantiers, interventions) | 10 personnes, bureau et terrain, planning et interventions, comptes rendus préparés par l'IA | 5 500 à 7 000 € | 15 000 à 30 000 € |
+| [CRM sur mesure](/crm-sur-mesure) | 8 commerciaux et assistants, demandes, devis et tableau de bord, mails et agenda connectés, relances par l'IA | 7 000 à 9 000 € | 30 000 à 50 000 € |
+| [ERP sur mesure](/erp-sur-mesure) | 15 personnes, 4 rôles, devis, planning, stocks, factures et pilotage, comptabilité connectée | 9 500 à 10 000 € pour une première version, puis module par module | 30 000 à 50 000 € |
+
+Les montants sont hors taxes. Pour un outil qui ne ressemble à aucune de ces lignes, le [simulateur](#simulateur) donne votre fourchette en six questions.
 
 ## Ce qui fait varier le prix
 

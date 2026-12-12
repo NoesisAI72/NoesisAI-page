@@ -124,6 +124,8 @@ Avant de comparer les modèles, posez-vous trois questions.
 
 Ensuite, trois règles simples : partez de l'écosystème où travaille votre équipe (Google ou Microsoft), prenez une offre équipe plutôt que des comptes individuels, et formez vos collaborateurs sur leurs propres cas. C'est l'objet de notre [formation IA pour les entreprises](/formation-ia).
 
+<!-- encart:logiciel -->
+
 ## Notre avis
 
 Ne choisissez pas sur le classement du mois : Claude Fable 5.2, sorti le 9 novembre, mène aujourd'hui celui d'Artificial Analysis, Gemini 4 Carbon, ouvert le 10, mène celui des votes, et d'autres suivront. Pour une PME, le gain vient de l'usage, pas du score. Notre recommandation en novembre 2026 : l'assistant de votre suite bureautique (Gemini ou Copilot) pour le quotidien, un abonnement Claude pour l'écrit long et l'analyse, et Mistral quand des données doivent rester en Europe. Une offre équipe, des règles claires sur les données et une équipe formée font plus gagner de temps que le choix du modèle.

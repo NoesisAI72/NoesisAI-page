@@ -141,6 +141,16 @@ function OffreSurMesure({ o }: { o: OffreDetail }) {
                 </li>
               ))}
             </ul>
+            <p className="mt-5 text-[15px] leading-relaxed text-slate-600">
+              Le détail, outil par outil :{" "}
+              <a
+                href="/blog/prix-logiciel-sur-mesure"
+                className="font-medium text-[#0b0b0f] underline decoration-brand-600/40 decoration-2 underline-offset-4 hover:decoration-brand-600"
+              >
+                combien coûte un logiciel sur mesure pour une PME
+              </a>
+              .
+            </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="/blog/prix-logiciel-sur-mesure#simulateur" reload variant="dark" size="lg">
                 Estimer mon budget <Chevrons />

@@ -6,16 +6,19 @@ import { Chevrons } from "../../components/ui/Button";
 import { Partage } from "../../components/blog/Partage";
 import { Sommaire, SommaireMobile } from "../../components/blog/Sommaire";
 import { SimulateurLogiciel } from "../../components/blog/SimulateurLogiciel";
+import { EncartLogiciel } from "../../components/blog/EncartLogiciel";
 import { ARTICLES, CATEGORIES, dateLongue, trouverArticle, type Article } from "../../blog/articles";
 import { NotFound } from "../NotFound";
 
 const SITE = "https://noesisai.fr";
 
-/** Outils interactifs qu'un article peut insérer avec un repère <!-- simulateur:<nom> --> dans son texte. */
+/** Blocs qu'un article peut insérer avec un repère dans son texte :
+    <!-- simulateur:<nom> --> pour un outil interactif, <!-- encart:<nom> --> pour un encadré. */
 const SIMULATEURS: Record<string, () => JSX.Element> = {
   logiciel: SimulateurLogiciel,
+  "encart-logiciel": EncartLogiciel,
 };
-const REPERE_SIMULATEUR = /<!--\s*simulateur:([a-z-]+)\s*-->/;
+const REPERE_SIMULATEUR = /<!--\s*(simulateur:[a-z-]+|encart:[a-z-]+)\s*-->/;
 const AUTEUR = {
   "@type": "Person",
   name: "Ugo Sartini",
@@ -192,7 +195,7 @@ export function BlogArticle() {
             <article className="mt-10">
               {a.html.split(REPERE_SIMULATEUR).map((morceau, i) => {
                 if (i % 2 === 1) {
-                  const Outil = SIMULATEURS[morceau];
+                  const Outil = SIMULATEURS[morceau.replace(/^simulateur:/, "").replace(/^encart:/, "encart-")];
                   return Outil ? <Outil key={i} /> : null;
                 }
                 if (!morceau.trim()) return null;

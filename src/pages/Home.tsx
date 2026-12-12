@@ -117,7 +117,7 @@ export function Home() {
       <GuidesSection
         title="Nos guides pour passer à l'IA"
         subtitle="Méthodes, chiffres et retours de terrain, en accès libre."
-        items={[GUIDES.implementation, GUIDES.premierChantier, GUIDES.couts]}
+        items={[GUIDES.prixLogiciel, GUIDES.implementation, GUIDES.premierChantier, GUIDES.couts]}
       />
       <FaqSection title={FAQ.title} items={FAQ.items} />
       <CtaSection title={FINAL_CTA.title} subtitle={FINAL_CTA.subtitle} />
