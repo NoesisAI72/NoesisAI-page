@@ -23,10 +23,10 @@ export const NAV_LINKS = [
 ];
 
 export const HERO = {
-  badge: "Studio d'ingénierie IA · solutions sur-mesure",
+  badge: "Agence IA · logiciels sur mesure, automatisation, formation",
   // Le titre est composé dans Hero.tsx (partie en dégradé).
   subtitle:
-    "NoesisAI conçoit, déploie et opère des agents IA, des automatisations et des produits digitaux taillés pour vos enjeux métier, de l'audit à la mise en production.",
+    "NoesisAI développe des logiciels métier sur mesure (CRM, ERP, applications), automatise vos processus avec l'IA et forme vos équipes. De 2\u00a0500 à 10\u00a0000\u00a0€ par projet.",
   primaryCta: "Échanger avec un expert",
   secondaryCta: "Voir nos réalisations",
   stats: [
@@ -328,23 +328,31 @@ export const FAQ = {
   badge: "FAQ",
   title: "Questions fréquemment posées",
   subtitle:
-    "Réponses aux questions sur l'automatisation IA, les agents vocaux, les intégrations (n8n / Make), la sécurité et les délais.",
+    "Ce que nous faisons, nos prix, les délais, vos données et vos outils.",
   items: [
     {
-      q: "Comment fonctionne un audit d'automatisation ?",
-      a: "Nous analysons gratuitement vos workflows actuels pour repérer les tâches répétitives les plus chronophages et estimer le ROI de leur automatisation. Vous repartez avec une roadmap claire, même sans travailler avec nous.",
+      q: "Que fait NoesisAI ?",
+      a: "NoesisAI est une agence d'intelligence artificielle qui intervient en France, en Belgique, en Suisse et au Québec. Nous faisons trois choses : des logiciels métier sur mesure (CRM, ERP, applications pour les devis, les chantiers ou le planning), l'automatisation des processus avec des agents IA (relances, saisie, tri des mails, reporting), et la formation de vos équipes à l'IA (Cockpit IA).",
     },
     {
-      q: "Combien de temps faut-il pour mettre en place une automatisation ?",
-      a: "Une première automatisation est généralement en service en 2 semaines. Un projet plus large avance ensuite par étapes, avec un retour sur investissement visible dès les premiers mois.",
+      q: "Combien coûte un projet avec NoesisAI ?",
+      a: "De 2\u00a0500 à environ 10\u00a0000\u00a0€ pour un logiciel sur mesure ou une automatisation, selon le nombre d'utilisateurs et les fonctions. Une automatisation avec IA ajoute un petit coût d'usage chaque mois. Notre simulateur en ligne vous donne une fourchette en une minute.",
     },
     {
-      q: "Qu'est-ce qu'un agent vocal IA et que peut-il faire ?",
-      a: "C'est un assistant téléphonique qui décroche à votre place, comprend la demande, y répond ou la qualifie, puis déclenche les bonnes actions dans vos outils (tickets, devis, prises de RDV). Il fonctionne 24/7 et transfère à un humain à la demande.",
+      q: "Comment se passe le premier échange ?",
+      a: "Il dure 30 minutes, il est offert et sans engagement. Nous regardons vos outils et les tâches qui vous font perdre le plus de temps, et vous repartez avec les pistes à prioriser, même sans travailler avec nous.",
     },
     {
-      q: "Avez-vous des exemples concrets d'automatisations réussies ?",
-      a: "Oui : agent vocal pour les demandes de pièces détachées chez FastParts, application de gestion de chantiers pour Muller and Comfort, et préqualification + matching IA sur 15 000 CV pour ISCI International.",
+      q: "Combien de temps faut-il pour démarrer ?",
+      a: "Une première automatisation est généralement en service en 2 semaines. Pour un logiciel sur mesure, nous mettons d'abord en service l'étape qui vous fait perdre le plus de temps, puis nous avançons par étapes.",
+    },
+    {
+      q: "Peut-on remplacer nos fichiers Excel par un logiciel sur mesure ?",
+      a: "Oui, c'est le point de départ le plus fréquent. Vos tableurs deviennent une application partagée : chacun voit ce qui le concerne, l'information n'est saisie qu'une fois et les calculs se font tout seuls. Vos données Excel sont reprises au démarrage.",
+    },
+    {
+      q: "Avez-vous des exemples de projets réussis ?",
+      a: "Oui : application de gestion de chantiers pour Muller and Comfort, préqualification et matching IA sur 15 000 CV pour ISCI International, et agent vocal pour les demandes de pièces détachées chez FastParts.",
     },
     {
       q: "Mes données sont-elles en sécurité ?",
@@ -352,7 +360,7 @@ export const FAQ = {
     },
     {
       q: "Avec quels outils travaillez-vous ?",
-      a: "n8n, Make, OpenAI, Claude, ElevenLabs, Twilio, Supabase, HubSpot, Pennylane, Monday, et bien d'autres. Nous nous intégrons à votre stack existante via des API natives.",
+      a: "Avec ceux que vous utilisez déjà : comptabilité (Pennylane), CRM (HubSpot, Twenty), Google Workspace ou Microsoft 365, Monday, Supabase. Côté IA et automatisation : Claude, OpenAI, Make et n8n. Nous nous branchons sur vos outils par leurs API.",
     },
   ],
 };

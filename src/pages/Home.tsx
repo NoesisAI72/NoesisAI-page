@@ -17,9 +17,9 @@ import { Projets, ProjetsPhares } from "../components/Projets";
 import { VideoPresentation } from "../components/ui/VideoPresentation";
 import { FAQ, FINAL_CTA, GUIDES, HERO, HOME, SERVICES_MENU } from "../data/content";
 
-const TITRE = "NoesisAI | Logiciels sur mesure et automatisation IA pour PME";
+const TITRE = "NoesisAI | Logiciels sur mesure et automatisation IA";
 const DESCRIPTION =
-  "NoesisAI développe des logiciels et outils métier sur mesure (CRM, ERP, applications) et automatise les processus des PME avec l'IA. Premier échange offert.";
+  "NoesisAI développe des logiciels et outils métier sur mesure (CRM, ERP, applications) et automatise les processus des entreprises avec l'IA. Premier échange offert.";
 const ACCUEIL_LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -98,14 +98,14 @@ export function Home() {
         description={DESCRIPTION}
         path="/"
         image="/og/accueil.jpg"
-        imageAlt="NoesisAI : agents IA, automatisations et logiciels métier pour PME"
+        imageAlt="NoesisAI : logiciels métier sur mesure et automatisation IA"
         jsonLd={[ACCUEIL_LD, ...donneesFaq(FAQ.items)]}
       />
       <PageHero
         badge={HERO.badge}
-        title="Des systèmes d'IA"
-        boxed="sur-mesure"
-        titleEnd="qui transforment votre entreprise"
+        title="Logiciels métier"
+        boxed="sur mesure"
+        titleEnd="et automatisation IA"
         subtitle={HERO.subtitle}
         showRating
         visual={<VideoPresentation />}

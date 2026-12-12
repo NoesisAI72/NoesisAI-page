@@ -392,7 +392,7 @@ def bloc_en_bref() -> list:
 
 def llms_txt(pages: list) -> None:
     offres = [
-        ("Logiciel sur mesure pour PME", "/logiciel-metier", "logiciels et applications métier : devis, chantiers, heures, factures, avec l'IA intégrée"),
+        ("Logiciel métier sur mesure", "/logiciel-metier", "logiciels et applications métier : devis, chantiers, heures, factures, avec l'IA intégrée"),
         ("CRM sur mesure", "/crm-sur-mesure", "clients, affaires, devis et relances dans un outil construit autour de votre façon de vendre"),
         ("ERP sur mesure", "/erp-sur-mesure", "devis, commandes, stocks, planning, factures et pilotage dans un seul outil"),
         ("Simulateur de prix d'un logiciel sur mesure", "/blog/prix-logiciel-sur-mesure#simulateur", "une fourchette en une minute selon les utilisateurs, les étapes, les connexions et l'IA"),
