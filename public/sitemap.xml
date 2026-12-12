@@ -735,9 +735,15 @@
   <!-- blog:debut -->
   <url>
     <loc>https://noesisai.fr/blog</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noesisai.fr/blog/remplacer-excel-logiciel-metier</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://noesisai.fr/blog/claude-entreprise</loc>
@@ -795,7 +801,7 @@
   </url>
   <url>
     <loc>https://noesisai.fr/blog/prix-logiciel-sur-mesure</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
