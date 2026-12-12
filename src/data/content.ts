@@ -26,7 +26,7 @@ export const HERO = {
   badge: "Agence IA · logiciels sur mesure, automatisation, formation",
   // Le titre est composé dans Hero.tsx (partie en dégradé).
   subtitle:
-    "NoesisAI développe des logiciels métier sur mesure (CRM, ERP, applications), automatise vos processus avec l'IA et forme vos équipes. De 2\u00a0500 à 10\u00a0000\u00a0€ par projet.",
+    "NoesisAI développe des logiciels métier sur mesure (CRM, ERP, applications), automatise vos processus avec l'IA et forme vos équipes.",
   primaryCta: "Échanger avec un expert",
   secondaryCta: "Voir nos réalisations",
   stats: [
