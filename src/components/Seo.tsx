@@ -15,6 +15,8 @@ export const ORGANISATION = {
     "https://www.linkedin.com/in/ugo-sartini-automatisation-ia/",
     "https://www.instagram.com/ugoia2025/",
     "https://www.sortlist.fr/agency/noesisai",
+    "https://www.linkedin.com/company/noesis-ai/",
+    "https://www.facebook.com/profile.php?id=61580191389791",
   ],
 };
 
