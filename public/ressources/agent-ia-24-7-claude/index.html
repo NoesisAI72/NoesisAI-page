@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/agent-ia-24-7-claude">
+<title>Créer un agent IA qui tourne 24/7 avec Claude : la méthode d'Anthropic - NoesisAI</title>
+<meta name="description" content="Créer un agent IA qui tourne 24/7 avec Claude : les 5 pièces de la méthode d&#x27;Anthropic (boîte de réception, réveils, mémoire, permissions, boîte d&#x27;envoi), un exemple concret et les 8 façons d&#x27;organiser un agent.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Créer un agent IA qui tourne 24/7 avec Claude : la méthode d&#x27;Anthropic, pièce par pièce">
+<meta property="og:description" content="Créer un agent IA qui tourne 24/7 avec Claude : les 5 pièces de la méthode d&#x27;Anthropic (boîte de réception, réveils, mémoire, permissions, boîte d&#x27;envoi), un exemple concret et les 8 façons d&#x27;organiser un agent.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#7c3aed;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/agent-ia-24-7-claude">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/agent-ia-24-7-claude.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Créer un agent IA qui tourne 24/7 avec Claude : la méthode d&#x27;Anthropic">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Créer un agent IA qui tourne 24/7 avec Claude : la méthode d&#x27;Anthropic">
+<meta name="twitter:description" content="Créer un agent IA qui tourne 24/7 avec Claude : les 5 pièces de la méthode d&#x27;Anthropic (boîte de réception, réveils, mémoire, permissions, boîte d&#x27;envoi), un exemple concret et les 8 façons d&#x27;organiser un agent.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/agent-ia-24-7-claude.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://noesisai.fr/ressources/agent-ia-24-7-claude#article", "headline": "Créer un agent IA qui tourne 24/7 avec Claude : la méthode d'Anthropic", "description": "Créer un agent IA qui tourne 24/7 avec Claude : les 5 pièces de la méthode d'Anthropic (boîte de réception, réveils, mémoire, permissions, boîte d'envoi), un exemple concret et les 8 façons d'organiser un agent.", "image": "https://noesisai.fr/ressources/og/agent-ia-24-7-claude.jpg", "url": "https://noesisai.fr/ressources/agent-ia-24-7-claude", "mainEntityOfPage": "https://noesisai.fr/ressources/agent-ia-24-7-claude", "inLanguage": "fr-FR", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "name": "Ugo Sartini", "url": "https://noesisai.fr/a-propos", "sameAs": ["https://www.linkedin.com/in/ugo-sartini-automatisation-ia/", "https://www.instagram.com/ugoia2025/"]}, "publisher": {"@type": "Organization", "name": "NoesisAI", "url": "https://noesisai.fr/", "logo": {"@type": "ImageObject", "url": "https://noesisai.fr/logos/noesis-mark.png", "width": 350, "height": 350}}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noesisai.fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://noesisai.fr/ressources"}, {"@type": "ListItem", "position": 3, "name": "Créer un agent IA qui tourne 24/7 avec Claude : la méthode d'Anthropic", "item": "https://noesisai.fr/ressources/agent-ia-24-7-claude"}]}]}</script>
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Créer un agent IA qui tourne 24/7 avec Claude : la méthode d'Anthropic</h1>
+    <p class="sub">Le guide des équipes d'Anthropic traduit et rendu concret : les 5 pièces d'un agent qui travaille sans qu'on lui parle, un exemple monté pièce par pièce, puis les 8 façons d'organiser un agent Claude, avec la phrase à copier pour chacune. À jour au 14 décembre 2026.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource (scoping local) --- */
+      main.resource .wrap p a,main.resource .callout a,main.resource td a,main.resource .liste a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2,.resource h3{scroll-margin-top:24px}
+      .resource .promesse{font-size:18px;color:var(--ink);margin:0 0 12px}
+      .resource .plus{font-size:14.5px;line-height:1.65}
+      .resource h3.piece{font-size:22px;margin:40px 0 8px;display:flex;align-items:center}
+      .numtag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--ink);margin-right:12px}
+      .som{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+      .som>a{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.3;text-decoration:none;transition:border-color .15s,transform .15s}
+      .som>a:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+      .som b{flex:0 0 30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:14px}
+      .som small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:2px}
+      .som.huit{grid-template-columns:repeat(4,1fr)}
+      .som.huit>a{gap:10px;font-size:14px;padding:11px 12px}
+      .som.huit b{flex-basis:26px;height:26px;font-size:13px}
+      .cycle{display:flex;gap:6px;margin:22px 0 8px;align-items:stretch}
+      .cycle>div{border-radius:10px;padding:10px 8px;font-size:12.5px;line-height:1.3;text-align:center;display:flex;align-items:center;justify-content:center}
+      .cycle .dort{background:var(--card);border:1px dashed var(--line);color:var(--ink-3)}
+      .cycle .passe{flex:0 0 auto;background:var(--accent-a);color:#fff;font-weight:600;padding:10px 12px}
+      .resource .legende{font-size:13.5px;color:var(--ink-3);margin:0 0 22px}
+      .etapes{display:grid;gap:10px;margin:18px 0}
+      .etape{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px}
+      .etape-n{min-width:32px;height:32px;padding:0 8px;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+      .resource .etape h3{margin:4px 0 3px;font-size:16.5px}
+      .resource .etape p{margin:0;font-size:15px;line-height:1.6;min-width:0}
+      .liste{margin:6px 0 20px;padding-left:20px}
+      .resource .liste li{margin:0 0 10px;font-size:16px;line-height:1.65;color:var(--ink-2)}
+      .resource .liste li strong{color:var(--ink)}
+      .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 22px}
+      .trois>div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;border-top:3px solid var(--ink-3)}
+      .trois>div.seul{border-top-color:var(--green)}
+      .trois>div.bloque{border-top-color:var(--rose)}
+      .trois>div.accord{border-top-color:var(--accent-a)}
+      .trois b{display:block;font-family:'Poppins',sans-serif;font-size:16px;color:var(--ink);margin-bottom:4px}
+      .trois span{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+      .montage{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+      .montage>div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+      .montage>div.large{grid-column:1/-1}
+      .montage h3{display:flex;align-items:center;margin:0 0 8px;font-size:16.5px}
+      .montage .numtag{flex-basis:26px;width:26px;height:26px;font-size:13px;margin-right:10px;background:#fff}
+      .montage ul{margin:0;padding-left:18px}
+      .resource .montage li{font-size:14.5px;line-height:1.55;color:var(--ink-2);margin:0 0 5px}
+      .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 22px}
+      .duo>div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+      .duo b{display:block;font-family:'Poppins',sans-serif;font-size:16px;color:var(--ink);margin-bottom:6px}
+      .duo ul{margin:0;padding-left:18px}
+      .resource .duo li{font-size:14.5px;line-height:1.55;color:var(--ink-2);margin:0 0 5px}
+      .fiche{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;margin:34px 0 12px;scroll-margin-top:24px}
+      .fiche-h{display:flex;gap:14px;align-items:center;margin:0 0 12px}
+      .fiche-n{font-family:'Poppins',sans-serif;font-weight:700;font-size:34px;line-height:1;color:var(--accent-a);flex:0 0 auto}
+      .resource .fiche-h h3{margin:0;font-size:21px}
+      .resource .fiche-en{margin:3px 0 0;font-size:13.5px;color:var(--ink-3)}
+      .resource .fiche p{font-size:15.5px;line-height:1.65}
+      .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+      .chip{display:inline-block;font-size:12px;font-weight:600;color:var(--accent-a);background:#fff;border:1px solid rgba(124,58,237,.3);border-radius:999px;padding:3px 10px}
+      .flux{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 16px;padding:12px;background:#fff;border:1px solid var(--line-soft);border-radius:12px}
+      .flux span{font-size:13px;font-weight:600;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+      .flux span.fort{color:var(--ink);background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.35)}
+      .flux i{font-style:normal;color:var(--ink-3);font-size:14px}
+      .quand{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 12px}
+      .quand b,.pour b{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-a);margin-bottom:6px}
+      .quand ul,.pour ul{list-style:none;margin:0;padding:0}
+      .resource .quand li,.resource .pour li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.5;color:var(--ink-2);margin:0 0 5px}
+      html body .resource .quand ul li::before,html body .resource .pour ul li::before{top:0;width:auto;height:auto;border-radius:0;background:none}
+      .quand ul.oui li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+      .quand ul.non li::before{content:"✕";position:absolute;left:0;color:var(--ink-3)}
+      .pour{margin:0 0 12px}
+      .pour li::before{content:"→";position:absolute;left:0;color:var(--accent-a)}
+      .resource .fiche p.regle{margin:12px 0 0;padding:12px 14px;background:#fff;border-left:3px solid var(--accent-a);border-radius:0 10px 10px 0;font-size:15px;color:var(--ink-2)}
+      table.memo td,table.reveils td,table.recap td{vertical-align:top}
+      table.memo td:first-child,table.reveils td:first-child,table.recap td:first-child{color:var(--ink);font-weight:600;width:24%}
+      .prompt{background:#fff;border:1px solid var(--line);border-radius:13px;margin:12px 0 22px;overflow:hidden}
+      .prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border-bottom:1px solid var(--line-soft)}
+      .prompt-tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .prompt-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-a)}
+      .prompt .copy{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;transition:color .15s,border-color .15s,background .15s;white-space:nowrap}
+      .prompt .copy:hover{color:var(--ink);border-color:var(--ink-3)}
+      .prompt .copy.done{color:var(--green);border-color:rgba(4,120,87,.45);background:rgba(4,120,87,.06)}
+      .prompt pre{margin:0;padding:16px 16px 18px;font-family:ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace;font-size:13.5px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}
+      @media(max-width:700px){
+        .som.huit{grid-template-columns:1fr 1fr}
+        .trois,.montage,.duo,.quand{grid-template-columns:1fr}
+        .cycle{flex-wrap:wrap}
+        .cycle .dort{flex:1 1 30% !important}
+      }
+      @media(max-width:600px){
+        .som{grid-template-columns:1fr;gap:8px}
+        table.memo,table.memo tbody,table.memo tr,table.reveils,table.reveils tbody,table.reveils tr,table.recap,table.recap tbody,table.recap tr{display:block;width:auto}
+        table.memo thead,table.reveils thead,table.recap thead{display:none}
+        table.memo tr,table.reveils tr,table.recap tr{padding:12px 0;border-bottom:1px solid var(--line-soft)}
+        .resource table.memo td,.resource table.reveils td,.resource table.recap td{display:block;width:auto;border:0;padding:0}
+        .resource table.memo td+td,.resource table.reveils td+td,.resource table.recap td+td{margin-top:4px}
+      }
+    </style>
+    <p class="lead reveal">La plupart des gens utilisent Claude comme un chatbot : une question, une réponse, et dès que l'onglet se ferme, plus rien ne se passe. Un agent 24/7 fait l'inverse. Il relance un client resté sans réponse, t'envoie un point chaque matin, traite un formulaire arrivé à 23 h. Sans que personne ne lui parle.</p>
+    <p class="reveal">En novembre 2026, les équipes d'Anthropic (l'entreprise qui fait Claude) ont publié leur méthode pour construire ce type d'agent. Le guide fait 14 minutes de lecture, en anglais, et il s'adresse à des développeurs. Cette page le traduit en langage courant et le rend concret, avec un exemple monté pièce par pièce. Puis elle te donne les 8 façons d'organiser un agent Claude, avec la phrase à copier pour chacune.</p>
+    <div class="callout reveal"><b>La source :</b> <a href="https://claude.com/fr/resources/articles/building-always-on-agents" target="_blank" rel="noopener">«&nbsp;Building always-on agents&nbsp;»</a>, écrit par William Hu et publié par Anthropic le 13 novembre 2026. Ce qui vient du guide est présenté comme tel. Les exemples d'entreprise (devis, relances, factures) sont les miens, pour que tu voies à quoi ça ressemble chez toi.</div>
+    <nav class="som reveal" aria-label="Sommaire">
+      <a href="#cycle"><b>1</b><span>Le cycle<small>Il dort presque tout le temps</small></span></a>
+      <a href="#pieces"><b>2</b><span>Les 5 pièces<small>Ce qu'il y a autour de l'IA</small></span></a>
+      <a href="#exemple"><b>3</b><span>L'exemple<small>L'agent qui relance tes devis</small></span></a>
+      <a href="#construire"><b>4</b><span>Avec quoi le construire<small>Ce que tu pilotes, ce qui se délègue</small></span></a>
+      <a href="#patterns"><b>5</b><span>Les 8 façons de l'organiser<small>Avec la phrase à copier</small></span></a>
+      <a href="#commencer"><b>6</b><span>Par où commencer<small>5 étapes et le prompt de départ</small></span></a>
+    </nav>
+    <h2 class="reveal" id="cycle">Le détail qui surprend : un agent 24/7 dort presque tout le temps</h2>
+    <p class="reveal">Le nom est trompeur, et Anthropic le dit en toutes lettres : un agent «&nbsp;toujours allumé&nbsp;» ne l'est pas vraiment. C'est l'impression qu'il donne. En réalité, il enchaîne de longues périodes de sommeil et de courts passages de travail.</p>
+    <div class="cycle reveal" aria-label="Une journée type : de longues périodes de sommeil, coupées par de courts passages de travail">
+      <div class="dort" style="flex:4">Il dort</div><div class="passe">Mail reçu</div><div class="dort" style="flex:3">Il dort</div><div class="passe">Réveil de 14 h</div><div class="dort" style="flex:5">Il dort</div><div class="passe">Ta réponse</div><div class="dort" style="flex:2">Il dort</div>
+    </div>
+    <p class="legende reveal">Pendant qu'il dort, l'IA ne tourne pas et ne consomme rien.</p>
+    <p class="reveal">Chaque passage suit toujours les 4 mêmes temps :</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Un événement arrive</h3><p>Un mail, un formulaire rempli, un paiement reçu, un message de toi, ou l'heure d'un rappel.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Il se réveille</h3><p>Il reprend la conversation en cours si l'événement en est la suite (la réponse d'un client, par exemple). Sinon, il en ouvre une nouvelle.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Il fait sa tâche</h3><p>Il lit, vérifie, prépare, envoie : avec les outils et les droits que tu lui as donnés, pas plus.</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Il note ce qu'il a appris, puis se rendort</h3><p>Ce qu'il a fait, ce qui reste, ce qu'il a compris de toi. Le prochain passage repartira de là.</p></div></div>
+    </div>
+    <div class="callout win reveal"><b>Pourquoi maintenant :</b> selon Anthropic, deux choses ont changé. Les derniers modèles comprennent mieux ce que tu veux et savent quand te demander ton avis. Et l'intelligence coûte moins cher, surtout sur les longues tâches : sur un test de code de longue durée, Opus 5.5 coûte 78&nbsp;% de moins par tâche réussie qu'Opus 5.</div>
+    <h2 class="reveal" id="pieces">Les 5 pièces d'un agent 24/7</h2>
+    <p class="reveal">Sous le capot, un agent 24/7 travaille comme n'importe quel agent : il réfléchit, agit, observe, recommence. Ce qui change, c'est ce qu'il y a autour. Anthropic le découpe en 5 pièces : ce qui le réveille, ce qu'il garde d'une fois sur l'autre, ce qu'il a le droit de faire, et la façon dont son travail t'arrive.</p>
+    <h3 class="piece reveal" id="boite-reception"><span class="numtag">1</span>La boîte de réception</h3>
+    <p class="promesse reveal">Chaque événement attend son tour, sans se perdre ni passer deux fois.</p>
+    <p class="reveal">La plupart des assistants IA ne bougent que quand tu leur écris. Un agent 24/7, lui, peut être réveillé par plein de choses : un mail, un formulaire, un paiement, une tâche programmée, un autre logiciel qui le prévient.</p>
+    <p class="reveal">La fausse bonne idée, c'est de brancher chaque source directement sur l'agent. Deux événements qui arrivent en même temps lancent deux agents qui se marchent dessus. Une panne au mauvais moment, et un événement disparaît. La solution d'Anthropic : tout passe par une seule liste, et l'agent la traite dans l'ordre. Les règles du guide, traduites :</p>
+    <ul class="liste reveal">
+      <li><strong>Accuser réception tout de suite.</strong> Certains logiciels considèrent qu'un message sans réponse rapide a échoué. Les vérifications poussées (repérer un mail piégé qui contient des consignes cachées, par exemple) se font pendant le travail, pas à l'arrivée.</li>
+      <li><strong>La liste fait foi.</strong> Si l'agent plante en plein travail, l'événement est toujours dans la liste : il sera repris, pas perdu. Et le même mail reçu deux fois n'est traité qu'une fois.</li>
+      <li><strong>Un seul agent à la fois par boîte.</strong> Sinon, deux passages font le même travail ou défont ce que l'autre a fait.</li>
+      <li><strong>Regrouper ce qui arrive ensemble.</strong> Trois messages d'affilée du même client donnent un seul passage, et une seule réponse.</li>
+    </ul>
+    <div class="callout reveal"><b>Pour démarrer :</b> une boîte de réception par personne suffit. C'est d'ailleurs ce que recommande Anthropic, quitte à la découper plus tard si le volume l'exige.</div>
+    <h3 class="piece reveal" id="reveils"><span class="numtag">2</span>Les réveils</h3>
+    <p class="promesse reveal">Ce qui rend l'agent proactif : il n'attend pas qu'on lui parle.</p>
+    <p class="reveal">Il en existe deux sortes, et la différence compte :</p>
+    <table class="matrix reveils reveal">
+      <thead><tr><th>Type de réveil</th><th>Qui le pose</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td>La relance</td><td>L'agent lui-même, en cours de travail</td><td>«&nbsp;Je repasse jeudi voir si le client a répondu.&nbsp;»</td></tr>
+        <tr><td>Le rendez-vous fixe</td><td>Toi</td><td>«&nbsp;Chaque matin à 8 h, fais-moi le point.&nbsp;»</td></tr>
+      </tbody>
+    </table>
+    <p class="reveal">Un réveil ne fait pas le travail lui-même. Quand l'heure arrive, il dépose un événement dans la boîte de réception, et c'est cet événement qui réveille l'agent. Une relance faite est rayée. Un rendez-vous fixe est reprogrammé à sa prochaine date. Les réveils sont rangés à part : la boîte de réception ne garde que ce qui est prêt à être traité maintenant.</p>
+    <h3 class="piece reveal" id="memoire"><span class="numtag">3</span>La mémoire</h3>
+    <p class="promesse reveal">Seulement ce qu'il ne peut pas retrouver ailleurs.</p>
+    <p class="reveal">Entre deux passages, l'agent oublie tout, sauf ce qu'il a noté. La règle d'Anthropic est simple : la mémoire ne garde que ce qu'il ne peut pas retrouver ailleurs. Si l'information est déjà dans ton CRM ou ton logiciel de devis, il garde le chemin pour y retourner, pas une copie. Le guide range cette mémoire en 4 tiroirs :</p>
+    <table class="matrix memo reveal">
+      <thead><tr><th>Tiroir</th><th>Ce qu'il contient</th><th>Relu à chaque réveil ?</th></tr></thead>
+      <tbody>
+        <tr><td>Tes consignes</td><td>Comment tu veux qu'il travaille. Tu ne seras pas toujours là pour le guider, alors elles le suivent d'un passage à l'autre.</td><td>Oui, en entier</td></tr>
+        <tr><td>Ce qu'il sait de toi</td><td>Ton rôle, tes préférences, les corrections que tu lui as faites.</td><td>Le sommaire, puis le détail si besoin</td></tr>
+        <tr><td>Ce qu'il t'a déjà dit</td><td>Pour ne jamais te répéter la même information.</td><td>Oui</td></tr>
+        <tr><td>L'avancement de chaque tâche</td><td>Ce qui est fait et ce qui reste, pour que le passage suivant reprenne au bon endroit.</td><td>Le sommaire, puis le détail si besoin</td></tr>
+      </tbody>
+    </table>
+    <p class="reveal">Anthropic ajoute une pratique qu'il appelle le «&nbsp;rêve&nbsp;» : de temps en temps, les anciennes sessions sont relues pour faire le ménage dans la mémoire. Ce qui est périmé est remplacé, et ce qui revient d'une fois sur l'autre est repéré.</p>
+    <div class="callout warn reveal"><b>Garde le départ léger :</b> à chaque réveil, l'agent relit ses consignes, la liste de ses outils et sa mémoire avant de faire quoi que ce soit. Ce qui est relu à chaque fois se paie à chaque fois : des consignes d'une page valent mieux qu'un roman. Et quand une conversation devient trop longue, elle est résumée ou recommencée, ce qui fait perdre des détails. Tout ce qui doit durer passe donc dans la mémoire, au fil de l'eau.</div>
+    <h3 class="piece reveal" id="permissions"><span class="numtag">4</span>Les permissions</h3>
+    <p class="promesse reveal">Il gère seul le courant, et attend ton accord pour ce qui compte.</p>
+    <p class="reveal">C'est là qu'est le vrai risque, dit Anthropic : l'agent agit avec tes accès, et personne ne le regarde faire. Pour chaque action, il n'y a que trois réponses possibles :</p>
+    <div class="trois reveal">
+      <div class="seul"><b>Il y va seul</b><span>Lire un mail, mettre à jour un suivi, préparer un brouillon.</span></div>
+      <div class="accord"><b>Il attend ton accord</b><span>Envoyer une remise, payer une facture, écrire à un nouveau contact.</span></div>
+      <div class="bloque"><b>Il est bloqué</b><span>Supprimer un dossier client, changer un prix, toucher à tes accès.</span></div>
+    </div>
+    <p class="reveal">Le guide décrit trois protections :</p>
+    <ul class="liste reveal">
+      <li><strong>Tes mots de passe ne passent jamais par l'agent.</strong> Il envoie ses demandes sans identifiants, et un intermédiaire placé à l'extérieur les ajoute au passage. L'agent ne les voit jamais.</li>
+      <li><strong>Un garde-fou relit les actions risquées.</strong> C'est le principe du mode auto de Claude Code : un contrôle bloque ce qui paraît dangereux, et Claude cherche une façon plus sûre de faire. Pour les décisions les plus importantes, ton avis reste nécessaire.</li>
+      <li><strong>La question mise en attente.</strong> Quand l'agent a besoin de ton accord, il pose la question, met son travail en pause et se rendort. Ta réponse arrive dans sa boîte de réception comme n'importe quel événement : elle le réveille, et il reprend exactement où il s'était arrêté. En attendant, il continue de traiter le reste.</li>
+    </ul>
+    <h3 class="piece reveal" id="boite-envoi"><span class="numtag">5</span>La boîte d'envoi</h3>
+    <p class="promesse reveal">Tu reçois le résultat, pas chaque étape.</p>
+    <p class="reveal">Dans une conversation avec Claude, tu vois tout en direct : il réfléchit, cherche, écrit. Un agent 24/7 travaille pendant que tu fais autre chose. Tu n'as pas besoin du film, seulement du résultat et de quelques détails. Un passage se termine toujours d'une de ces trois façons :</p>
+    <ul class="liste reveal">
+      <li>il t'envoie un message ;</li>
+      <li>il juge qu'il n'y a rien à te dire, et il se tait ;</li>
+      <li>il te pose une question ou te demande ton accord.</li>
+    </ul>
+    <p class="reveal">Au début, un simple bouton «&nbsp;envoyer&nbsp;» suffit. Une vraie boîte d'envoi devient utile quand tu veux espacer ses messages, ou pouvoir renvoyer un message qui n'est pas parti.</p>
+    <div class="callout win reveal"><b>Le bon dosage :</b> trop de messages, et l'agent devient du bruit que tu ne lis plus. Pas assez, et il te laisse passer à côté de l'essentiel. Le conseil d'Anthropic : qu'il commence discret, et qu'il gagne ton attention avec le temps.</div>
+    <h2 class="reveal" id="recap">Les 5 pièces en un coup d'œil</h2>
+    <table class="matrix recap reveal">
+      <thead><tr><th>Pièce</th><th>Son rôle</th><th>L'équivalent au bureau</th></tr></thead>
+      <tbody>
+        <tr><td>La boîte de réception</td><td>Garde les événements prêts à être traités</td><td>La bannette du courrier, traitée dans l'ordre</td></tr>
+        <tr><td>Les réveils</td><td>Gardent relances et rendez-vous jusqu'à l'heure</td><td>L'agenda et les post-it de relance</td></tr>
+        <tr><td>La mémoire</td><td>Garde ce qu'il ne peut pas retrouver ailleurs</td><td>Le classeur du dossier</td></tr>
+        <tr><td>Les permissions</td><td>Décident : seul, avec ton accord, ou jamais</td><td>La délégation de signature</td></tr>
+        <tr><td>La boîte d'envoi</td><td>Garde les messages jusqu'à leur envoi</td><td>Le compte rendu posé sur ton bureau</td></tr>
+      </tbody>
+    </table>
+    <h2 class="reveal" id="exemple">L'exemple : l'agent qui relance tes devis, monté pièce par pièce</h2>
+    <p class="reveal">Prenons un besoin que toutes les PME connaissent : des devis envoyés qui restent sans réponse, et des relances qui passent à la trappe. Voici le même agent, pièce par pièce.</p>
+    <div class="montage reveal">
+      <div><h3><span class="numtag">1</span>Boîte de réception</h3><ul><li>«&nbsp;Devis envoyé&nbsp;» : ton logiciel de devis le signale</li><li>La réponse d'un client (un mail)</li><li>«&nbsp;Devis signé&nbsp;»</li><li>Tes réponses à l'agent</li></ul></div>
+      <div><h3><span class="numtag">2</span>Réveils</h3><ul><li>La relance qu'il se pose : «&nbsp;3 jours ouvrés après l'envoi, je regarde si le client a répondu&nbsp;»</li><li>Le rendez-vous fixe que tu poses : «&nbsp;chaque matin à 8 h, le point sur les devis&nbsp;»</li></ul></div>
+      <div><h3><span class="numtag">3</span>Mémoire</h3><ul><li>Tes consignes : vouvoiement, 2 relances au maximum, rien le week-end</li><li>Ce qu'il sait : «&nbsp;ce client préfère qu'on l'appelle&nbsp;»</li><li>Ce qu'il t'a déjà dit : le devis 112 était déjà dans le point d'hier</li><li>L'avancement : devis 112, relance 1 le 10/12, relance 2 prévue le 15/12. Le devis reste dans ton logiciel : il ne garde que son numéro.</li></ul></div>
+      <div><h3><span class="numtag">4</span>Permissions</h3><ul><li>Seul : lire les mails, mettre à jour le suivi, envoyer la 1re relance</li><li>Avec ton accord : la 2e relance, toute remise</li><li>Jamais : changer un prix, supprimer un devis</li></ul></div>
+      <div class="large"><h3><span class="numtag">5</span>Boîte d'envoi</h3><ul><li>Un seul message le matin : «&nbsp;3 devis à relancer, 1 signé hier, 1 relance attend ton accord&nbsp;»</li><li>Rien de plus si rien ne bouge</li></ul></div>
+    </div>
+    <p class="reveal">Et voici une journée de cet agent :</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">8 h</div><div><h3>Le rendez-vous fixe</h3><p>Il se réveille, relit l'avancement des devis, t'envoie le point du matin, puis se rendort.</p></div></div>
+      <div class="etape"><div class="etape-n">10 h 12</div><div><h3>Un client répond</h3><p>Le mail arrive dans la boîte de réception. Il le lit, note «&nbsp;intéressé, rappeler en janvier&nbsp;», annule la relance prévue, puis se rendort. Il ne t'écrit pas : rien d'urgent.</p></div></div>
+      <div class="etape"><div class="etape-n">14 h</div><div><h3>Une relance tombe</h3><p>Le devis 112 n'a toujours pas de réponse. C'est la 2e relance : il la prépare, te demande ton accord, met son travail en pause et se rendort.</p></div></div>
+      <div class="etape"><div class="etape-n">18 h 30</div><div><h3>Tu réponds «&nbsp;OK&nbsp;»</h3><p>Ta réponse le réveille. Il reprend où il s'était arrêté, envoie la relance, met à jour l'avancement et se pose un réveil dans une semaine. Puis il se rendort.</p></div></div>
+    </div>
+    <div class="callout reveal"><b>À noter :</b> sur toute la journée, l'agent n'a fait que 4 courts passages. Le reste du temps, il dormait. Et tu n'as reçu que 2 messages : le point du matin, et une question qui demandait vraiment ton avis.</div>
+    <h2 class="reveal" id="construire">Avec quoi le construire</h2>
+    <p class="reveal">Bonne nouvelle : tu n'as pas à tout fabriquer. Selon ton besoin, une partie des pièces existe déjà.</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Le point de départ, sans développeur : une tâche planifiée</h3><p>Dans Claude (Cowork ou Claude Code), une tâche planifiée se réveille seule à l'heure que tu choisis. C'est déjà un agent avec un rendez-vous fixe. En local, l'ordinateur doit rester allumé ; en ligne, sur les offres payantes, elle tourne même ordinateur fermé. Le mode d'emploi est dans <a href="/ressources/cowork-sans-toi">ma ressource sur Cowork</a>.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>La plateforme d'agents d'Anthropic (Claude Managed Agents)</h3><p>D'après le guide, les rendez-vous fixes, la mémoire, les permissions et les sessions y sont déjà intégrés. Restent à construire les relances que l'agent se pose, la boîte de réception et la boîte d'envoi. C'est un travail de développeur.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Le sur-mesure, branché sur tes outils</h3><p>Ta messagerie, ton logiciel de devis, ton CRM deviennent les sources de la boîte de réception. Un outil d'automatisation comme n8n peut recevoir les événements et programmer les réveils, et Claude fait le travail. C'est la version la plus souple, et celle qui demande le plus de mise en place.</p></div></div>
+    </div>
+    <p class="reveal">Dans tous les cas, le travail se partage en deux :</p>
+    <div class="duo reveal">
+      <div><b>Ce que tu pilotes toi-même</b><ul><li>Choisir la tâche et les événements qui comptent</li><li>Écrire ses consignes, sur une page</li><li>Décider ce qu'il fait seul, avec ton accord, ou jamais</li><li>Régler combien de messages tu veux recevoir</li></ul></div>
+      <div><b>Ce qui se délègue à un technicien</b><ul><li>Brancher tes mails, formulaires et logiciels à la boîte de réception</li><li>Programmer les réveils</li><li>Ranger la mémoire dans un endroit qui ne s'efface pas</li><li>Protéger tes mots de passe</li><li>Tester l'agent avant de le laisser tourner</li></ul></div>
+    </div>
+    <div class="callout reveal"><b>En vidéo :</b> <a href="https://www.loom.com/share/bef25578aef547d6864ad80dbd0f798f" target="_blank" rel="noopener">les 5 niveaux d'autonomie des agents IA</a>, pour situer où se place un agent 24/7 entre le simple assistant et l'agent qui agit seul.</div>
+    <h2 class="reveal" id="patterns">Les 8 façons d'organiser un agent Claude</h2>
+    <p class="reveal">Les 5 pièces disent comment un agent se réveille et te rend compte. Reste à savoir comment il s'organise pendant qu'il travaille. Les 8 schémas ci-dessous s'appuient sur la documentation d'Anthropic (<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">«&nbsp;Building effective agents&nbsp;»</a>). Le conseil qui revient partout : commence par le premier, et n'ajoute de la complexité que le jour où une seule consigne ne suffit plus.</p>
+    <div class="callout reveal"><b>Quel modèle pour quel rôle :</b> Haiku 5.5, le plus rapide et le moins cher, pour trier. Sonnet 5.5 pour le travail courant. Opus 5.5 pour planifier, juger et trancher. Le détail est dans <a href="/ressources/choisir-modele-claude">mon guide pour choisir son modèle Claude</a>.</div>
+    <nav class="som huit reveal" aria-label="Les 8 façons d'organiser un agent">
+      <a href="#p1"><b>1</b><span>L'agent seul</span></a>
+      <a href="#p2"><b>2</b><span>La chaîne</span></a>
+      <a href="#p3"><b>3</b><span>L'aiguillage</span></a>
+      <a href="#p4"><b>4</b><span>Le travail en parallèle</span></a>
+      <a href="#p5"><b>5</b><span>Le chef d'orchestre</span></a>
+      <a href="#p6"><b>6</b><span>Le duo rédacteur-correcteur</span></a>
+      <a href="#p7"><b>7</b><span>L'équipement</span></a>
+      <a href="#p8"><b>8</b><span>Les tests de contrôle</span></a>
+    </nav>
+    <div class="fiche reveal" id="p1">
+      <div class="fiche-h"><span class="fiche-n">01</span><div><h3>L'agent seul</h3><p class="fiche-en">Single agent · Commence ici. La plupart des agents y restent.</p></div></div>
+      <div class="chips"><span class="chip">Sonnet 5.5 : l'agent</span><span class="chip">Opus 5.5 : planificateur, seulement si besoin</span></div>
+      <p>Un modèle, quelques outils et une consigne complète gèrent la demande de bout en bout. Le modèle décide des étapes et choisit ses outils. Le conseil d'Anthropic : commencer ici, et n'ajouter des agents que le jour où une seule consigne ne suffit plus.</p>
+      <div class="flux"><span>Demande</span><i aria-hidden="true">→</i><span class="fort">Agent + outils (réfléchir, agir, observer)</span><i aria-hidden="true">→</i><span>Réponse</span></div>
+      <div class="quand"><div><b>Oui, quand</b><ul class="oui"><li>la tâche demande peu d'outils</li><li>le travail est clair et borné</li><li>les étapes se décident en route</li></ul></div><div><b>Non, quand</b><ul class="non"><li>les étapes sont toujours les mêmes, dans le même ordre</li><li>les demandes sont très différentes les unes des autres</li><li>il te faut plusieurs spécialistes</li></ul></div></div>
+      <div class="pour"><b>Bon pour</b><ul><li>l'assistant SAV qui retrouve une commande et répond</li><li>la question en langage courant transformée en recherche dans tes chiffres</li><li>l'assistant qui consulte deux sources et résume</li></ul></div>
+      <p class="regle"><strong>Règle d'or :</strong> renvoie les résultats des outils à l'agent comme des résultats, pas comme un nouveau message de ta part. Fixe à l'avance le format de la réponse, et une limite d'étapes.</p>
+    </div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es l'assistant du service client. Tu peux consulter une commande et préparer un remboursement. Réfléchis, agis, vérifie. Arrête-toi quand tu as la réponse, ou au bout de 8 étapes, et dis-moi où tu en es.</pre>
+    </div>
+    <div class="fiche reveal" id="p2">
+      <div class="fiche-h"><span class="fiche-n">02</span><div><h3>La chaîne</h3><p class="fiche-en">Prompt chaining · Un circuit fixe, une étape à la fois.</p></div></div>
+      <div class="chips"><span class="chip">Sonnet 5.5 : chaque étape et les contrôles</span></div>
+      <p>Des étapes spécialisées s'enchaînent toujours dans le même ordre, et ce que produit l'une sert d'entrée à la suivante. Ce n'est pas l'IA qui décide de l'ordre : c'est toi. Un contrôle entre deux étapes arrête les erreurs avant qu'elles ne s'accumulent.</p>
+      <div class="flux"><span>Document</span><i aria-hidden="true">→</i><span class="fort">Étape 1</span><i aria-hidden="true">→</i><span>Contrôle</span><i aria-hidden="true">→</i><span class="fort">Étape 2</span><i aria-hidden="true">→</i><span>Résultat</span></div>
+      <div class="quand"><div><b>Oui, quand</b><ul class="oui"><li>les étapes ne changent jamais d'ordre</li><li>chaque étape a une entrée et une sortie claires</li><li>la qualité compte plus que la vitesse</li></ul></div><div><b>Non, quand</b><ul class="non"><li>certaines demandes sautent des étapes</li><li>une seule étape suffit</li><li>le chemin dépend de la demande</li></ul></div></div>
+      <div class="pour"><b>Bon pour</b><ul><li>factures fournisseurs : lire, vérifier, saisir</li><li>contenu : transcrire, résumer, traduire</li><li>rapports : récupérer les chiffres, vérifier, rédiger</li></ul></div>
+      <p class="regle"><strong>Règle d'or :</strong> si l'ordre est toujours le même, fige-le. Ne fais pas recalculer le chemin à l'IA à chaque fois : dépense sur le travail, pas sur la décision.</p>
+    </div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Étape 1 : extrais de cette facture le fournisseur, la date, le montant HT, la TVA et le total, sous forme de liste.
+Étape 2 : vérifie que HT + TVA = total, et signale tout écart.
+Étape 3 : rédige la ligne de saisie avec les champs vérifiés.</pre>
+    </div>
+    <div class="fiche reveal" id="p3">
+      <div class="fiche-h"><span class="fiche-n">03</span><div><h3>L'aiguillage</h3><p class="fiche-en">Routing · Trier, puis envoyer au bon endroit.</p></div></div>
+      <div class="chips"><span class="chip">Haiku 5.5 : le tri</span><span class="chip">Sonnet 5.5 : les voies</span></div>
+      <p>Un modèle rapide et peu cher lit la demande et l'envoie vers une consigne spécialisée, ou vers un modèle moins cher quand c'est facile. Une voie par type de demande : chaque consigne reste précise, et la facture reste basse.</p>
+      <div class="flux"><span>Demande</span><i aria-hidden="true">→</i><span class="fort">Tri</span><i aria-hidden="true">→</i><span>Voie A, voie B ou modèle léger</span><i aria-hidden="true">→</i><span>Réponse</span></div>
+      <div class="quand"><div><b>Oui, quand</b><ul class="oui"><li>les demandes sont de types différents</li><li>le coût compte sur les demandes faciles</li><li>les catégories sont bien séparées</li></ul></div><div><b>Non, quand</b><ul class="non"><li>toutes les demandes suivent le même chemin</li><li>les catégories se chevauchent beaucoup</li><li>une seule consigne gère tout</li></ul></div></div>
+      <div class="pour"><b>Bon pour</b><ul><li>la boîte contact : facturation, panne ou demande commerciale</li><li>les questions simples à Haiku, les cas difficiles à Opus</li><li>le tri par niveau de risque</li><li>la langue détectée, puis la bonne consigne</li></ul></div>
+      <p class="regle"><strong>Règle d'or :</strong> laisse Haiku choisir la voie. Réserve Opus aux demandes qui en ont vraiment besoin, et garde une trace du tri pour l'ajuster plus tard.</p>
+    </div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Classe ce message dans une seule catégorie : facturation, panne, commercial, autre. Réponds par un seul mot. Ensuite, traite-le avec la consigne prévue pour cette catégorie.</pre>
+    </div>
+    <div class="fiche reveal" id="p4">
+      <div class="fiche-h"><span class="fiche-n">04</span><div><h3>Le travail en parallèle</h3><p class="fiche-en">Parallelization · Découper, tout lancer en même temps, fusionner.</p></div></div>
+      <div class="chips"><span class="chip">Sonnet 5.5 : les exécutants et la fusion</span></div>
+      <p>Les sous-tâches indépendantes tournent en même temps, pas l'une après l'autre. Une dernière étape fusionne les résultats. Variante : la même tâche tourne plusieurs fois et les réponses votent. Le résultat arrive plus vite, mais la facture monte.</p>
+      <div class="flux"><span>Demande</span><i aria-hidden="true">→</i><span class="fort">3 exécutants en même temps</span><i aria-hidden="true">→</i><span>Fusion</span><i aria-hidden="true">→</i><span>Résultat</span></div>
+      <div class="quand"><div><b>Oui, quand</b><ul class="oui"><li>les morceaux ne dépendent pas les uns des autres</li><li>le délai compte</li><li>un vote rend la réponse plus fiable</li></ul></div><div><b>Non, quand</b><ul class="non"><li>une étape a besoin du résultat d'une autre</li><li>le budget est serré</li><li>les morceaux modifient les mêmes données</li></ul></div></div>
+      <div class="pour"><b>Bon pour</b><ul><li>relire un contrat sous 3 angles à la fois</li><li>comparer plusieurs fournisseurs d'un coup</li><li>vérifier une réponse sensible en la faisant produire 3 fois</li></ul></div>
+      <p class="regle"><strong>Règle d'or :</strong> si les morceaux n'ont pas besoin les uns des autres, ne les fais jamais à la suite. Et plafonne le nombre d'exécutants, pour que la facture ne s'envole pas.</p>
+    </div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Relis ce contrat sous trois angles, en parallèle : les risques juridiques, les conditions de paiement, les délais. Puis fusionne les trois analyses en un seul rapport, avec les points à négocier en tête.</pre>
+    </div>
+    <div class="fiche reveal" id="p5">
+      <div class="fiche-h"><span class="fiche-n">05</span><div><h3>Le chef d'orchestre</h3><p class="fiche-en">Orchestrator · Un planificateur, plusieurs exécutants, une synthèse.</p></div></div>
+      <div class="chips"><span class="chip">Opus 5.5 : le chef</span><span class="chip">Sonnet 5.5 : les exécutants</span></div>
+      <p>Opus découpe la question en sous-tâches qu'on ne peut pas prévoir à l'avance, et lance un exécutant par angle, chacun dans sa propre conversation. Une synthèse fusionne leurs résumés en une seule réponse. La différence avec le travail en parallèle : ici, c'est l'IA qui décide du découpage.</p>
+      <div class="flux"><span>Question</span><i aria-hidden="true">→</i><span class="fort">Chef</span><i aria-hidden="true">→</i><span>Un exécutant par angle</span><i aria-hidden="true">→</i><span class="fort">Synthèse</span><i aria-hidden="true">→</i><span>Réponse</span></div>
+      <div class="quand"><div><b>Oui, quand</b><ul class="oui"><li>les sous-tâches ne sont pas connues à l'avance</li><li>la recherche est large et ouverte</li><li>les angles sont indépendants</li></ul></div><div><b>Non, quand</b><ul class="non"><li>plusieurs agents modifient le même document</li><li>le budget est serré</li><li>une seule consigne suffirait</li></ul></div></div>
+      <div class="pour"><b>Bon pour</b><ul><li>une étude de marché, un exécutant par concurrent</li><li>un audit, un exécutant par série de règles</li><li>une veille, un exécutant par sujet</li></ul></div>
+      <p class="regle"><strong>Règle d'or :</strong> les exécutants rendent des résumés, pas tout ce qu'ils ont lu. Seuls le chef et la synthèse voient l'ensemble : chaque conversation reste courte et peu chère.</p>
+    </div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Découpe cette question en 3 à 5 angles. Lance un exécutant par angle, chacun de son côté. Puis fusionne leurs résumés en une seule réponse.</pre>
+    </div>
+    <div class="fiche reveal" id="p6">
+      <div class="fiche-h"><span class="fiche-n">06</span><div><h3>Le duo rédacteur-correcteur</h3><p class="fiche-en">Evaluator-optimizer · Écrire, noter, corriger, recommencer.</p></div></div>
+      <div class="chips"><span class="chip">Sonnet 5.5 : le rédacteur</span><span class="chip">Opus 5.5 : le correcteur</span></div>
+      <p>Sonnet écrit un premier jet, Opus le note selon des critères clairs, et le texte est corrigé puis renoté jusqu'à ce qu'il passe, ou jusqu'à la limite de tours. La qualité qu'un seul passage n'atteint pas, une boucle peut l'atteindre.</p>
+      <div class="flux"><span class="fort">Rédacteur</span><i aria-hidden="true">→</i><span>Premier jet</span><i aria-hidden="true">→</i><span class="fort">Correcteur</span><i aria-hidden="true">→</i><span>Corrections</span><i aria-hidden="true">→</i><span>Validé</span></div>
+      <div class="quand"><div><b>Oui, quand</b><ul class="oui"><li>il existe une barre de qualité claire</li><li>le texte s'améliore avec la critique</li><li>le gain vaut le coût</li></ul></div><div><b>Non, quand</b><ul class="non"><li>la qualité ne se mesure pas</li><li>un seul passage suffit</li><li>tu n'as pas de temps à y consacrer</li></ul></div></div>
+      <div class="pour"><b>Bon pour</b><ul><li>une proposition commerciale qui compte</li><li>une traduction contrôlée en la retraduisant</li><li>des données nettoyées puis revérifiées</li></ul></div>
+      <p class="regle"><strong>Règle d'or :</strong> la boucle a besoin d'une condition d'arrêt et d'un nombre maximum de tours, sinon elle ne s'arrête jamais. Et la note se donne sur des critères écrits, jamais au feeling.</p>
+    </div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Rédige ce mail. Note-le de 1 à 5 sur l'exactitude et la clarté. S'il a moins de 5, liste les corrections et réécris-le. Arrête-toi quand il a 5, ou au bout de 3 tours.</pre>
+    </div>
+    <div class="fiche reveal" id="p7">
+      <div class="fiche-h"><span class="fiche-n">07</span><div><h3>L'équipement</h3><p class="fiche-en">The harness · Autour du modèle : outils, consignes, garde-fous.</p></div></div>
+      <div class="chips"><span class="chip">Tous les modèles : Opus, Sonnet et Haiku 5.5</span></div>
+      <p>Le modèle est le moteur, l'équipement est la voiture. Peu d'outils, chacun avec un seul rôle et des messages d'erreur qui expliquent quoi corriger. Des consignes courtes, les documents chargés seulement quand il en a besoin. Un espace isolé où il travaille, et des garde-fous qui se déclenchent à chaque action. Les 5 pièces d'un agent 24/7 en font partie.</p>
+      <div class="flux"><span>Outils</span><i aria-hidden="true">→</i><span>Consignes</span><i aria-hidden="true">→</i><span>Garde-fous</span><i aria-hidden="true">→</i><span>Permissions</span><i aria-hidden="true">→</i><span class="fort">Le modèle</span></div>
+      <div class="quand"><div><b>Oui, quand</b><ul class="oui"><li>tout agent qui travaille pour de vrai</li><li>les longues sessions</li><li>les actions qui touchent un vrai logiciel</li></ul></div><div><b>Non, quand</b><ul class="non"><li>une consigne ponctuelle</li><li>il n'y a rien à exécuter</li><li>un essai jetable</li></ul></div></div>
+      <div class="pour"><b>Bon pour</b><ul><li>l'agent qui saisit dans ton logiciel, vérifié après chaque saisie</li><li>l'agent qui touche à tes comptes, où chaque action sensible demande la permission</li><li>les longues sessions, avec résumé et mémoire</li></ul></div>
+      <p class="regle"><strong>Règle d'or :</strong> avant chaque action, les mots de passe sont bloqués. Après chaque modification, une vérification automatique passe. Sans exception. Et la simple lecture ne demande jamais la permission.</p>
+    </div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Fais l'inventaire de tes outils, regroupe ceux qui font doublon, et ajoute deux garde-fous : bloquer tout mot de passe avant une action, et vérifier le résultat après chaque modification.</pre>
+    </div>
+    <div class="fiche reveal" id="p8">
+      <div class="fiche-h"><span class="fiche-n">08</span><div><h3>Les tests de contrôle</h3><p class="fiche-en">Evals · Noter chaque changement, garder ce qui gagne.</p></div></div>
+      <div class="chips"><span class="chip">Opus 5.5 : le juge</span></div>
+      <p>On n'améliore pas ce qu'on ne mesure pas. Chaque changement de consignes ou d'équipement est noté sur une série fixe de vraies tâches dont on connaît la bonne réponse : taux de réussite, coût, nombre d'étapes. Seuls les changements qui font monter la note restent.</p>
+      <div class="flux"><span>Série de vraies tâches</span><i aria-hidden="true">→</i><span>Note avant</span><i aria-hidden="true">→</i><span class="fort">Le changement</span><i aria-hidden="true">→</i><span>Note après</span><i aria-hidden="true">→</i><span>On garde si ça monte</span></div>
+      <div class="quand"><div><b>Oui, quand</b><ul class="oui"><li>tu modifies souvent ton agent</li><li>une erreur coûte cher</li><li>l'agent tourne pour de vrai</li></ul></div><div><b>Non, quand</b><ul class="non"><li>un essai jetable</li><li>aucune tâche ne se répète</li><li>un projet ponctuel</li></ul></div></div>
+      <div class="pour"><b>Bon pour</b><ul><li>comparer deux versions de consignes sur la même série</li><li>changer de modèle en le testant sur tes vraies tâches</li><li>régler combien de messages un agent 24/7 t'envoie, comme le conseille Anthropic</li></ul></div>
+      <p class="regle"><strong>Règle d'or :</strong> garde une trace de chaque passage pour pouvoir rejouer un échec. Garde ce qui marque le plus de points, jette le reste, et ne te fie jamais à un seul essai.</p>
+    </div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À donner à Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>Fais passer ma série de 20 tâches avant et après ce changement. Donne le taux de réussite, le coût et le nombre d'étapes. Garde le changement seulement si la note monte.</pre>
+    </div>
+    <h2 class="reveal" id="commencer">Par où commencer cette semaine</h2>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Choisis une seule tâche</h3><p>Répétitive, déclenchée par un événement, et pénible à suivre à la main : les relances de devis, les factures impayées, le point du matin.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Écris ses consignes sur une page</h3><p>Ce qu'il fait, ce qu'il ne fait jamais, le ton à employer, et quand il doit te demander.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Commence par un rendez-vous fixe</h3><p>Une tâche planifiée chaque matin, qui te prépare le point. C'est le plus simple, et tu vois tout de suite ce qu'il a compris.</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Ajoute la boîte de réception</h3><p>Tes mails, tes formulaires, ton logiciel de devis. L'agent n'attend plus l'heure : il réagit.</p></div></div>
+      <div class="etape"><div class="etape-n">5</div><div><h3>Élargis ses permissions peu à peu</h3><p>Au début, il te demande presque tout. Chaque semaine, ce qui se passe bien passe dans la colonne «&nbsp;il y va seul&nbsp;».</p></div></div>
+    </div>
+    <p class="reveal">Pour la deuxième étape, donne cette consigne à Claude. Il te pose ses questions, puis te rend la fiche complète de ton agent, pièce par pièce :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Le prompt pour concevoir ton agent 24/7</span><button class="copy" type="button">Copier</button></div>
+<pre>Je veux créer un agent IA qui tourne 24/7 pour mon entreprise. Il doit s'occuper de : [décris la tâche, par exemple le suivi des devis envoyés].
+
+Aide-moi à le concevoir avec la méthode des 5 pièces d'Anthropic. Pose-moi d'abord tes questions, une par une (5 au maximum), puis rends-moi une fiche avec :
+
+1. La boîte de réception : les événements qui doivent le réveiller, et d'où ils viennent.
+2. Les réveils : les rendez-vous fixes que je pose, et les relances qu'il peut se poser lui-même.
+3. La mémoire : mes consignes, ce qu'il doit retenir de moi, ce qu'il m'a déjà dit, l'avancement de chaque tâche. Seulement ce qu'il ne peut pas retrouver dans mes outils.
+4. Les permissions : ce qu'il fait seul, ce qui attend mon accord, ce qui lui est interdit.
+5. La boîte d'envoi : quand il m'écrit, sous quelle forme, et quand il se tait.
+
+Termine par la façon la plus simple de l'organiser (agent seul, chaîne, aiguillage...) et explique pourquoi elle suffit.</pre>
+    </div>
+    <div class="callout win reveal"><b>À retenir :</b> un agent 24/7 n'est pas une IA qui tourne en permanence. C'est une IA qui dort, se réveille au bon moment, fait sa tâche, note ce qu'elle a appris et te rend compte. Cinq pièces suffisent, et la plus importante est souvent la plus simple : ce qu'il a le droit de faire seul.</div>
+    <p class="plus reveal">Pour aller plus loin : <a href="/blog/creer-agent-ia">créer un agent IA, gratuit, sans code ou sur mesure</a>, <a href="/ressources/entreprise-agents-ia-claude">une entreprise entière dans Claude en 24 agents</a>, et le guide original d'Anthropic, <a href="https://claude.com/fr/resources/articles/building-always-on-agents" target="_blank" rel="noopener">«&nbsp;Building always-on agents&nbsp;»</a> (en anglais).</p>
+    <script>
+      (function(){
+        document.querySelectorAll('.prompt .copy').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var pre = btn.closest('.prompt').querySelector('pre');
+            var text = pre.innerText;
+            var done = function(){ var old = btn.textContent; btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1700); };
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); }); }
+            else { fallback(text, done); }
+          });
+        });
+        function fallback(text, done){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+      })();
+    </script>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/6-agents-ia-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Monter une équipe de 6 agents IA dans Claude</a></li>
+    <li><a href="/ressources/equipe-55-agents-claude-code" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Monter une équipe de 55 agents IA dans Claude Code</a></li>
+    <li><a href="/ressources/3-paliers-agents-ia" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Agent IA à 500 €, 4 000 € ou 12 000 € : les 3 paliers</a></li>
+    <li><a href="/ressources/guide-automatisation-2026" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Automatiser son entreprise avec Claude et l'orchestration IA</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>
