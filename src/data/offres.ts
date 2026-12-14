@@ -111,6 +111,12 @@ export const OFFRES_DETAIL: Record<"crm" | "erp", OffreDetail> = {
     guides: [
       SIMULATEUR_GUIDE,
       {
+        href: "/blog/remplacer-excel-logiciel-metier",
+        title: "Remplacer Excel par un logiciel",
+        text: "Quand sortir d'Excel, par quoi le remplacer (sans code, ERP, sur mesure), combien ça coûte et comment migrer sans rien perdre.",
+        cta: "Lire l'article",
+      },
+      {
         href: "/blog/crm-gratuit",
         title: "Quel CRM gratuit choisir",
         text: "HubSpot, Zoho, Odoo, Twenty… les CRM gratuits qui s'intègrent à l'IA, comparés, et quand passer au sur mesure.",
@@ -231,6 +237,12 @@ export const OFFRES_DETAIL: Record<"crm" | "erp", OffreDetail> = {
     projetPhare: true,
     guides: [
       SIMULATEUR_GUIDE,
+      {
+        href: "/blog/remplacer-excel-logiciel-metier",
+        title: "Remplacer Excel par un logiciel",
+        text: "Quand sortir d'Excel, par quoi le remplacer (sans code, ERP, sur mesure), combien ça coûte et comment migrer sans rien perdre.",
+        cta: "Lire l'article",
+      },
       {
         href: "/ressources/logiciel-sur-mesure-ia",
         title: "Un logiciel qui s'adapte à votre entreprise",

@@ -907,6 +907,12 @@ export const GUIDES = {
     text: "Nos prix, de 2\u00a0500 à 10\u00a0000\u00a0€, ce qui les fait varier, et un simulateur pour estimer votre budget en une minute.",
     cta: "Estimer mon budget",
   },
+  remplacerExcel: {
+    href: "/blog/remplacer-excel-logiciel-metier",
+    title: "Remplacer Excel par un logiciel",
+    text: "Quand sortir d'Excel, par quoi le remplacer (sans code, ERP, sur mesure), combien ça coûte et comment migrer sans rien perdre.",
+    cta: "Lire l'article",
+  },
   prixAgent: {
     href: "/blog/prix-agent-ia",
     title: "Combien coûte un agent IA",
