@@ -35,7 +35,7 @@ CLUSTERS = {
     "agents": ["6-agents-ia-claude", "equipe-55-agents-claude-code", "3-paliers-agents-ia", "guide-automatisation-2026", "150-templates-n8n-claude",
                "hermes-cloud", "hermes-agent-cloud", "carte-hermes-agent", "hermes-17-prompts",
                "hermes-automation-templates", "hermes-livrables-office", "agent-ia-whatsapp-production",
-               "agent-whatsapp-claude-kapso", "whatsapp-registres-etat", "agent-reach", "cowork-sans-toi", "entreprise-agents-ia-claude"],
+               "agent-whatsapp-claude-kapso", "whatsapp-registres-etat", "agent-reach", "cowork-sans-toi", "entreprise-agents-ia-claude", "agent-ia-24-7-claude"],
     "clients": ["16-canaux-acquisition", "7-canaux-clients-ia", "attirer-clients-sans-demarcher",
                 "prospects-google-maps", "scrapegraph-prospection", "scraping-open-source", "obscura-scraper",
                 "linkedin-skills-claude", "monetiser-competences-ia", "niches-ia-2026", "marche-formation-conseil-ia",
@@ -47,7 +47,9 @@ END = "<!-- ============ /À LIRE AUSSI ============ -->"
 LINK = 'style="color:var(--ink);text-decoration:underline;text-underline-offset:3px"'
 
 pages = sorted(p.parent.name for p in root.glob("*/index.html"))
-targets = [s for s in pages if not s.endswith("-instagram")]  # tunnel Instagram : on n'y touche pas
+# Fusions en noindex hors hub (guides BTP et Google/Microsoft, 08-09/12/2026) : leur bloc reste tel quel.
+HORS_MAILLAGE = {"guide-btp-claude", "guide-claude-google-microsoft"}
+targets = [s for s in pages if not s.endswith("-instagram") and s not in HORS_MAILLAGE]  # tunnel Instagram : on n'y touche pas
 assigned = [s for c in CLUSTERS.values() for s in c]
 dups = [s for s, n in Counter(assigned).items() if n > 1]
 missing = sorted(set(targets) - set(assigned))
