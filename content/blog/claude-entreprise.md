@@ -2,6 +2,7 @@
 titre: "Claude en entreprise : Team ou Enterprise, prix et RGPD"
 description: "Claude Team dès 2 personnes, Enterprise dès 20 sièges : les prix vérifiés le 4 décembre 2026, vos données, le RGPD et la méthode pour déployer Claude en PME."
 date: 2026-12-04
+maj: 2026-12-16
 categorie: formation
 mot_cle: "claude entreprise"
 offre: /formation-ia
