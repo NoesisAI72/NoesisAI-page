@@ -136,6 +136,10 @@ export const OFFRES_DETAIL: Record<"crm" | "erp", OffreDetail> = {
           a: "De 2 500 € à environ 10 000 € HT pour une PME, selon le nombre d'utilisateurs, les étapes de vente couvertes et les connexions à vos outils. Il n'y a pas de licence par utilisateur. Restent l'hébergement, quelques dizaines d'euros par mois, et l'usage de l'IA si le CRM en contient.",
         },
         {
+          q: "Comment obtenir un devis pour un projet de CRM ?",
+          a: "Tout commence par un premier échange de 30 minutes, offert et sans engagement : vous nous montrez comment vous vendez aujourd'hui, avec vos outils et vos fichiers. Nous définissons ensuite avec vous le périmètre du CRM (écrans, données, rôles, connexions), puis le périmètre, le planning et le budget sont validés avant la première ligne de code. Pour une PME, comptez de 2\u00a0500 à environ 10\u00a0000\u00a0€ HT ; le simulateur de prix donne une première fourchette en une minute.",
+        },
+        {
           q: "Un CRM gratuit ne suffit-il pas ?",
           a: "Pour démarrer seul ou à deux, souvent si. Le sur mesure se justifie quand plusieurs personnes vendent, que vos étapes sortent des cases prévues, ou que les licences et les ressaisies coûtent cher. Notre comparatif des CRM gratuits vous aide à trancher.",
         },

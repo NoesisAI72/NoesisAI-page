@@ -130,6 +130,19 @@ Pensez aussi à votre [registre des traitements](https://www.cnil.fr/fr/RGPD-le-
 
 Si vos données doivent rester en Europe, Claude Team et Enterprise ne le permettent pas aujourd'hui. Deux pistes : anonymiser ce qui est sensible avant de le confier à Claude, ou choisir une IA hébergée en Europe ou chez vous. Notre comparatif de [la meilleure IA pour votre entreprise](/blog/meilleure-ia) liste les offres concernées.
 
+### La charte d'usage de Claude : ce qu'elle doit contenir
+
+La charte tient en une ou deux pages, lue et acceptée par chaque utilisateur. Dans une PME, elle répond à six questions :
+
+1. **Qui a accès, et avec quel compte** : uniquement des comptes professionnels de l'offre Team ou Enterprise, jamais un compte personnel.
+2. **Ce qu'on peut confier à Claude** : rédiger, résumer, analyser des documents internes, préparer une offre ou un compte rendu.
+3. **Ce qu'on n'y met jamais** : secrets d'affaires, données sensibles (santé, coordonnées bancaires), documents qu'un client vous a confiés sous confidentialité.
+4. **La relecture** : une personne vérifie toute réponse avant de l'envoyer à un client ou de s'en servir pour décider.
+5. **Les connecteurs** : quels outils de l'entreprise Claude peut lire (messagerie, Drive, CRM), et qui autorise un nouveau branchement.
+6. **À qui s'adresser** en cas de doute ou d'erreur : un référent IA, et votre DPO si vous en avez un.
+
+Relisez-la à chaque nouvel usage ou nouveau connecteur : c'est elle qui transforme les recommandations de la CNIL en règles que l'équipe applique.
+
 ## Déployer Claude dans votre entreprise : la méthode en 5 étapes
 
 Acheter des sièges prend cinq minutes. Faire en sorte que l'équipe s'en serve encore dans trois mois, c'est un autre travail. La règle que nous appliquons en mission : on ne commence jamais par l'outil.

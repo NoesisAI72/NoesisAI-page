@@ -49,6 +49,8 @@ Deux classements font référence. L'[indice d'intelligence d'Artificial Analysi
 
 Sur LMArena (relevé du 11 novembre 2026), Gemini 4 Carbon passe devant. Les deux classements racontent la même histoire : trois éditeurs américains se tiennent de près, et les modèles ouverts, chinois en tête, ont environ quatre mois de retard selon l'institut [Epoch AI](https://epoch.ai/data-insights/open-closed-eci-gap).
 
+ChatGPT, Claude, Gemini, Copilot et Mistral sont toutes des IA génératives : elles produisent du texte, des fichiers ou des images à partir de votre demande. Sur ces tests, l'IA générative la plus performante en 2026 est Claude Fable 5.2, suivie de près par les modèles d'OpenAI et de Google.
+
 ### Ce que les classements ne disent pas
 
 Ces scores mesurent le modèle le plus puissant de chaque éditeur, réglé au maximum. Ce n'est presque jamais celui que vous utilisez avec un abonnement à 20 € :
@@ -92,6 +94,10 @@ C'est la question que les comparatifs oublient : que deviennent vos données, et
 Prix relevés sur les pages officielles le 18 novembre 2026 : [ChatGPT](https://chatgpt.com/fr-FR/pricing/), [Claude](https://claude.com/fr/pricing), [Google AI](https://one.google.com/intl/fr_fr/about/google-ai-plans/), [Google Workspace](https://workspace.google.com/pricing?hl=fr), [Microsoft 365 Copilot](https://www.microsoft.com/fr-fr/copilot/solutions/business) et [Mistral](https://mistral.ai/pricing/). Certaines pages ne précisent pas si les prix sont HT ou TTC. Microsoft affiche aussi un prix de lancement de 15,60 € HT jusqu'au 31 décembre 2026, valable la première année.
 
 Deux changements à noter avant de choisir. Les [GPT personnalisés de ChatGPT s'arrêtent le 11 décembre 2026](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq), sur toutes les offres : ils sont remplacés par des plugins. Et Microsoft prévoit d'[activer Claude par défaut dans Microsoft 365 Copilot](https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor) pour les entreprises européennes le 9 décembre 2026, sauf refus de l'administrateur.
+
+### Quel est le meilleur abonnement IA ?
+
+Il n'y a pas de meilleur abonnement dans l'absolu, mais un bon abonnement pour vos outils. En individuel, les offres se valent autour de 20 € par mois : Claude Pro, ChatGPT Plus et Google AI Pro ; Vibe Pro de Mistral est la moins chère du tableau (14,99 $ HT). Pour une équipe, prenez l'offre professionnelle de l'outil que vous utilisez déjà, parce qu'elle n'entraîne pas les modèles sur vos données par défaut : Google Workspace Business Standard (13,60 € par personne et par mois en annuel) si vous travaillez dans Gmail et Docs, Microsoft 365 Copilot Business (18,20 € HT, en option de Microsoft 365) si vous travaillez dans Outlook et Teams, sinon Claude Team (18 € HT en annuel) ou ChatGPT Business (20 $ en annuel). Les offres plus chères, comme Google AI Ultra à 99,99 € par mois, ne se justifient que pour des usages avancés.
 
 ## Quelle est la meilleure IA gratuite ?
 
