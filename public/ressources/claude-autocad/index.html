@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/claude-autocad">
+<title>Brancher Claude à AutoCAD : les 4 connecteurs gratuits, pas à pas - NoesisAI</title>
+<meta name="description" content="Brancher Claude à AutoCAD avec un connecteur gratuit : les 4 connecteurs comparés selon ta version d&#x27;AutoCAD, l&#x27;installation, la première demande, les limites et la méthode pour qu&#x27;il dessine à ta façon.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Brancher Claude à AutoCAD : les 4 connecteurs gratuits, pas à pas">
+<meta property="og:description" content="Brancher Claude à AutoCAD avec un connecteur gratuit : les 4 connecteurs comparés selon ta version d&#x27;AutoCAD, l&#x27;installation, la première demande, les limites et la méthode pour qu&#x27;il dessine à ta façon.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#7c3aed;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/claude-autocad">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/claude-autocad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brancher Claude à AutoCAD : les 4 connecteurs gratuits, pas à pas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brancher Claude à AutoCAD : les 4 connecteurs gratuits, pas à pas">
+<meta name="twitter:description" content="Brancher Claude à AutoCAD avec un connecteur gratuit : les 4 connecteurs comparés selon ta version d&#x27;AutoCAD, l&#x27;installation, la première demande, les limites et la méthode pour qu&#x27;il dessine à ta façon.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/claude-autocad.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://noesisai.fr/ressources/claude-autocad#article", "headline": "Brancher Claude à AutoCAD : les 4 connecteurs gratuits, pas à pas", "description": "Brancher Claude à AutoCAD avec un connecteur gratuit : les 4 connecteurs comparés selon ta version d'AutoCAD, l'installation, la première demande, les limites et la méthode pour qu'il dessine à ta façon.", "image": "https://noesisai.fr/ressources/og/claude-autocad.jpg", "url": "https://noesisai.fr/ressources/claude-autocad", "mainEntityOfPage": "https://noesisai.fr/ressources/claude-autocad", "inLanguage": "fr-FR", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Ugo Sartini", "url": "https://noesisai.fr/a-propos", "sameAs": ["https://www.linkedin.com/in/ugo-sartini-automatisation-ia/", "https://www.instagram.com/ugoia2025/"]}, "publisher": {"@type": "Organization", "name": "NoesisAI", "url": "https://noesisai.fr/", "logo": {"@type": "ImageObject", "url": "https://noesisai.fr/logos/noesis-mark.png", "width": 350, "height": 350}}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noesisai.fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://noesisai.fr/ressources"}, {"@type": "ListItem", "position": 3, "name": "Brancher Claude à AutoCAD : les 4 connecteurs gratuits, pas à pas", "item": "https://noesisai.fr/ressources/claude-autocad"}]}]}</script>
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Brancher Claude à AutoCAD : les 4 connecteurs gratuits, pas à pas</h1>
+    <p class="sub">Faire dessiner Claude sur tes plans : le connecteur à choisir selon ta version d'AutoCAD, la partie à confier à ton informaticien, la première demande, les limites, et ce qu'il faut lui apprendre pour qu'il dessine à ta façon. À jour au 18 décembre 2026.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource (scoping local) --- */
+      main.resource .wrap p a,main.resource .callout a,main.resource td a,main.resource .liste a,main.resource .etape a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2,.resource h3{scroll-margin-top:24px}
+      .resource h2{display:flex;align-items:baseline}
+      .resource .plus{font-size:14.5px;line-height:1.65}
+      .resource .legende{font-size:13.5px;color:var(--ink-3);margin:-4px 0 22px}
+      .numtag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--ink);margin-right:12px}
+      .som{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+      .som>a{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.3;text-decoration:none;transition:border-color .15s,transform .15s}
+      .som>a:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+      .som b{flex:0 0 30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:14px}
+      .som small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:2px}
+      .flux{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 22px;padding:12px;background:#fff;border:1px solid var(--line-soft);border-radius:12px}
+      .flux span{font-size:13.5px;font-weight:600;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+      .flux span.fort{color:var(--ink);background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.35)}
+      .flux i{font-style:normal;color:var(--ink-3);font-size:14px}
+      .liste{margin:6px 0 20px;padding-left:20px}
+      .resource .liste li{margin:0 0 10px;font-size:16px;line-height:1.65;color:var(--ink-2)}
+      .resource .liste li strong{color:var(--ink)}
+      .etapes{display:grid;gap:10px;margin:18px 0}
+      .etape{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px}
+      .etape-n{min-width:32px;height:32px;padding:0 8px;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+      .resource .etape h3{margin:4px 0 3px;font-size:16.5px}
+      .resource .etape p{margin:0;font-size:15px;line-height:1.6;min-width:0}
+      .resource .etape p.dit{margin-top:8px;padding:9px 12px;background:#fff;border:1px solid var(--line-soft);border-radius:10px;color:var(--ink);font-size:14.5px}
+      .choix{display:grid;gap:10px;margin:14px 0 22px}
+      .choix>div{display:grid;grid-template-columns:minmax(0,40%) 1fr;gap:4px 18px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px;align-items:start}
+      .choix .si{font-size:14.5px;line-height:1.5;color:var(--ink);font-weight:600;grid-row:span 2}
+      .choix b{font-family:'Poppins',sans-serif;font-size:16px;color:var(--accent-a)}
+      .choix b+span{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+      .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 22px}
+      .duo>div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+      .duo b{display:block;font-family:'Poppins',sans-serif;font-size:16px;color:var(--ink);margin-bottom:6px}
+      .duo ul{margin:0;padding-left:18px}
+      .resource .duo li{font-size:14.5px;line-height:1.55;color:var(--ink-2);margin:0 0 5px}
+      .resource h3.route{font-size:19px;margin:32px 0 6px}
+      .route-multi{margin:26px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:0 18px}
+      .route-multi[open]{padding-bottom:4px}
+      .route-multi>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;line-height:1.35;color:var(--ink)}
+      .route-multi>summary::-webkit-details-marker{display:none}
+      .route-multi>summary small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:13.5px;color:var(--ink-2);margin-top:3px}
+      .route-multi>summary::after{content:"+";flex:0 0 30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ink-2)}
+      .route-multi[open]>summary::after{content:"2"}
+      .route-multi>p{font-size:15.5px}
+      table.cad td{vertical-align:top;font-size:14.5px}
+      table.cad td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+      .prompt{background:#fff;border:1px solid var(--line);border-radius:13px;margin:12px 0 22px;overflow:hidden}
+      .prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border-bottom:1px solid var(--line-soft)}
+      .prompt-tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .prompt-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-a)}
+      .prompt .copy{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;transition:color .15s,border-color .15s,background .15s;white-space:nowrap}
+      .prompt .copy:hover{color:var(--ink);border-color:var(--ink-3)}
+      .prompt .copy.done{color:var(--green);border-color:rgba(4,120,87,.45);background:rgba(4,120,87,.06)}
+      .prompt pre{margin:0;padding:16px 16px 18px;font-family:ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace;font-size:13.5px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+      .route-multi code{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13.5px;font-style:normal;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-variant-ligatures:none;white-space:nowrap}
+      @media(max-width:700px){
+        .duo{grid-template-columns:1fr}
+        .choix>div{grid-template-columns:1fr}
+        .choix .si{grid-row:auto}
+      }
+      @media(max-width:600px){
+        .som{grid-template-columns:1fr;gap:8px}
+        table.cad,table.cad tbody,table.cad tr{display:block;width:auto}
+        table.cad thead{display:none}
+        table.cad tr{padding:12px 0;border-bottom:1px solid var(--line-soft)}
+        .resource table.cad td{display:block;width:auto;border:0;padding:0}
+        .resource table.cad td+td{margin-top:4px}
+        .resource table.cad td[data-l]::before{content:attr(data-l) " : ";font-weight:600;color:var(--ink)}
+      }
+    </style>
+    <p class="lead reveal">Avec un connecteur, tu écris à Claude et le trait apparaît sur ton plan, dans AutoCAD. Quatre connecteurs existent, ils sont gratuits et ils s'installent sur ton poste.</p>
+    <p class="reveal">Mais un connecteur seul dessine ce que tu lui demandes, rien de plus. Il ne connaît ni tes calques, ni tes blocs, ni tes règles : il peut très bien poser une prise dans une douche. Ce guide couvre les deux étapes : le brancher, puis lui apprendre ta façon de dessiner. C'est la deuxième qui fait gagner du temps.</p>
+    <nav class="som reveal" aria-label="Sommaire">
+      <a href="#pre-requis"><b>1</b><span>Ce qu'il te faut<small>Windows, AutoCAD, l'appli Claude</small></span></a>
+      <a href="#connecteurs"><b>2</b><span>Choisir ton connecteur<small>Selon ta version d'AutoCAD</small></span></a>
+      <a href="#installation"><b>3</b><span>L'installation<small>La partie à confier à ton informaticien</small></span></a>
+      <a href="#premiere-demande"><b>4</b><span>La première demande<small>Sur une copie, jamais l'original</small></span></a>
+      <a href="#limites"><b>5</b><span>Ce qu'il ne fait pas<small>Les limites à connaître</small></span></a>
+      <a href="#methode"><b>6</b><span>Lui apprendre ta méthode<small>Le vrai gain</small></span></a>
+    </nav>
+    <h2 class="reveal" id="principe">Comment ça marche</h2>
+    <p class="reveal">Claude ne sait pas ouvrir AutoCAD tout seul. Il lui faut un <strong>connecteur</strong> (les techniciens disent «&nbsp;MCP&nbsp;») : un petit programme installé sur ton ordinateur, qui transmet les demandes de Claude à AutoCAD, puis lui renvoie ce qu'il voit sur le plan.</p>
+    <div class="flux reveal"><span>Tu écris ta demande</span><i aria-hidden="true">→</i><span>Claude</span><i aria-hidden="true">→</i><span class="fort">Le connecteur</span><i aria-hidden="true">→</i><span>AutoCAD</span><i aria-hidden="true">→</i><span>Le trait sur ton plan</span></div>
+    <h2 class="reveal" id="pre-requis"><span class="numtag">1</span>Ce qu'il te faut</h2>
+    <ul class="liste reveal">
+      <li><strong>Un ordinateur sous Windows.</strong> Les quatre connecteurs demandent Windows. Aucun ne pilote AutoCAD sur Mac.</li>
+      <li><strong>AutoCAD, installé sur ce poste.</strong> Ta version compte : elle décide du connecteur (voir l'étape 2).</li>
+      <li><strong>L'application Claude pour ordinateur</strong> (Claude Desktop). Le site claude.ai dans un navigateur ne suffit pas : le connecteur doit tourner sur la même machine qu'AutoCAD.</li>
+      <li><strong>Quelqu'un à l'aise avec l'installation d'un logiciel.</strong> Si ce n'est pas toi, transmets cette page à ton informaticien : la partie technique est rangée à part, à l'étape 3.</li>
+    </ul>
+    <div class="callout reveal"><b>Tu es sur Mac ?</b> Aucun connecteur ne pilote AutoCAD sur Mac. L'un d'eux, autocad-mcp, sait seulement fabriquer un fichier DXF sans AutoCAD. Si ton besoin est le métré, il existe une autre voie : faire lire tes plans DWG à Claude pour en sortir les quantités. Je l'ai testée sur un plan de maison, c'est <a href="/ressources/claude-metre-plan-dwg">cette ressource</a>.</div>
+    <h2 class="reveal" id="connecteurs"><span class="numtag">2</span>Choisis ton connecteur</h2>
+    <p class="reveal">Les quatre sont gratuits et leur code est public sur GitHub. Ils sont écrits par des indépendants ou de petites entreprises, <strong>pas par Autodesk ni par Anthropic</strong> (l'entreprise qui fait Claude).</p>
+    <table class="matrix cad reveal">
+      <thead><tr><th>Connecteur</th><th>Pour quel logiciel</th><th>Installation</th><th>Son point fort</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/AnCode666/multiCAD-mcp" target="_blank" rel="noopener">multiCAD-mcp</a></td><td data-l="Pour quel logiciel">AutoCAD 2018 ou plus récent, et aussi ZWCAD, GstarCAD et BricsCAD</td><td data-l="Installation">Quelques lignes de commande</td><td data-l="Son point fort">Le plus polyvalent. C'est celui détaillé à l'étape 3.</td></tr>
+        <tr><td><a href="https://github.com/puran-water/autocad-mcp" target="_blank" rel="noopener">autocad-mcp</a></td><td data-l="Pour quel logiciel">AutoCAD LT 2024 ou plus récent</td><td data-l="Installation">Quelques lignes de commande</td><td data-l="Son point fort">Le seul prévu pour AutoCAD LT. Sait aussi fabriquer un fichier DXF sans AutoCAD.</td></tr>
+        <tr><td><a href="https://github.com/LokmenoWer/best-cad-mcp" target="_blank" rel="noopener">best-cad-mcp</a></td><td data-l="Pour quel logiciel">AutoCAD (2020 ou plus récent conseillé)</td><td data-l="Installation">Une ligne de commande</td><td data-l="Son point fort">Prépare ses modifications en plusieurs étapes, les vérifie, puis les exécute. Ses auteurs le disent en version bêta.</td></tr>
+        <tr><td><a href="https://github.com/bimwright/dwg-mcp" target="_blank" rel="noopener">dwg-mcp</a></td><td data-l="Pour quel logiciel">AutoCAD 2022 à 2027</td><td data-l="Installation">Un programme d'installation Windows</td><td data-l="Son point fort">Un mode «&nbsp;lecture seule&nbsp;» pour commencer sans rien risquer.</td></tr>
+      </tbody>
+    </table>
+    <p class="legende reveal">Ce que chacun sait faire vient de sa notice sur GitHub, relue le 18 décembre 2026.</p>
+    <p class="reveal"><strong>Lequel prendre ?</strong> Pars de ta situation :</p>
+    <div class="choix reveal">
+      <div><span class="si">Tu as AutoCAD LT</span><b>autocad-mcp</b><span>C'est le seul des quatre dont la notice prévoit AutoCAD LT, à partir de la version 2024.</span></div>
+      <div><span class="si">Tu as AutoCAD 2022 ou plus récent, et personne de technique sous la main</span><b>dwg-mcp</b><span>Il s'installe avec un programme, sans ligne de commande, et se branche à Claude par une extension. Commence en lecture seule.</span></div>
+      <div><span class="si">Tu travailles sous ZWCAD, GstarCAD ou BricsCAD, ou sous AutoCAD 2018 à 2021</span><b>multiCAD-mcp</b><span>Le seul qui pilote aussi ces logiciels, et le seul qui descend jusqu'à AutoCAD 2018.</span></div>
+      <div><span class="si">Tu veux le plus prudent sur de gros plans</span><b>best-cad-mcp</b><span>Il simule ses modifications avant de les faire. À garder pour plus tard : il est encore en bêta.</span></div>
+    </div>
+    <h2 class="reveal" id="installation"><span class="numtag">3</span>L'installation, à confier à ton informaticien</h2>
+    <p class="reveal">À faire une seule fois par poste. Si tu n'es pas à l'aise avec une fenêtre de commandes, transmets-lui cette étape telle quelle. Les deux chemins ci-dessous viennent des notices des connecteurs. Pour un autre connecteur, suivre la sienne : le principe est le même.</p>
+    <h3 class="route reveal" id="route-simple">Le chemin le plus simple : dwg-mcp (AutoCAD 2022 à 2027)</h3>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Télécharger le programme d'installation</h3><p>Sur la page <a href="https://github.com/bimwright/dwg-mcp/releases/latest" target="_blank" rel="noopener">des versions de dwg-mcp</a>, prendre le fichier Windows qui se termine par <em>.exe</em>.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Fermer AutoCAD, puis lancer le fichier</h3><p>Cocher tes versions d'AutoCAD. Pas besoin de droits d'administrateur. Le fichier n'est pas encore signé : Windows peut afficher un avertissement, et la notice explique comment vérifier qu'il n'a pas été modifié.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Brancher Claude</h3><p>Dans la même version, télécharger l'extension pour Claude Desktop (fichier <em>.mcpb</em>), puis l'installer dans Claude : Settings (Paramètres), Extensions, Advanced settings.</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Redémarrer Claude et ouvrir un plan</h3><p>Quitter complètement Claude, le rouvrir, puis ouvrir une copie de plan dans AutoCAD. Pour démarrer sans risque, la notice explique comment le lancer en lecture seule : Claude peut alors lire le plan, mais pas le modifier.</p></div></div>
+    </div>
+    <details class="route-multi reveal" id="route-multicad">
+      <summary><span>Le chemin polyvalent : multiCAD-mcp<small>AutoCAD 2018 et plus, ZWCAD, GstarCAD, BricsCAD · 5 étapes, avec des lignes de commande</small></span></summary>
+    <p><strong>1.</strong> Ouvrir <strong>PowerShell</strong> (menu Démarrer, taper «&nbsp;PowerShell&nbsp;»). Installer l'outil <strong>uv</strong>, qui prépare Python pour le connecteur :</p>
+    <div class="prompt">
+      <div class="prompt-bar"><span class="prompt-tag">PowerShell</span><button class="copy" type="button">Copier</button></div>
+<pre>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</pre>
+    </div>
+    <p><strong>2.</strong> Télécharger le connecteur et le préparer. Il faut que <strong>Git</strong> soit installé sur le poste.</p>
+    <div class="prompt">
+      <div class="prompt-bar"><span class="prompt-tag">PowerShell</span><button class="copy" type="button">Copier</button></div>
+<pre>git clone https://github.com/AnCode666/multiCAD-mcp.git
+cd multiCAD-mcp
+uv sync --dev
+uv run python -m pip install --upgrade pywin32</pre>
+    </div>
+    <p><strong>3.</strong> Dans l'application Claude, ouvrir les réglages : <strong>Settings</strong> (Paramètres), onglet <strong>Developer</strong> (Développeur), bouton <strong>Edit Config</strong>. Le fichier de configuration de Claude s'ouvre. Y coller ceci, en remplaçant les deux <code>C:\\chemin\\vers</code> par le dossier où le connecteur a été téléchargé, en gardant les doubles barres :</p>
+    <div class="prompt">
+      <div class="prompt-bar"><span class="prompt-tag">Configuration de Claude</span><button class="copy" type="button">Copier</button></div>
+<pre>{
+  "mcpServers": {
+    "multiCAD": {
+      "command": "C:\\chemin\\vers\\multiCAD-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\chemin\\vers\\multiCAD-mcp\\src\\server.py"]
+    }
+  }
+}</pre>
+    </div>
+    <p><strong>4.</strong> Enregistrer, puis <strong>quitter complètement Claude</strong> et le rouvrir. Fermer la fenêtre ne suffit pas : sous Windows, Claude reste ouvert près de l'horloge.</p>
+    <p><strong>5.</strong> Ouvrir AutoCAD. Le connecteur apparaît dans les outils de Claude.</p>
+    </details>
+    <h2 class="reveal" id="premiere-demande"><span class="numtag">4</span>Travaille sur une copie, puis fais ta première demande</h2>
+    <div class="callout warn reveal"><b>Ne branche jamais Claude sur l'original d'un plan.</b> Fais une copie du fichier, ouvre la copie dans AutoCAD et garde l'original fermé. Un connecteur peut lancer presque n'importe quelle commande dans AutoCAD, y compris effacer.</div>
+    <p class="reveal">Commence petit, pour vérifier que tout est branché :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Ta première demande</span><button class="copy" type="button">Copier</button></div>
+<pre>Crée un calque MURS s'il n'existe pas, puis dessine dessus un rectangle de 100 par 50, à partir du point 0,0.</pre>
+    </div>
+    <p class="reveal">Le rectangle apparaît sur ton plan ? Le connecteur marche. C'est pourtant la partie la moins intéressante. Sur un plan vide, avance ensuite <strong>une étape à la fois</strong>, et relis chaque étape avant de passer à la suivante :</p>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Répartir les pièces</h3><p class="dit">«&nbsp;Sur le calque CLOISONS, découpe ce rectangle en un séjour, une cuisine, deux chambres, une salle de bain et un WC. Écris le nom et la surface de chaque pièce en son centre.&nbsp;»</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Poser les meubles</h3><p class="dit">«&nbsp;Sur le calque MOBILIER, place les meubles de base de chaque pièce : lits, canapé, table, plan de travail, douche, WC.&nbsp;»</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Annoter</h3><p class="dit">«&nbsp;Sur le calque COTES, ajoute les cotes intérieures de chaque pièce.&nbsp;»</p></div></div>
+      <div class="etape"><div class="etape-n">4</div><div><h3>Tracer l'électricité</h3><p class="dit">«&nbsp;Sur le calque ELEC, pose les prises et les points lumineux de chaque pièce. Aucune prise dans la zone de la douche.&nbsp;»</p></div></div>
+      <div class="etape"><div class="etape-n">5</div><div><h3>Compter pour ton métré</h3><p class="dit">«&nbsp;Compte les prises et les points lumineux, pièce par pièce, et rends-moi un tableau pour mon métré.&nbsp;»</p></div></div>
+    </div>
+    <h2 class="reveal" id="limites"><span class="numtag">5</span>Ce que le connecteur ne fait pas</h2>
+    <ul class="liste reveal">
+      <li><strong>Il ne connaît pas ta méthode.</strong> Tes plans terminés, tes blocs, tes calques, tes cotes minimales : tant que Claude ne les a pas appris, il dessine à sa façon.</li>
+      <li><strong>Il se trompe.</strong> Sans tes règles, il peut poser une prise dans une douche. Chaque plan se relit, comme celui d'un débutant.</li>
+      <li><strong>Il ne signe rien.</strong> Le plan reste le tien, la responsabilité aussi.</li>
+      <li><strong>Il n'est pas officiel.</strong> Ces programmes ne viennent ni d'Autodesk ni d'Anthropic. Fais-les regarder par ton informaticien avant de les installer sur un poste de l'agence. Par exemple, dwg-mcp sait vérifier en ligne s'il existe une mise à jour, quand on le lui demande.</li>
+      <li><strong>Je ne les ai pas installés moi-même.</strong> Les étapes de ce guide viennent des notices des connecteurs, relues le 18 décembre 2026, pas d'un essai sur un poste Windows.</li>
+    </ul>
+    <h2 class="reveal" id="methode"><span class="numtag">6</span>Le vrai gain : lui apprendre ta méthode</h2>
+    <p class="reveal">C'est ce qui sépare un rectangle d'un plan dessiné à ta façon. Ta méthode se range dans une <strong>compétence</strong> (un «&nbsp;skill&nbsp;») : un manuel que Claude lit avant chaque plan. Ce qu'on y met :</p>
+    <div class="duo reveal">
+      <div><b>Ce que tu lui montres</b><ul><li>2 ou 3 plans terminés, typiques de ton agence</li><li>tes blocs : portes, fenêtres, sanitaires, prises</li><li>tes calques : noms, couleurs, ce qui va sur chacun</li></ul></div>
+      <div><b>Ce que tu lui écris</b><ul><li>tes cotes minimales et les passages que tu respectes</li><li>tes règles de placement : sanitaires, électricité, rangements</li><li>ta façon d'annoter, de nommer et de coter</li></ul></div>
+    </div>
+    <p class="reveal">Le plus simple pour l'écrire : laisser Claude t'interviewer. Colle cette consigne dans Claude, réponds à ses questions, et il te rend le manuel prêt à enregistrer comme compétence :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Le prompt pour écrire ta méthode</span><button class="copy" type="button">Copier</button></div>
+<pre>Je suis [architecte / bureau d'études / dessinateur] et je veux que tu dessines mes plans dans AutoCAD à ma façon.
+Aide-moi à écrire le manuel que tu liras avant chaque plan.
+
+Pose-moi d'abord tes questions, une par une (8 au maximum), sur :
+1. Mes calques : leurs noms, leurs couleurs, ce qui va sur chacun.
+2. Mes blocs : portes, fenêtres, sanitaires, électricité.
+3. Mes cotes minimales et les passages à respecter.
+4. Mes règles de placement : sanitaires, prises, points lumineux, rangements.
+5. Ma façon d'annoter, de nommer les pièces et de coter.
+
+Puis rends-moi le manuel en sections courtes, et termine par une liste de vérifications à faire sur chaque plan avant de me le rendre.</pre>
+    </div>
+    <p class="reveal">Tu peux aussi partir de l'existant : ouvre la copie d'un plan terminé dans AutoCAD, et demande à Claude «&nbsp;Lis ce plan et liste mes calques, mes blocs et les règles que tu en déduis.&nbsp;» Tu corriges sa liste, et elle rejoint le manuel. Autre façon de faire, sans rien écrire : <a href="/ressources/skills-claude-pme">filmer ton écran pendant que tu dessines</a>, et laisser Claude en tirer la compétence.</p>
+    <div class="callout win reveal"><b>À retenir :</b> le connecteur donne la main à Claude sur AutoCAD. Ta méthode, écrite pour lui, lui donne ta façon de dessiner. Commence sur une copie, en lecture seule si ton connecteur le permet, et relis chaque plan comme celui d'un débutant.</div>
+    <p class="plus reveal">Pour aller plus loin : <a href="/ressources/claude-metre-plan-dwg">le métré d'un plan DWG avec Claude</a>, <a href="/ressources/btp-metre-devis-appel-offres">métré, devis et appels d'offres avec Claude</a>, et <a href="/ressources/skills-claude-pme">apprendre une compétence à Claude en filmant ton écran</a>.</p>
+    <script>
+      (function(){
+        document.querySelectorAll('.prompt .copy').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var pre = btn.closest('.prompt').querySelector('pre');
+            var text = pre.innerText;
+            var done = function(){ var old = btn.textContent; btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1700); };
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); }); }
+            else { fallback(text, done); }
+          });
+        });
+        function fallback(text, done){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+      })();
+    </script>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/claude-de-ton-metier" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Le Claude de ton métier : la méthode qu&#x27;Anthropic applique au droit et à la finance</a></li>
+    <li><a href="/ressources/outil-metier-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Claude for Legal : comment marchent les nouveaux outils prêts à l&#x27;emploi</a></li>
+    <li><a href="/ressources/5-briques-claude-metier" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Les 5 briques qui transforment Claude en expert de ton métier</a></li>
+    <li><a href="/ressources/suite-bureautique-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">La suite bureautique de Claude : le guide PME, et ce qu'elle remplace vraiment</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>

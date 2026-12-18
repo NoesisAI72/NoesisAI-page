@@ -738,6 +738,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://noesisai.fr/ressources/claude-autocad</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <!-- blog:debut -->
   <url>
     <loc>https://noesisai.fr/blog</loc>
