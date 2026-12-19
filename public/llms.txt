@@ -33,6 +33,7 @@ Fiche complète (mise à jour : décembre 2026) : https://noesisai.fr/a-propos#e
 ## Blog
 
 - [Agent IA : définition, exemples et usages en entreprise](https://noesisai.fr/blog/agent-ia): Un agent IA reçoit un objectif, choisit ses étapes et agit dans vos outils. Définition, exemples en PME et test en 5 questions pour savoir s'il vous en faut un.
+- [Application métier : SaaS ou développement sur mesure ?](https://noesisai.fr/blog/application-metier): Logiciel SaaS ou application métier sur mesure : coût sur 3 ans, adaptation à vos process, données, évolutions et IA. La comparaison honnête pour une PME.
 - [Automatisation IA en PME : par où commencer, en 5 étapes](https://noesisai.fr/blog/automatisation-ia-pme): Automatiser avec l'IA dans une PME : l'inventaire des tâches, le calcul du temps perdu, une grille notée sur 10 pour choisir la première, puis la bonne voie.
 - [Claude en entreprise : Team ou Enterprise, prix et RGPD](https://noesisai.fr/blog/claude-entreprise): Claude Team dès 2 personnes, Enterprise dès 20 sièges : les prix vérifiés le 4 décembre 2026, vos données, le RGPD et la méthode pour déployer Claude en PME.
 - [Créer un agent IA : gratuit, sans code ou sur mesure](https://noesisai.fr/blog/creer-agent-ia): Comment créer un agent IA en PME : la version gratuite dans Claude, la tâche planifiée sans code, puis le sur mesure. Les étapes, les offres et le choix.
