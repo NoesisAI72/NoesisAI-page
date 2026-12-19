@@ -117,7 +117,7 @@ const ProjectCard = forwardRef<HTMLElement, { p: Project; onOpen: () => void }>(
         <p className="font-display text-xs text-slate-500">{p.tags.join(", ")}</p>
         <div className="mt-2 flex items-center justify-between gap-3">
           <h3 className="font-display text-xl font-semibold tracking-[-0.02em]">{p.client}</h3>
-          {p.logo && <img src={p.logo} alt="" className="h-6 max-w-[5.5rem] object-contain opacity-60 invert" />}
+          {p.logo && <img src={p.logo} alt={`Logo ${p.client}`} className="h-6 max-w-[5.5rem] object-contain opacity-60 invert" />}
         </div>
         {p.kpi ? (
           <p className="mt-3">

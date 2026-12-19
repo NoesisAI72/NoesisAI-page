@@ -276,7 +276,7 @@ export function RatingPill() {
       <span className="flex -space-x-1.5">
         {AVATAR_LOGOS.slice(0, 4).map((l) => (
           <span key={l.name} className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white shadow-[0_4px_10px_-4px_rgba(30,20,60,0.35)] ring-1 ring-black/5">
-            <img src={l.src} alt="" className="h-5 w-5 object-contain opacity-85 invert" />
+            <img src={l.src} alt={`Logo ${l.name}`} className="h-5 w-5 object-contain opacity-85 invert" />
           </span>
         ))}
       </span>

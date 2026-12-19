@@ -119,7 +119,7 @@ export function BeforeAfterPreview({ after, afterAlt, className }: { after: stri
     >
       <div className="absolute inset-0 bg-[#f6f5fb] p-[2.2%]">
         <BrowserFrame>
-          <img src={after} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-left-top" draggable={false} />
+          <img src={after} alt={afterAlt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-left-top" draggable={false} />
         </BrowserFrame>
       </div>
       <motion.div className="absolute inset-0" style={{ clipPath: clip }}>

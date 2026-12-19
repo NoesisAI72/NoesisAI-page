@@ -19,7 +19,7 @@ import { FAQ, FINAL_CTA, GUIDES, HERO, HOME, SERVICES_MENU } from "../data/conte
 
 const TITRE = "NoesisAI | Logiciels sur mesure et automatisation IA";
 const DESCRIPTION =
-  "NoesisAI développe des logiciels et outils métier sur mesure (CRM, ERP, applications) et automatise les processus des entreprises avec l'IA. Premier échange offert.";
+  "NoesisAI conçoit des logiciels métier sur mesure (CRM, ERP, applications), automatise vos processus avec l'IA et forme vos équipes. Parlez-nous de votre projet.";
 const ACCUEIL_LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -35,9 +35,9 @@ const ACCUEIL_LD = {
   ],
 };
 
-const SERVICE_IMAGES: Record<string, string | undefined> = {
-  "/logiciel-metier": "/projets/muller-dashboard.webp",
-  "/formation-ia": "/formation/plateforme-seances.webp",
+const SERVICE_IMAGES: Record<string, { src: string; alt: string } | undefined> = {
+  "/logiciel-metier": { src: "/projets/muller-dashboard.webp", alt: "Müller Hub : tableau de bord multi-entités" },
+  "/formation-ia": { src: "/formation/plateforme-seances.webp", alt: "Espace privé de formation : liste des séances" },
 };
 
 /** « Pensé pour vos équipes » : une carte par service, vers sa page. */
@@ -68,7 +68,7 @@ function ServicesGrid() {
                     <AutomationNetwork labels={false} />
                   </div>
                 ) : img ? (
-                  <ScreenshotFrame src={img} alt="" className="aspect-[16/10]" />
+                  <ScreenshotFrame src={img.src} alt={img.alt} className="aspect-[16/10]" />
                 ) : (
                   <div className="flex aspect-[16/10] items-end bg-gradient-to-br from-[#ede9fe] via-[#f5f3ff] to-[#e0e7ff] p-6 font-display text-2xl font-semibold tracking-[-0.03em] text-brand-700">
                     {s.label}
