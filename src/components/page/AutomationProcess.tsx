@@ -103,7 +103,11 @@ function VFlow({ on }: { on: boolean }) {
 function VConnect({ on }: { on: boolean }) {
   const apps = ["/apps/gmail.svg", "/apps/hubspot.svg", "/apps/pennylane.svg"];
   return (
-    <div className="relative flex h-full items-center justify-between px-6">
+    <div
+      className="relative flex h-full items-center justify-between px-6"
+      role="img"
+      aria-label="Gmail, HubSpot et Pennylane reliés par une automatisation"
+    >
       <div className="absolute inset-x-12 top-1/2 h-px -translate-y-1/2 bg-black/10" />
       <div
         className={cn("absolute left-12 top-1/2 h-px -translate-y-1/2 bg-brand-gradient transition-all duration-1000 ease-out", on ? "right-12" : "right-[85%]")}
