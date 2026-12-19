@@ -12,6 +12,7 @@ export const CONTACT_EMAIL = "contact@noesisiai.pro";
 export const SOCIALS = {
   linkedin: "https://www.linkedin.com/in/ugo-sartini-automatisation-ia/",
   instagram: "https://www.instagram.com/ugoia2025/",
+  facebook: "https://www.facebook.com/profile.php?id=61580191389791",
 };
 
 export const NAV_LINKS = [
