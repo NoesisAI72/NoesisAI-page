@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/devenir-redoutable-agents-ia">
+<title>Devenir redoutable avec les agents IA : le guide en 7 étapes - NoesisAI</title>
+<meta name="description" content="Agents IA : le guide de Greg Isenberg traduit en français. Consignes, mémoire, skills, tests, goût, agents en parallèle et routines, avec les prompts à copier.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Devenir redoutable avec les agents IA : le guide en 7 étapes, schémas et prompts inclus">
+<meta property="og:description" content="Agents IA : le guide de Greg Isenberg traduit en français. Consignes, mémoire, skills, tests, goût, agents en parallèle et routines, avec les prompts à copier.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#7c3aed;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/devenir-redoutable-agents-ia">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/devenir-redoutable-agents-ia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devenir redoutable avec les agents IA : le guide en 7 étapes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Devenir redoutable avec les agents IA : le guide en 7 étapes">
+<meta name="twitter:description" content="Agents IA : le guide de Greg Isenberg traduit en français. Consignes, mémoire, skills, tests, goût, agents en parallèle et routines, avec les prompts à copier.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/devenir-redoutable-agents-ia.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://noesisai.fr/ressources/devenir-redoutable-agents-ia#article", "headline": "Devenir redoutable avec les agents IA : le guide en 7 étapes", "description": "Agents IA : le guide de Greg Isenberg traduit en français. Consignes, mémoire, skills, tests, goût, agents en parallèle et routines, avec les prompts à copier.", "image": "https://noesisai.fr/ressources/og/devenir-redoutable-agents-ia.jpg", "url": "https://noesisai.fr/ressources/devenir-redoutable-agents-ia", "mainEntityOfPage": "https://noesisai.fr/ressources/devenir-redoutable-agents-ia", "inLanguage": "fr-FR", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Person", "name": "Ugo Sartini", "url": "https://noesisai.fr/a-propos", "sameAs": ["https://www.linkedin.com/in/ugo-sartini-automatisation-ia/", "https://www.instagram.com/ugoia2025/"]}, "publisher": {"@type": "Organization", "name": "NoesisAI", "url": "https://noesisai.fr/", "logo": {"@type": "ImageObject", "url": "https://noesisai.fr/logos/noesis-mark.png", "width": 350, "height": 350}}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noesisai.fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://noesisai.fr/ressources"}, {"@type": "ListItem", "position": 3, "name": "Devenir redoutable avec les agents IA : le guide en 7 étapes", "item": "https://noesisai.fr/ressources/devenir-redoutable-agents-ia"}]}]}</script>
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Devenir redoutable avec les agents IA : le guide en 7 étapes</h1>
+    <p class="sub">Le guide de Greg Isenberg traduit en français, pour Claude, Grok Bot, Gemini ou n'importe quel agent : les consignes, la mémoire, les skills, les tests, le goût, plusieurs agents en parallèle et les routines. Avec les 4 schémas et tous les prompts à copier.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource (scoping local) --- */
+      main.resource .wrap p a,main.resource .callout a,main.resource td a,main.resource .liste a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2,.resource h3{scroll-margin-top:24px}
+      .resource h2.num{display:flex;align-items:center}
+      .resource .plus{font-size:14.5px;line-height:1.65}
+      .numtag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--ink);margin-right:12px}
+      .som{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+      .som>a{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.3;text-decoration:none;transition:border-color .15s,transform .15s}
+      .som>a:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+      .som b{flex:0 0 30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:14px}
+      .som small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:2px}
+      .liste{margin:6px 0 20px;padding-left:20px}
+      .resource .liste li{margin:0 0 10px;font-size:16px;line-height:1.65;color:var(--ink-2)}
+      .resource .liste li strong{color:var(--ink)}
+      table.lieux td{vertical-align:top}
+      table.lieux td:first-child{color:var(--ink);font-weight:600;width:22%}
+      .resource table.lieux code{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px}
+      .arbo{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 16px 10px;margin:12px 0 22px}
+      .arbo-r{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-weight:700;font-size:14px;color:var(--ink);margin:0 0 8px}
+      html body .resource .arbo ul{list-style:none;margin:0;padding:0 0 0 4px;border-left:1px solid var(--line)}
+      html body .resource .arbo li{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:12px;margin:0;padding:6px 0 6px 14px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+      html body .resource .arbo ul li::before{display:none}
+      .arbo code{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13.5px;font-weight:600;color:var(--accent-a);background:none;padding:0}
+      .schema{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px 24px;margin:24px 0 12px}
+      .schema-t{font-family:'Poppins',sans-serif;font-weight:600;font-size:15.5px;color:var(--ink);margin:0 0 18px}
+      .bx{background:#fff;border:1px solid rgba(11,11,15,.2);border-radius:10px;padding:10px 10px;text-align:center;font-size:13.5px;line-height:1.35;color:var(--ink);font-weight:600;display:flex;flex-direction:column;justify-content:center}
+      .bx small{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;margin-top:3px}
+      .bx.fort{background:rgba(124,58,237,.09);border-color:rgba(124,58,237,.42)}
+      .bx b{display:block;font-family:'Poppins',sans-serif;color:var(--accent-a);font-size:13px;margin-bottom:2px}
+      .fl{font-style:normal;color:var(--ink-3);font-size:16px;display:flex;align-items:center;justify-content:center;line-height:1}
+      .socle-top{max-width:290px;margin:0 auto}
+      .socle-lien{width:1px;height:18px;background:rgba(11,11,15,.2);margin:0 auto}
+      .socle-cinq{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative;padding-top:16px}
+      .socle-cinq::after{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:rgba(11,11,15,.2)}
+      .socle-cinq>.bx{position:relative}
+      .socle-cinq>.bx::before{content:"";position:absolute;top:-17px;left:50%;width:1px;height:16px;background:rgba(11,11,15,.2)}
+      .resource .schema .socle-pied{margin:16px 0 0;text-align:center;font-size:13.5px;color:var(--ink-3)}
+      .boucle-ligne{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+      .boucle-retour{position:relative;height:30px;margin:0 11.5%;border:1px solid rgba(11,11,15,.2);border-top:0;border-radius:0 0 10px 10px}
+      .boucle-retour::before{content:"";position:absolute;left:-5px;top:-1px;border:5px solid transparent;border-bottom:7px solid rgba(11,11,15,.35);border-top:0}
+      .boucle-retour span{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#fff;padding:0 10px;font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+      .equipe{display:grid;grid-template-columns:1fr auto 1.1fr auto 1fr auto 1fr;gap:8px;align-items:center}
+      .equipe-trois{display:grid;gap:8px}
+      .nuit{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+      .nuit-centre{background:rgba(124,58,237,.12);border-radius:8px;padding:8px 12px;text-align:center;font-size:13.5px;font-weight:600;color:var(--ink)}
+      .resource .legende{font-size:14px;color:var(--ink-3);margin:0 0 24px;text-align:center}
+      .prompt{background:#fff;border:1px solid var(--line);border-radius:13px;margin:12px 0 22px;overflow:hidden}
+      .prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border-bottom:1px solid var(--line-soft)}
+      .prompt-tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .prompt-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-a)}
+      .prompt .copy{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;transition:color .15s,border-color .15s,background .15s;white-space:nowrap}
+      .prompt .copy:hover{color:var(--ink);border-color:var(--ink-3)}
+      .prompt .copy.done{color:var(--green);border-color:rgba(4,120,87,.45);background:rgba(4,120,87,.06)}
+      .prompt pre{margin:0;padding:16px 16px 18px;font-family:ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace;font-size:13.5px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}
+      @media(max-width:700px){
+        .socle-cinq{grid-template-columns:repeat(3,1fr);padding-top:0}
+        .socle-cinq::after,.socle-cinq>.bx::before{display:none}
+        .socle-lien{height:12px}
+        .boucle-ligne,.equipe{grid-template-columns:1fr}
+        .boucle-ligne .fl,.equipe>.fl{transform:rotate(90deg);height:18px}
+        .boucle-retour{height:auto;margin:10px 0 0;border:0}
+        .boucle-retour::before{display:none}
+        .boucle-retour span{position:static;transform:none;display:block;text-align:center;white-space:normal}
+        .boucle-retour span::before{content:"↺ "}
+        .nuit{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+        .nuit>.fl{height:18px}
+        .nuit>:nth-child(2){order:2;transform:rotate(90deg)}
+        .nuit>:nth-child(3){order:3}
+        .nuit>:nth-child(6){order:4}
+        .nuit>:nth-child(9){order:5}
+        .nuit>:nth-child(8){order:6;transform:rotate(-90deg)}
+        .nuit>:nth-child(7){order:7}
+        .nuit>:nth-child(4){order:8;transform:rotate(180deg)}
+        .nuit>:nth-child(5){order:9;padding:12px}
+        .bx{font-size:13px;padding:9px 8px}
+        .bx small{font-size:12px}
+      }
+      @media(max-width:600px){
+        .som{grid-template-columns:1fr;gap:8px}
+        .socle-cinq{grid-template-columns:1fr 1fr}
+        html body .resource .arbo li{grid-template-columns:1fr;gap:2px}
+        table.lieux,table.lieux tbody,table.lieux tr{display:block;width:auto}
+        table.lieux thead{display:none}
+        table.lieux tr{padding:12px 0;border-bottom:1px solid var(--line-soft)}
+        .resource table.lieux td{display:block;width:auto;border:0;padding:0}
+        .resource table.lieux td+td{margin-top:4px}
+        .resource table.lieux td:nth-child(2)::before{content:"Sur ton ordinateur : ";color:var(--ink-3)}
+        .resource table.lieux td:nth-child(3)::before{content:"Dans le cloud : ";color:var(--ink-3)}
+      }
+    </style>
+    <p class="lead reveal">La plupart des gens se servent de l'IA tous les jours et n'en tirent qu'une fraction. Ils ouvrent une conversation, posent une question, prennent une réponse correcte et passent à autre chose.</p>
+    <p class="reveal">Ceux qui prennent une vraie avance utilisent les mêmes modèles. La différence, c'est ce qu'ils ont construit autour : une façon de donner leurs consignes, une mémoire que l'agent peut lire, des instructions écrites pour les travaux qui reviennent, et une façon de vérifier que tout ça marche. On entend partout qu'il faut une mémoire, des skills et des tests. Presque personne ne montre comment faire. Ce guide le montre, en 7 parties, avec les fichiers et les prompts à copier.</p>
+    <div class="callout reveal"><b>La source :</b> <a href="https://x.com/gregisenberg" target="_blank" rel="noopener">«&nbsp;How to get dangerously good with AI agents&nbsp;»</a>, publié par Greg Isenberg sur X début décembre 2026. Je l'ai traduit en gardant son ordre et ses schémas. Les encadrés «&nbsp;Côté Claude&nbsp;» sont mes ajouts, pour te dire où trouver chaque pièce chez Claude.</div>
+    <figure class="schema reveal" aria-label="Au centre, le même modèle pour tout le monde. En dessous, les cinq pièces qui font la différence : les consignes, la mémoire, les skills, les tests et le goût.">
+      <figcaption class="schema-t">Tout le monde part du même modèle</figcaption>
+      <div class="socle">
+        <div class="socle-top"><div class="bx fort">Le même modèle IA<small>pour tout le monde</small></div></div>
+        <div class="socle-lien"></div>
+        <div class="socle-cinq"><div class="bx"><b>1</b>Les consignes</div><div class="bx"><b>2</b>La mémoire</div><div class="bx"><b>3</b>Les skills</div><div class="bx"><b>4</b>Les tests</div><div class="bx"><b>5</b>Le goût</div></div>
+        <p class="socle-pied">Les parties 6 et 7 servent ensuite à en faire tourner davantage.</p>
+      </div>
+    </figure>
+    <p class="legende reveal">Les cinq cases sont les cinq premières parties de ce guide. Les deux dernières expliquent comment faire tourner plusieurs agents, puis comment les laisser démarrer seuls.</p>
+    <nav class="som reveal" aria-label="Sommaire">
+      <a href="#consignes"><b>1</b><span>Donne tes consignes<small>Comme à une nouvelle recrue</small></span></a>
+      <a href="#memoire"><b>2</b><span>Donne-lui une mémoire<small>Un dossier de fichiers texte</small></span></a>
+      <a href="#skills"><b>3</b><span>Écris tes propres skills<small>Une page par travail</small></span></a>
+      <a href="#tests"><b>4</b><span>Teste-le<small>Les évals, sans jargon</small></span></a>
+      <a href="#gout"><b>5</b><span>Ton goût et ton initiative<small>Ce qui te distingue encore</small></span></a>
+      <a href="#plusieurs"><b>6</b><span>Plusieurs agents à la fois<small>Un manager, un relecteur, un résumé</small></span></a>
+      <a href="#outils"><b>7</b><span>Tes outils et un horaire<small>Le point du matin, la revue du soir</small></span></a>
+      <a href="#raccourci"><b>+</b><span>Le raccourci<small>Le prompt qui installe tout</small></span></a>
+    </nav>
+    <h2 class="reveal" id="ou">D'abord, choisis où vivent tes agents</h2>
+    <p class="reveal">Il existe deux familles d'outils d'agents, et ce guide marche avec les deux.</p>
+    <p class="reveal"><strong>Sur ton ordinateur, dans un dossier de fichiers.</strong> Claude Code et Codex fonctionnent comme ça, tout comme des options open source que tu héberges toi-même, comme Hermes Agent et OpenClaw. Tu vois chaque fichier, tu gardes l'historique de chaque version, et tu peux brancher différents modèles sur le même dossier. La plupart des exemples de ce guide sont écrits pour cette famille.</p>
+    <p class="reveal"><strong>Dans le cloud, allumé même ordinateur fermé.</strong> Grok Bot est celui dont tout le monde parle en ce moment (c'est le préféré de l'auteur). Tu donnes un rôle à chaque bot, il garde sa propre mémoire, et tu peux en réunir plusieurs dans une conversation de groupe où ils se passent le travail.</p>
+    <p class="reveal">Si tu choisis le cloud, chaque partie du guide a son équivalent :</p>
+    <table class="matrix lieux reveal">
+      <thead><tr><th>La pièce</th><th>Sur ton ordinateur</th><th>Dans le cloud (Grok Bot)</th></tr></thead>
+      <tbody>
+        <tr><td>Les règles</td><td>Le fichier <code>AGENTS.md</code> (<code>CLAUDE.md</code> chez Claude Code)</td><td>La description du bot</td></tr>
+        <tr><td>La mémoire</td><td>Le dossier <code>brain/</code></td><td>La mémoire de chaque bot, avec les faits communs dans un fichier partagé</td></tr>
+        <tr><td>Les skills</td><td>Un fichier par travail, dans <code>skills/</code></td><td>Les skills partagés par tous les bots</td></tr>
+        <tr><td>Les horaires</td><td>Une tâche planifiée</td><td>Les routines</td></tr>
+        <tr><td>Plusieurs agents</td><td>Une copie de travail par agent</td><td>Un groupe : un bot distribue, un autre relit</td></tr>
+      </tbody>
+    </table>
+    <div class="callout reveal"><b>Ne bloque pas sur ce choix :</b> prends l'outil que tu ouvres le plus volontiers. Si tu n'es pas technique, le cloud est le plus simple pour démarrer. Et quel que soit l'outil, garde une copie de ta mémoire, de tes skills et de tes tests en fichiers texte : le jour où un meilleur modèle sort, tu emportes tout avec toi.</div>
+    <div class="callout win reveal"><b>Côté Claude :</b> Claude Code travaille dans un dossier sur ton ordinateur. Cowork et les tâches planifiées peuvent tourner en ligne, même ordinateur fermé, sur les offres payantes. En vidéo : <a href="https://www.loom.com/share/96785cd2f3a2480e8f271c98b1fc6150" target="_blank" rel="noopener">installer Claude Code pas à pas</a>, <a href="https://www.loom.com/share/c44ccf397f0d4e7082aa0ca3f5546884" target="_blank" rel="noopener">Cowork sur de vrais fichiers</a> et <a href="https://www.loom.com/share/da3f49e9c8f34ec1ab7967ca4914b66f" target="_blank" rel="noopener">installer OpenClaw</a>.</div>
+    <h2 class="num reveal" id="consignes"><span class="numtag">1</span>Donne tes consignes comme à une nouvelle recrue</h2>
+    <p class="reveal">Bien écrire un prompt, c'est bien écrire une consigne. Beaucoup de gens tapent une ligne, obtiennent un résultat moyen et accusent le modèle. Mais le modèle n'avait que cette ligne.</p>
+    <p class="reveal">Imagine une recrue brillante, le premier jour, à qui tu confies un projet. Tu lui dirais ce que tu veux et pourquoi, où trouver le contexte, à quoi ressemble un travail terminé, et les pièges à éviter. Un agent a besoin exactement de la même chose. Le plus simple : le lui donner à chaque fois dans le même format.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Le modèle de consigne, pour chaque demande</span><button class="copy" type="button">Copier</button></div>
+<pre>Objectif : [ce que je veux, et pourquoi c'est important]
+Contexte : [pour qui c'est, où sont les documents existants, quels fichiers lire d'abord]
+Terminé quand : [le livrable précis, son format, sa longueur maximum]
+À éviter : [les erreurs que j'ai déjà vues, ce que je ne veux pas]
+Vérification : [comment tu contrôles ton travail avant de me le rendre]
+
+Avant de commencer, pose-moi jusqu'à 5 questions sur ce qui n'est pas clair.</pre>
+    </div>
+    <p class="reveal">La dernière ligne vaut souvent plus que tout le reste. En te posant ses questions avant de commencer, l'agent trouve les trous de ton raisonnement au moment où ils coûtent le moins cher à corriger. Pour un gros projet, demande-lui d'abord un plan et valide-le avant qu'il s'y mette. Si le style compte, montre-lui un exemple que tu adores et un que tu détestes : un exemple en dit plus qu'une liste d'adjectifs.</p>
+    <p class="reveal">Voici la même consigne, remplie pour un vrai travail :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Exemple rempli : la lettre de novembre aux investisseurs</span><button class="copy" type="button">Copier</button></div>
+<pre>Objectif : la lettre mensuelle de novembre à nos investisseurs. Elle doit être exacte et claire : deux d'entre eux étudient en ce moment un financement relais.
+Contexte : lis d'abord brain/projects/levee-de-fonds.md, les trois dernières lettres et metrics/novembre.csv.
+Terminé quand : un mail de 300 mots maximum. Les chiffres d'abord, puis deux avancées, un problème et une demande.
+À éviter : les adjectifs creux sur la croissance, tout chiffre absent du CSV, et l'ouverture « Un mois enthousiasmant » que j'ai refusée la dernière fois.
+Vérification : contrôle chaque chiffre avec le CSV, puis relis en investisseur exigeant et dis-moi quelles questions il poserait.
+
+Avant de commencer, pose-moi jusqu'à 5 questions sur ce qui n'est pas clair.</pre>
+    </div>
+    <div class="callout reveal"><b>Le test d'une bonne consigne :</b> donne-la à un stagiaire brillant qui ne connaît rien au dossier. S'il peut faire le travail avec cette seule page, l'agent aussi.</div>
+    <p class="reveal">Une fois le format en main, cinq habitudes font la différence :</p>
+    <ul class="liste reveal">
+      <li><strong>Parle au lieu de taper.</strong> À l'écrit, on fait une ligne. À l'oral, on parle deux minutes, et ces deux minutes contiennent justement le contexte qui manque à l'agent. Peu importe si c'est brouillon : demande-lui de ranger ce que tu as dit dans le modèle de consigne et de te le renvoyer pour validation.</li>
+      <li><strong>Mets dans «&nbsp;À éviter&nbsp;» ce que tu as déjà essayé.</strong> Sinon, l'agent te ressert la piste que tu as écartée la semaine dernière.</li>
+      <li><strong>Demande-lui de te contredire.</strong> Par défaut, un agent va dans ton sens. Une fois son plan rendu, demande : «&nbsp;Si c'était ton projet, qu'est-ce que tu changerais ? Qu'est-ce que j'ai oublié ?&nbsp;» La réponse est souvent meilleure que le plan de départ.</li>
+      <li><strong>Quand le résultat est mauvais, corrige la consigne, pas le résultat.</strong> Retoucher le résultat ne sert qu'une fois. Compléter la consigne et relancer prend quelques minutes de plus, et sert à chaque fois.</li>
+      <li><strong>Range chaque consigne dans un dossier.</strong> Celles que tu réutilises sans arrêt te disent quels skills écrire. On y vient dans la partie 3.</li>
+    </ul>
+    <h2 class="num reveal" id="memoire"><span class="numtag">2</span>Donne-lui une mémoire</h2>
+    <p class="reveal">Sans mémoire, chaque session repart de zéro, et tu passes une part étonnante de ta journée à te réexpliquer. Un système de mémoire, ça sonne compliqué. En réalité, c'est un dossier de fichiers texte que l'agent lit avant de faire quoi que ce soit.</p>
+    <p class="reveal">Tu peux commencer avec une poignée de fichiers :</p>
+    <div class="arbo reveal">
+      <div class="arbo-r">brain/</div>
+      <ul>
+        <li><code>AGENTS.md</code><span>les règles : lire ces fichiers d'abord, ne jamais écraser, toujours dater</span></li>
+        <li><code>me.md</code><span>qui je suis, comment je prends mes décisions, ce qui compte pour moi</span></li>
+        <li><code>voice.md</code><span>comment j'écris, avec des exemples que j'adore et d'autres que je déteste</span></li>
+        <li><code>facts.md</code><span>les choses vraies sur moi et l'entreprise que les agents ont le droit de dire</span></li>
+        <li><code>decisions.md</code><span>ce que j'ai décidé, quand, et pourquoi</span></li>
+        <li><code>people/</code><span>une page par personne avec qui je travaille</span></li>
+        <li><code>projects/</code><span>une page par projet : le but, l'état d'avancement, ce qu'on a déjà essayé</span></li>
+      </ul>
+    </div>
+    <p class="reveal">Le fichier qui compte le plus, c'est <strong>AGENTS.md</strong>, parce qu'il dit à l'agent comment se servir de tout le reste. La plupart des outils d'agents cherchent un fichier de ce genre au début de chaque session. Claude Code l'appelle CLAUDE.md, beaucoup d'autres outils utilisent AGENTS.md : vérifie le nom qu'attend le tien. Voici les règles à y mettre :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Le contenu d'AGENTS.md</span><button class="copy" type="button">Copier</button></div>
+<pre>Avant toute tâche, lis me.md, voice.md et facts.md.
+Si la tâche cite une personne ou un projet, lis aussi sa page.
+Ne supprime jamais rien dans ce dossier. Ajoute les nouveaux faits avec la date du jour.
+Si deux fichiers se contredisent, dis-le-moi et demande-moi lequel a raison.
+Si tu n'es pas sûr que quelque chose soit vrai, demande-moi au lieu de deviner.</pre>
+    </div>
+    <p class="reveal">Je garderais le dossier dans git (un outil qui garde l'historique de chaque modification), pour pouvoir revenir en arrière. Et si tu aimes le lire comme des notes, tu peux l'ouvrir dans Obsidian.</p>
+    <p class="reveal">Le moyen le plus rapide de le remplir, c'est de parler. Passe vingt minutes à répondre à voix haute à des questions sur toi et ton entreprise, et laisse l'agent ranger ce que tu as dit dans les bons fichiers. Si tu ne sais pas par où commencer, laisse-le mener l'entretien :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">L'entretien qui remplit ta mémoire</span><button class="copy" type="button">Copier</button></div>
+<pre>Interviewe-moi pour remplir me.md, voice.md et facts.md.
+Pose une seule question à la fois et attends ma réponse.
+Commence par ce que fait l'entreprise et pour qui, puis la façon dont je prends mes décisions, puis ce qu'on ne doit jamais dire de nous.
+Arrête-toi après 25 questions et écris les fichiers.</pre>
+    </div>
+    <p class="reveal">Tu as aussi des années de matière qui te décrivent déjà. Je pointerais l'agent vers mes mails envoyés et je lui demanderais d'écrire voice.md à partir d'eux, en citant de vraies phrases comme exemples. Les transcriptions d'appels, les anciennes propositions commerciales et les vieux posts marchent de la même façon.</p>
+    <p class="reveal">Ensuite, le dossier doit continuer de grandir, sinon il se périme. Je terminerais chaque tâche par la même demande :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À coller à la fin de chaque tâche</span><button class="copy" type="button">Copier</button></div>
+<pre>Avant de finir, mets le cerveau à jour. Qu'as-tu appris sur moi, sur ce projet ou sur cette personne que tu voudrais savoir la prochaine fois ? Ajoute-le au bon fichier avec la date du jour. Si quelque chose dedans est maintenant faux, corrige-le et dis-moi ce qui a changé.</pre>
+    </div>
+    <div class="callout win reveal"><b>Le signe que ça marche :</b> tu arrêtes de te répéter. Si tu dois dire deux fois la même chose à un agent, c'est qu'il manque quelque chose dans le dossier.</div>
+    <p class="reveal">Deux habitudes gardent le dossier en bonne santé. La première : <strong>un fichier, environ une page</strong>. L'agent relit ces fichiers à chaque tâche, et plus un fichier est long, plus il risque d'en rater un morceau. Quand un fichier dépasse une page, coupe-le en deux.</p>
+    <p class="reveal">La seconde : <strong>un ménage chaque semaine</strong>, parce que les faits se périment et que les fichiers finissent par se contredire.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Le ménage de la semaine</span><button class="copy" type="button">Copier</button></div>
+<pre>Lis chaque fichier de brain/. Liste tout ce qui semble périmé, tout ce sur quoi deux fichiers ne sont pas d'accord, et tout ce qui est écrit deux fois.
+Demande-moi pour chaque point avant de le modifier.</pre>
+    </div>
+    <p class="reveal">J'ajouterais aussi un fichier <strong>inbox.md</strong> pour les idées qui te viennent dans la journée. Tu y parles dès que quelque chose te traverse l'esprit, et le soir, l'agent range les nouvelles lignes dans les bons fichiers.</p>
+    <p class="reveal">La mémoire compte aussi à l'intérieur d'une même session. Plus une session dure, plus les vieilles consignes, les impasses et les résultats d'outils s'y accumulent, et plus les réponses se dégradent. On appelle ça le «&nbsp;context rot&nbsp;», le pourrissement du contexte. La solution : ouvrir une nouvelle session bien plus souvent que ce qui paraît naturel. Ça ne marche que si la nouvelle session peut reprendre là où l'ancienne s'est arrêtée :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">La note de passation, avant de changer de session</span><button class="copy" type="button">Copier</button></div>
+<pre>On va continuer dans une nouvelle session. Écris handoff.md avec :
+- ce qu'on a décidé, et pourquoi
+- ce qui est fini et ce qui reste
+- les fichiers qui comptent
+- ce qu'on a essayé et qui n'a pas marché
+Pas plus d'une page.</pre>
+    </div>
+    <p class="reveal">J'utiliserais une session par tâche, et j'en ouvrirais une nouvelle dès que l'agent commence à se répéter ou à oublier ce que tu lui as dit plus tôt. Pour une recherche en plein milieu d'une tâche, je demanderais à l'agent d'envoyer un sous-agent (un second agent qui travaille de son côté) faire la lecture et revenir avec un court rapport. Tout ce qu'il a lu reste hors de ta session principale : seul le résumé revient.</p>
+    <p class="plus reveal">Pour aller plus loin sur la mémoire : <a href="/ressources/10-niveaux-memoire-entreprise">les 10 niveaux de la mémoire d'entreprise</a>.</p>
+    <h2 class="num reveal" id="skills"><span class="numtag">3</span>Écris tes propres skills</h2>
+    <p class="reveal">Un skill, c'est une page d'instructions pour un seul travail, écrite en langage courant. Si tu sais expliquer une tâche à un collègue, tu sais en écrire un.</p>
+    <p class="reveal">Je ne partirais pas d'une page blanche, cela dit. C'est bien plus simple de faire le travail une fois avec ton agent, de le corriger jusqu'à ce que le résultat soit bon, puis de lui demander d'écrire ce qu'il a appris :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Transformer un travail réussi en skill</span><button class="copy" type="button">Copier</button></div>
+<pre>Transforme ce qu'on vient de faire en skill. Indique :
+- quand l'utiliser
+- les étapes, dans l'ordre
+- les vérifications à faire avant de dire que c'est fini
+- chaque erreur sur laquelle je t'ai corrigé aujourd'hui
+Tiens-toi à une page et enregistre-le dans skills/[nom]/SKILL.md.</pre>
+    </div>
+    <p class="reveal">Voici à peu près ce qui revient, avec le point hebdomadaire de l'équipe comme exemple :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Exemple : skills/point-hebdo/SKILL.md</span><button class="copy" type="button">Copier</button></div>
+<pre>---
+name: point-hebdo
+description: Rédige le point hebdomadaire de l'équipe. À utiliser quand je demande « le point de la semaine » ou « le point du vendredi ».
+---
+1. Lis projects/ pour repérer tout ce qui a changé cette semaine.
+2. Prends les chiffres dans metrics/cette-semaine.csv. N'estime jamais un chiffre, parce que les gens transfèrent ce mail.
+3. Écris dans cet ordre : les chiffres, les victoires, les problèmes, ce dont j'ai besoin.
+4. Reste sous 250 mots et suis voice.md.
+
+Avant de finir :
+- Chaque chiffre correspond au CSV.
+- Aucune phrase ne commence par « Ravi de partager ».
+
+Erreurs à éviter :
+- 14 nov. : un contrat compté comme signé alors qu'il n'était que verbal. Ne compter que les contrats signés.
+- 21 nov. : le CSV de la semaine précédente a été utilisé. Vérifier d'abord la date du fichier.</pre>
+    </div>
+    <p class="reveal">La description en haut mérite le plus de soin. L'agent décide d'utiliser un skill à partir de cette seule ligne : écris-la avec les phrases que tu prononces quand tu demandes ce travail.</p>
+    <p class="reveal">La première version se trompera, et c'est normal. À chaque erreur, tu la corriges, et la correction devient une nouvelle ligne du fichier. Après cinq ou six passages, il fait le travail comme toi.</p>
+    <p class="reveal">Un bon premier skill, c'est <strong>la tâche hebdomadaire que tu aimes le moins</strong> : tu sentiras la différence tout de suite. Ensuite, j'ajouterais la tâche que tu fais tous les jours, puis celle que tu es le seul à savoir faire.</p>
+    <ul class="liste reveal">
+      <li><strong>Un skill, un seul travail.</strong> Un skill qui rédige le point hebdo et envoie aussi les factures fait souvent les deux mal. Et chaque skill doit dire à quoi ressemble «&nbsp;fini&nbsp;», pour que l'agent sache quand s'arrêter.</li>
+      <li><strong>Un skill peut être un dossier.</strong> Les fichiers en plus sont souvent ce qui le rend bon. Trois exemples de résultats que tu as adorés en apprennent plus à l'agent qu'un paragraphe de règles de plus. Un modèle de document ou un petit script peuvent aussi y trouver leur place.</li>
+      <li><strong>Écris les raisons dans les étapes.</strong> «&nbsp;N'estime jamais un chiffre&nbsp;» est une règle que l'agent peut suivre. «&nbsp;N'estime jamais un chiffre, parce que les gens transfèrent ce mail&nbsp;» lui permet de faire le bon choix dans une situation à laquelle tu n'avais pas pensé.</li>
+    </ul>
+    <div class="callout reveal"><b>Pour savoir si un skill est terminé :</b> ouvre une session neuve, sans rien de votre conversation précédente, et demande le travail. S'il revient juste avec le skill pour seul guide, il est prêt. Si tu te retrouves à ajouter du contexte dans la conversation, ce contexte a sa place dans le fichier.</div>
+    <p class="reveal">Ça vaut aussi le coup de lire les skills que d'autres ont publiés. Je ne copierais pas ce qu'ils disent, leur travail n'est pas le tien, mais tu apprendras beaucoup de la façon dont ils construisent un skill.</p>
+    <div class="callout win reveal"><b>Côté Claude :</b> les skills fonctionnent dans Claude, Cowork et Claude Code. Le mode d'emploi est dans <a href="/blog/skills-claude">mon article sur les skills Claude</a>, et pour trouver ceux des autres sans risque : <a href="/ressources/skills-sh-trouver-skill-claude">skills.sh, le guide</a>.</div>
+    <h2 class="num reveal" id="tests"><span class="numtag">4</span>Teste-le avec des évals</h2>
+    <p class="reveal">C'est la partie qui compte le plus, et c'est aussi celle que tout le monde saute, parce que le mot sonne technique.</p>
+    <p class="reveal">Une éval (pour «&nbsp;évaluation&nbsp;»), c'est un test pour ton agent. Tu lui donnes un travail dont tu connais déjà la bonne réponse, et tu notes ce qui revient. Ensuite, tu changes une seule chose dans ton installation, tu relances le test, et tu ne gardes le changement que si la note a monté.</p>
+    <p class="reveal">La plupart d'entre nous sautent cette étape et jugent leurs agents au ressenti. On lance un prompt, la réponse a l'air bonne, on passe à autre chose. Ça marche jusqu'au jour où tu changes quelque chose et où tu ne sais plus si tu as amélioré ou empiré les choses.</p>
+    <p class="reveal">Ta première éval se construit en un après-midi, autour d'un seul skill.</p>
+    <p class="reveal"><strong>Avant d'écrire le moindre test, lis ce que ton agent a fait.</strong> Ouvre les trente dernières fois où il a fait ce travail et regarde chaque session en entier, étapes intermédiaires comprises. Pour chacune, écris réussi ou raté, et une ligne sur ce qui a coincé.</p>
+    <p class="reveal">C'est l'étape la moins glamour, et ceux qui sont les meilleurs en évals te diront que c'est la plus importante. Après trente sessions, tu verras revenir les mêmes quatre ou cinq erreurs. Ce sont elles que ton test doit attraper.</p>
+    <p class="reveal">Commence par rassembler une vingtaine de vrais cas tirés de travail déjà fait : des mails auxquels tu as répondu, des problèmes corrigés, des posts qui ont bien marché. Pour chacun, garde la demande de départ et ce à quoi ressemblait un excellent résultat. Chaque cas peut être un petit dossier :</p>
+    <div class="arbo reveal">
+      <div class="arbo-r">evals/point-hebdo/cas/2026-10-17/</div>
+      <ul>
+        <li><code>demande.md</code><span>ce que j'ai demandé, plus les fichiers nécessaires</span></li>
+        <li><code>excellent.md</code><span>la version que j'ai fini par envoyer</span></li>
+        <li><code>notes.md</code><span>pourquoi celle-ci était bonne</span></li>
+      </ul>
+    </div>
+    <p class="reveal">Fais en sorte qu'au moins un tiers des cas soient difficiles, dont quelques-uns où l'agent s'est trompé par le passé. Si tous les cas sont faciles, tout passe, et tu n'apprends rien.</p>
+    <p class="reveal">Il te faut ensuite une façon de noter les résultats. Certaines vérifications sont assez simples pour un script : la longueur, la présence de faits obligatoires, ou le fait qu'un code passe ses tests. Pour tout le reste, un second modèle peut servir de juge :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">La grille du juge (evals/[nom]/juge.md)</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu notes [type de travail].
+Voici la demande, le résultat, et un exemple d'excellente réponse.
+
+Réponds à chaque question par RÉUSSI ou RATÉ, avec une phrase d'explication :
+1. Chaque fait et chaque chiffre est-il exact ?
+2. Le texte suit-il voice.md ?
+3. Évite-t-il [l'erreur que je vois le plus souvent] ?
+4. L'enverrais-je sans le retoucher ?
+
+Sois strict. En cas de doute, c'est RATÉ.</pre>
+    </div>
+    <p class="reveal">Utilise réussi ou raté, et oublie l'échelle de 1 à 5. Un trois sur cinq ne te dit pas quoi corriger, et deux juges sont rarement d'accord sur ce que veut dire un trois. Entre trois et six questions en oui ou non, c'est le bon dosage, et chacune doit venir d'une erreur que tu as vue en lisant les sessions. La note d'un passage, c'est le pourcentage de vérifications réussies.</p>
+    <ul class="liste reveal">
+      <li><strong>Prends un autre modèle comme juge</strong> que celui qui a fait le travail : les modèles ont tendance à être indulgents avec leur propre production.</li>
+      <li><strong>Avant de faire confiance au juge, compare-le à toi.</strong> Note dix résultats à la main et compare tes notes aux siennes. Là où vous n'êtes pas d'accord, réécris la grille jusqu'à ce que vous le soyez à peu près.</li>
+      <li><strong>Pour l'écriture et le design, fais choisir.</strong> Donne au juge l'ancien et le nouveau résultat sans dire lequel est lequel, et demande-lui lequel est meilleur et pourquoi. Choisir entre deux est plus facile que noter un seul, pour les modèles comme pour les humains.</li>
+    </ul>
+    <p class="reveal">Avec les cas et le juge en place, un seul prompt fait tout tourner :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Lancer l'éval</span><button class="copy" type="button">Copier</button></div>
+<pre>Lance le skill [nom] sur chaque cas de evals/[nom]/cas.
+Note chaque résultat avec evals/[nom]/juge.md, en utilisant un autre modèle.
+Écris un tableau des notes dans evals/[nom]/resultats/[date du jour].md.
+Liste les trois pires cas et explique pourquoi chacun a échoué.
+Puis propose un seul changement au skill qui corrigerait le plus d'échecs.</pre>
+    </div>
+    <p class="reveal">À partir de là, la routine est simple. Tu changes une chose dans le skill, tu relances, et tu gardes le changement si la note monte. Quand l'agent se trompe dans le vrai travail, tu ajoutes cet exemple aux cas, pour qu'il soit attrapé la prochaine fois. Une fois que ça tourne bien, tu peux le programmer pour qu'il se lance tout seul.</p>
+    <p class="reveal">Quelques détails rendent les chiffres plus fiables :</p>
+    <ul class="liste reveal">
+      <li><strong>Fais tourner chaque cas trois fois</strong> et regarde l'écart : un agent ne donne jamais deux fois la même réponse. Un skill qui réussit une fois et échoue la suivante a un problème qu'une moyenne cacherait.</li>
+      <li><strong>Note le coût et le temps à côté de chaque score.</strong> Un changement qui fait un peu monter la note et double la facture ne vaut peut-être pas la peine d'être gardé.</li>
+      <li><strong>Mets de côté cinq cas que tu ne regardes jamais pendant les réglages.</strong> Toutes les quelques semaines, lance-les pour vérifier que le skill s'est amélioré dans son travail, et pas seulement sur tes vingt exemples.</li>
+      <li><strong>Sers-toi du test pour supprimer.</strong> Une installation accumule des étapes avec le temps, comme une deuxième relecture ou un long fichier de règles ajouté il y a des mois. Lance l'éval avec l'étape, puis sans : tu sais vite si elle mérite sa place.</li>
+      <li><strong>Quand un nouveau modèle sort,</strong> relance le test et vois par toi-même s'il est meilleur pour ton travail.</li>
+    </ul>
+    <p class="reveal">Une fois que tu fais confiance au test, tu peux confier toute la boucle à l'agent. C'est l'étape qui change ta façon de travailler, parce que le skill continue de s'améliorer sans toi dans le fauteuil. La méthode est devenue populaire quand Andrej Karpathy l'a utilisée pour laisser un agent améliorer le code d'entraînement d'un modèle, et elle marche tout aussi bien sur un fichier de skill.</p>
+    <p class="reveal">Le cadre est étroit, exprès. L'agent peut modifier un seul fichier : le skill. Il a un seul chiffre à améliorer : le taux de réussite. Il fait un changement à la fois, lance l'éval, garde le changement si le chiffre monte et l'annule sinon.</p>
+    <figure class="schema reveal" aria-label="Une boucle en quatre étapes : lancer l&#x27;éval et noter le taux de réussite, lire les échecs et choisir le plus fréquent, faire un seul changement dans le skill, relancer : si ça monte on garde, si ça baisse on annule. On recommence jusqu&#x27;à 20 fois.">
+      <figcaption class="schema-t">L'agent ne garde un changement que si le taux de réussite monte</figcaption>
+      <div class="boucle">
+        <div class="boucle-ligne"><div class="bx">Lancer l'éval<small>noter le taux de réussite</small></div><i class="fl">→</i><div class="bx">Lire les échecs<small>choisir le plus fréquent</small></div><i class="fl">→</i><div class="bx">Faire un seul changement<small>dans le skill uniquement</small></div><i class="fl">→</i><div class="bx fort">Relancer<small>ça monte : on garde<br>ça baisse : on annule</small></div></div>
+        <div class="boucle-retour"><span>on recommence, jusqu'à 20 fois</span></div>
+      </div>
+    </figure>
+    <p class="reveal">L'agent fait le tour de cette boucle sans toi, et la seule chose qu'il a le droit de changer, c'est le skill :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">La boucle d'amélioration, à lancer le soir</span><button class="copy" type="button">Copier</button></div>
+<pre>Ta mission : améliorer skills/point-hebdo/SKILL.md.
+C'est le seul fichier que tu as le droit de modifier. Ne touche jamais aux cas ni au juge.
+
+Répète ceci jusqu'à 20 fois :
+1. Lance l'éval et note le taux de réussite.
+2. Lis les échecs et choisis le plus fréquent.
+3. Fais un petit changement au skill qui devrait le corriger.
+4. Relance l'éval. Si le taux a monté, enregistre le changement. Sinon, annule-le.
+5. Ajoute une ligne à evals/point-hebdo/journal.md : ce que tu as essayé et ce qui s'est passé.
+
+Arrête-toi plus tôt si le taux atteint 95 %. Lance alors une seule fois les cinq cas mis de côté et donne-moi le résultat.</pre>
+    </div>
+    <p class="reveal">Lance-la avant de partir le soir et lis le journal le lendemain matin. Deux règles de ce prompt le gardent honnête. Si l'agent pouvait modifier les cas ou le juge, il risquerait de rendre le test plus facile au lieu de rendre le skill meilleur : ils restent donc verrouillés. Et les cas mis de côté, lancés à la fin, te disent si le skill s'est vraiment amélioré, ou s'il a seulement appris tes exemples par cœur.</p>
+    <h2 class="num reveal" id="gout"><span class="numtag">5</span>Travaille ton goût et ton initiative</h2>
+    <p class="reveal">Quand tout le monde a accès aux mêmes modèles, une bonne partie des résultats finit par se ressembler. Ce qui distingue encore les gens, c'est leur capacité à faire la différence entre un excellent travail et un travail moyen, et les problèmes qu'ils décident d'attaquer.</p>
+    <p class="reveal">Le goût est le plus facile des deux à travailler, parce qu'il s'écrit :</p>
+    <div class="arbo reveal">
+      <div class="arbo-r">taste.md</div>
+      <ul>
+        <li><code>Ce que j'adore</code><span>cinq exemples, avec une ligne chacun sur le pourquoi</span></li>
+        <li><code>Ce que je déteste</code><span>cinq exemples, avec une ligne chacun sur le pourquoi</span></li>
+        <li><code>Toujours</code><span>[ce que je veux dans tout ce qui sort]</span></li>
+        <li><code>Jamais</code><span>[ce que je coupe à chaque fois]</span></li>
+        <li><code>La barre</code><span>je mettrais mon nom dessus et je l'enverrais à quelqu'un que je respecte</span></li>
+      </ul>
+    </div>
+    <p class="reveal">Le fichier devient bon à force de refus. Chaque fois que tu refuses quelque chose, écris une phrase sur le pourquoi et ajoute-la. Au bout d'un mois, il contient quelques dizaines de tes vraies opinions, et tes agents les lisent toutes avant de commencer.</p>
+    <p class="reveal">Décrire son goût à partir de rien est difficile, alors laisse les comparaisons faire le travail. Demande à l'agent cinq versions de la même chose, choisis celle que tu enverrais, et dis en une phrase pourquoi les autres ont perdu. Ces phrases vont dans le fichier.</p>
+    <p class="reveal">Garde aussi un dossier de choses faites par d'autres que tu aurais aimé faire. Une capture et une ligne sur ce qui est réussi suffisent, et l'agent peut lire tout le dossier avant de commencer. Une fois que le fichier a un peu d'historique, demande à l'agent ce qu'il y voit :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Faire ressortir tes règles cachées</span><button class="copy" type="button">Copier</button></div>
+<pre>Lis taste.md et les 20 dernières choses que j'ai validées ou refusées.
+Dis-moi quelles semblent être mes règles, y compris celles que je n'ai jamais écrites.
+Montre-moi les preuves pour chacune.</pre>
+    </div>
+    <p class="reveal">Tu trouveras en général une règle ou deux que tu ne savais pas avoir. Je donnerais aussi ce fichier à un agent relecteur, pour ne pas être le seul à tenir le niveau d'exigence :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Le relecteur qui applique ton goût</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es mon éditeur. Lis d'abord taste.md.
+Relis ce travail à sa lumière et donne-moi un verdict : on envoie, on corrige, ou on recommence.
+Pour chaque point qui n'est pas au niveau, cite la ligne et nomme la règle qu'elle enfreint.
+Ne réécris rien. Dis-moi seulement ce qui ne va pas.</pre>
+    </div>
+    <p class="reveal">L'initiative est plus dure à mettre dans un fichier, mais elle se travaille. L'habitude par laquelle je commencerais : <strong>tenir la liste de tout ce qui t'agace au travail</strong>. Dès que quelque chose est lent, manuel ou cassé, tu ajoutes une ligne. Puis une fois par semaine, tu prends celui qui t'a coûté le plus de temps, et tu demandes à un agent de construire une solution dans l'après-midi.</p>
+    <p class="reveal">Cette liste compte plus qu'elle n'en a l'air. Plein de gens ont d'excellents outils et ne savent plus sur quoi les pointer. Quelqu'un qui a noté quarante vrais agacements n'a pas ce problème.</p>
+    <p class="reveal">L'autre habitude : <strong>refuser le premier non</strong>. Quand un agent te dit que quelque chose est impossible, demande-lui trois autres façons d'y arriver avant d'accepter la réponse.</p>
+    <div class="callout reveal"><b>Décide à l'avance ce qu'il peut faire sans demander.</b> Garde dans AGENTS.md une courte liste des décisions qu'il prend seul, comme tout ce qui s'annule facilement, et de celles qui reviennent toujours vers toi, comme tout ce qui dépense de l'argent ou part chez un client. Un agent sans liste demande pour tout, et ça te ralentit plus que le modèle ne le fera jamais.</div>
+    <h2 class="num reveal" id="plusieurs"><span class="numtag">6</span>Fais tourner plusieurs agents</h2>
+    <p class="reveal">À ce stade, ton installation connaît ton entreprise, fait le travail comme tu le ferais, et peut te montrer quand elle progresse. L'étape suivante, naturelle : faire tourner plusieurs agents en même temps.</p>
+    <p class="reveal">Pour un premier essai, écris trois consignes pour trois tâches qui ne dépendent pas les unes des autres. Chaque agent a son propre espace de travail : une copie séparée du projet si c'est du code, un dossier séparé pour tout le reste. Un relecteur qui tourne sur le modèle d'un autre éditeur d'IA vérifie chaque résultat avec ton fichier de goût et tes évals, avant que tu le voies. Ton rôle : lire le résumé et décider quoi valider, renvoyer ou annuler.</p>
+    <figure class="schema reveal" aria-label="Un agent manager distribue les consignes à trois agents, chacun dans sa propre copie de travail. Un relecteur, sur un autre modèle, vérifie leur travail. Toi, tu lis un seul résumé.">
+      <figcaption class="schema-t">Trois agents travaillent, un relit, et tu lis un seul résumé</figcaption>
+      <div class="equipe"><div class="bx">Agent manager<small>distribue les consignes</small></div><i class="fl">→</i><div class="equipe-trois"><div class="bx">Agent 1<small>sa propre copie</small></div><div class="bx">Agent 2<small>sa propre copie</small></div><div class="bx">Agent 3<small>sa propre copie</small></div></div><i class="fl">→</i><div class="bx">Relecteur<small>un autre modèle</small></div><i class="fl">→</i><div class="bx fort">Toi<small>tu lis un seul résumé</small></div></div>
+    </figure>
+    <p class="legende reveal">Le manager distribue le travail, un autre modèle le vérifie, et la seule chose qui t'arrive, c'est un résumé.</p>
+    <p class="reveal">Pour le code, ces copies séparées s'appellent des <strong>worktrees</strong> : chacune est une copie du projet sur sa propre branche, pour que trois agents puissent modifier en même temps sans toucher aux fichiers des autres. Trois commandes suffisent (c'est la partie à confier à ton technicien si tu n'es pas à l'aise) :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Créer trois copies de travail</span><button class="copy" type="button">Copier</button></div>
+<pre>git worktree add ../monappli-page-tarifs -b page-tarifs
+git worktree add ../monappli-accueil -b accueil
+git worktree add ../monappli-bug-412 -b bug-412</pre>
+    </div>
+    <p class="reveal">Les tâches qui marchent le mieux en parallèle ont une ligne d'arrivée claire et une éval derrière. Garde la tâche floue, celle qui demande du jugement, pour la session devant laquelle tu es assis. Tu peux confier à un agent le rôle de manager des autres :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">L'agent manager</span><button class="copy" type="button">Copier</button></div>
+<pre>Lis brain/AGENTS.md et les trois consignes de briefs/aujourdhui/.
+Lance un agent par consigne, chacun dans son propre worktree.
+Quand un agent termine, lance l'éval correspondante et la relecture de goût.
+Envoie-moi un seul résumé : ce qui est livré, ce qui a échoué, et ce qui attend ma décision.
+Ne me demande rien avant que les trois soient terminés ou bloqués.</pre>
+    </div>
+    <p class="reveal">Commence avec deux ou trois agents. Une fois qu'ils tournent, ce qui manque, c'est ton propre temps pour relire ce qu'ils ont fait, et tu ne trouves ta limite qu'en ajoutant un agent à la fois.</p>
+    <ul class="liste reveal">
+      <li><strong>Relis par lots.</strong> Si tu vérifies chaque agent dès qu'il termine, tu n'as jamais le temps de réfléchir. Demande à chacun d'écrire son avancement dans un fichier journal, et regarde tout deux fois par jour.</li>
+      <li><strong>Garde une réserve de consignes déjà écrites.</strong> Les agents terminent à des heures bizarres. Avec une réserve, le manager distribue le travail suivant sans t'attendre. Le bon moment pour la remplir : en fin de journée, à la voix, tant que le travail est encore frais dans ta tête.</li>
+      <li><strong>Pas besoin de ton meilleur modèle partout.</strong> Le plus puissant pour planifier et relire, un plus rapide et moins cher pour le gros du travail entre les deux.</li>
+    </ul>
+    <p class="reveal">Tôt ou tard, tu atteindras ta limite d'utilisation avant midi, et tu te demanderas s'il faut payer plus. La bonne question : tes agents attendent-ils la limite, ou est-ce qu'ils t'attendent, toi ? S'ils t'attendent, un abonnement de plus n'y changera rien. De meilleures consignes, si.</p>
+    <p class="reveal">S'ils attendent vraiment la limite, ajoute d'abord l'abonnement d'un deuxième éditeur d'IA, pour que ton relecteur soit un autre modèle que ton constructeur. Ensuite, ajoute des accès au modèle qui fait l'essentiel du travail. Les offres les plus chères coûtent quelques centaines de dollars par mois chacune : en empiler une douzaine fait une vraie facture, qui ne se rentabilise que si tu as autant de travail clairement écrit, prêt à être distribué.</p>
+    <div class="callout reveal"><b>Quoi que tu paies,</b> garde la mémoire, les skills et les évals en fichiers texte, dans ton propre dossier. Le meilleur modèle change sans arrêt, et des fichiers simples te permettent de brancher le meilleur du moment sur tout ce que tu as construit.</div>
+    <div class="callout win reveal"><b>Côté Claude :</b> pour savoir quel modèle Claude prendre pour planifier, relire ou faire le gros du travail, voici <a href="/ressources/choisir-modele-claude">mon guide tâche par tâche</a>.</div>
+    <h2 class="num reveal" id="outils"><span class="numtag">7</span>Branche tes outils et mets-le sur un horaire</h2>
+    <p class="reveal">Jusqu'ici, l'agent ne travaille que quand tu le lui demandes, et il ne connaît que ce qu'il y a dans son dossier. La dernière étape : le laisser atteindre les endroits où vit ton travail, et démarrer tout seul.</p>
+    <p class="reveal">Branche les outils un par un, en commençant par un accès <strong>en lecture seule</strong> à ta messagerie et à ton agenda. La plupart des outils d'agents ont une liste de connecteurs pour ça, et beaucoup reposent sur un standard appelé MCP : tu as rarement quelque chose à construire. Après chaque branchement, donne à l'agent une petite tâche de test, et vérifie le résultat avant d'ajouter le suivant.</p>
+    <p class="reveal">Ensuite, choisis un travail qui devrait se faire sans toi. Un point du matin est un bon premier choix :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Le point du matin</span><button class="copy" type="button">Copier</button></div>
+<pre>Chaque jour de semaine à 7 h 30, lis ma boîte mail et mon agenda.
+Envoie-moi un point avec :
+- les trois mails qui attendent une réponse de ma part, avec un brouillon pour chacun
+- les rendez-vous du jour, avec une ligne de préparation pour chacun
+- tout ce qui est resté ouvert hier
+Brouillons seulement. N'envoie rien.</pre>
+    </div>
+    <p class="reveal">La méthode qui marche : faire une tâche à la main une fois, l'enregistrer comme skill, puis mettre le skill sur un horaire. Grok Bot appelle ça des routines. Il peut aussi te regarder faire une tâche une fois dans le navigateur et rédiger le skill à partir de ce qu'il a vu, un raccourci pratique si écrire des instructions n'est pas ton truc.</p>
+    <div class="callout win reveal"><b>Côté Claude :</b> ce sont les tâches planifiées de Cowork et de Claude Code. Le mode d'emploi est dans <a href="/ressources/cowork-sans-toi">ma ressource pour faire travailler Claude ordinateur fermé</a>.</div>
+    <p class="reveal">La deuxième routine que je mettrais en place, c'est une <strong>revue du soir</strong>, et c'est elle qui fait progresser toute l'installation avec le temps. À la fin de chaque journée, un agent lit les sessions du jour et cherche ce que tu as corrigé, ce que tu as dû demander deux fois, et les travaux faits à la main qui pourraient devenir un skill. Puis il propose des changements à ta mémoire et à tes skills.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">La revue du soir</span><button class="copy" type="button">Copier</button></div>
+<pre>Chaque soir à 23 h, lis les sessions du jour.
+Liste chaque correction que j'ai faite, tout ce que j'ai dû demander deux fois, et tout travail que j'ai fait plus d'une fois.
+Pour chacun, propose un changement précis à un fichier de mémoire ou à un skill.
+Mets les propositions dans brain/proposed/[date].md. Ne modifie pas les vrais fichiers. Je les validerai le matin.</pre>
+    </div>
+    <p class="reveal">Certains appellent ça «&nbsp;rêver&nbsp;». Lire les propositions prend quelques minutes le matin, et tu n'as plus à penser à tout mettre à jour toi-même.</p>
+    <figure class="schema reveal" aria-label="Une boucle quotidienne : tu travailles avec tes agents et chaque session est gardée ; la revue du soir repère les corrections et les demandes répétées ; elle propose des changements à ta mémoire et à tes skills ; tu les valides le matin en quelques minutes. Au centre : une mémoire et des skills meilleurs chaque jour.">
+      <figcaption class="schema-t">Chaque nuit, ton installation apprend de la journée</figcaption>
+      <div class="nuit"><div class="bx">Tu travailles avec tes agents<small>chaque session est gardée</small></div><i class="fl">→</i><div class="bx">La revue du soir tourne<small>corrections et demandes répétées</small></div><i class="fl">↑</i><div class="nuit-centre">Une mémoire et des skills meilleurs chaque jour</div><i class="fl">↓</i><div class="bx">Tu valides le matin<small>quelques minutes de lecture</small></div><i class="fl">←</i><div class="bx">Elle propose des changements<small>à ta mémoire et à tes skills</small></div></div>
+    </figure>
+    <p class="legende reveal">La boucle tourne une fois par jour, et ta part, c'est quelques minutes pour valider ou refuser ce qu'elle propose.</p>
+    <p class="reveal">Deux règles comptent encore plus dès que les agents peuvent agir seuls :</p>
+    <ul class="liste reveal">
+      <li><strong>Les mots de passe et les numéros de carte</strong> vont dans le coffre-fort de l'outil ou dans ton gestionnaire de mots de passe, jamais dans la conversation.</li>
+      <li><strong>Tout ce qui ne s'annule pas</strong> (envoyer un mail, payer, supprimer des données) est écrit noir sur blanc dans les règles : «&nbsp;demande-moi avant de le faire&nbsp;».</li>
+    </ul>
+    <div class="callout warn reveal"><b>Le mode brouillon d'abord :</b> garde chaque nouvelle routine en mode brouillon pendant les deux premières semaines. L'agent prépare le travail, et c'est toi qui appuies sur envoyer. Quand tu as validé ses brouillons dix fois de suite sans les retoucher, tu peux laisser cette routine tourner sans toi.</div>
+    <h2 class="reveal" id="raccourci">Le raccourci : laisse ton agent tout installer avec toi</h2>
+    <p class="reveal">Tu peux tout construire à la main, et tu comprendras mieux si tu le fais. Mais le plus rapide pour démarrer, c'est de laisser l'agent faire l'installation avec toi. Colle ceci dans l'outil que tu as choisi :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Le prompt qui installe tout, étape par étape</span><button class="copy" type="button">Copier</button></div>
+<pre>Je veux mettre en place un système de travail pour mes agents. Fais-le avec moi, une étape à la fois, et attends ma réponse avant de passer à la suivante.
+
+1. Crée un dossier brain/ avec AGENTS.md, me.md, voice.md, facts.md, decisions.md, taste.md et inbox.md, plus les dossiers people/, projects/, skills/, evals/ et briefs/.
+2. Écris AGENTS.md avec ces règles : lis me.md, voice.md et facts.md avant toute tâche. Ne supprime jamais rien. Date chaque nouveau fait. Demande-moi avant de faire quoi que ce soit qui ne s'annule pas.
+3. Interviewe-moi pour remplir me.md, voice.md et facts.md. Une question à la fois, 25 au maximum.
+4. Demande-moi quelle tâche hebdomadaire j'aime le moins. Fais-la avec moi une fois, puis enregistre-la comme skill dans skills/.
+5. Demande-moi dix exemples passés de cette tâche. Construis une éval dans evals/, avec un dossier par cas et un juge fait de questions en réussi ou raté.
+6. Lance l'éval une fois et montre-moi le taux de réussite.
+7. Demande-moi cinq choses que j'adore et cinq que je ne supporte pas, et écris taste.md à partir de mes réponses.
+8. Si cet outil peut programmer des tâches, mets en place un point du matin qui ne fait que des brouillons, et une revue du soir qui écrit ses propositions dans brain/proposed/.
+
+Après chaque étape, dis-moi ce que tu as créé et où ça se trouve. Si tu ne peux pas faire une étape dans cet outil, dis-le et explique-moi comment la faire à la main.</pre>
+    </div>
+    <p class="reveal">Ça aide de coller tout ce guide avant ce prompt : l'agent a alors le raisonnement derrière chaque étape, et peut te l'expliquer quand tu lui demandes pourquoi.</p>
+    <h2 class="reveal" id="fin">Avant de partir</h2>
+    <p class="reveal">Si tu as tout lu d'une traite, ça paraît sans doute beaucoup (je te comprends). En pratique, c'est une poignée de fichiers texte et quelques habitudes, et tu n'as pas à les mettre en place dans l'ordre, ni d'un coup.</p>
+    <p class="reveal">Ce qui frappe, c'est que chaque partie de ce guide repose sur le même geste. Tu prends quelque chose qui ne vivait que dans ta tête : ce que tu veux, ce que tu sais, ta façon de faire un travail, ce à quoi ressemble «&nbsp;bien&nbsp;». Et tu l'écris là où un agent peut le lire.</p>
+    <p class="reveal">Ça devient aussi plus facile avec le temps. Le premier skill prend du temps, le dixième va vite, parce qu'à ce moment-là, le dossier de mémoire et le fichier de goût font une bonne partie des explications à ta place.</p>
+    <div class="callout win reveal"><b>Et les fichiers survivent aux outils.</b> Il y aura un meilleur modèle dans quelques mois, et sans doute une meilleure appli pour le faire tourner. Tout ce que tu as écrit marchera là aussi.</div>
+    <p class="plus reveal">Pour aller plus loin : <a href="/ressources/agent-ia-24-7-claude">créer un agent IA qui tourne 24/7 avec Claude</a>, <a href="/blog/creer-agent-ia">créer un agent IA, gratuit, sans code ou sur mesure</a>, et l'article original de Greg Isenberg, <a href="https://x.com/gregisenberg" target="_blank" rel="noopener">sur X</a> (en anglais).</p>
+    <script>
+      (function(){
+        document.querySelectorAll('.prompt .copy').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var pre = btn.closest('.prompt').querySelector('pre');
+            var text = pre.innerText;
+            var done = function(){ var old = btn.textContent; btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1700); };
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); }); }
+            else { fallback(text, done); }
+          });
+        });
+        function fallback(text, done){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+      })();
+    </script>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/6-agents-ia-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Monter une équipe de 6 agents IA dans Claude</a></li>
+    <li><a href="/ressources/equipe-55-agents-claude-code" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Monter une équipe de 55 agents IA dans Claude Code</a></li>
+    <li><a href="/ressources/3-paliers-agents-ia" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Agent IA à 500 €, 4 000 € ou 12 000 € : les 3 paliers</a></li>
+    <li><a href="/ressources/guide-automatisation-2026" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Automatiser son entreprise avec Claude et l'orchestration IA</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>
