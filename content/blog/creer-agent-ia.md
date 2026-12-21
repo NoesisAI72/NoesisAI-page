@@ -1,7 +1,8 @@
 ---
 titre: "Créer un agent IA : gratuit, sans code ou sur mesure"
-description: "Comment créer un agent IA en PME : la version gratuite dans Claude, la tâche planifiée sans code, puis le sur mesure. Les étapes, les offres et le choix."
+description: "Comment créer un agent IA en PME : gratuit dans Claude, en tâche planifiée sans code, à plusieurs agents qui travaillent ensemble, ou sur mesure."
 date: 2026-12-14
+maj: 2026-12-21
 categorie: automatisation
 mot_cle: "comment créer un agent ia"
 offre: /automatisation
@@ -11,6 +12,8 @@ faq:
     r: "Oui, pour un premier agent que vous lancez vous-même. En décembre 2026, l'offre gratuite de Claude permet de créer jusqu'à 5 projets avec leurs instructions et leurs documents, d'utiliser des skills et de brancher des connecteurs. Pour qu'il tourne seul à heure fixe, il faut une offre payante."
   - q: "Comment créer un agent IA sans savoir coder ?"
     r: "Dans Claude, un agent sans code se monte avec trois pièces : un projet (les instructions et les documents de référence), des connecteurs (messagerie, agenda, Drive) et une tâche planifiée qui le lance à heure fixe. Les tâches planifiées demandent une offre payante, à partir de Pro."
+  - q: "Comment faire travailler plusieurs agents IA avec Claude ?"
+    r: "Dans l'application, Claude Cowork découpe lui-même une tâche complexe et la répartit entre plusieurs sous-agents qui travaillent en parallèle, sur les offres payantes. Avec Claude Code, inclus dès Pro, vous écrivez vos propres sous-agents dans le dossier .claude/agents/, chacun avec ses consignes, ses outils et son modèle. Chaque agent consomme sa part de vos limites d'usage."
   - q: "Comment créer un agent IA avec Claude en Python ?"
     r: "Avec le Claude Agent SDK, la bibliothèque qui reprend la boucle d'agent de Claude Code. Il s'installe avec pip install claude-agent-sdk (Python 3.10 ou plus) ou npm install @anthropic-ai/claude-agent-sdk (Node.js 18.14 ou plus), et demande une clé API de la Console Claude."
   - q: "Combien coûte un agent IA créé sur mesure ?"
@@ -20,11 +23,11 @@ faq:
 Pour créer un agent IA, on commence par une seule tâche, que l'on décrit par écrit, puis on choisit le niveau d'outil. Gratuitement, un projet Claude avec ses instructions et ses connecteurs suffit pour un agent que vous lancez à la main. Sans code, une tâche planifiée le fait tourner seul. Dès qu'il doit réagir à un événement ou écrire dans vos logiciels métier, il faut le construire sur mesure.
 
 > **En bref**
-> - Avant l'outil : une tâche fréquente, déjà faite à la main et facile à vérifier, décrite en une phrase.
+> - Avant l'outil : une tâche fréquente, déjà faite à la main et facile à vérifier, décrite en une phrase (la solution la plus simple d'abord, conseille Anthropic).
 > - Gratuit : l'offre Free de Claude permet 5 projets (instructions et documents), les skills et les connecteurs, en décembre 2026.
 > - Sans code, en automatique : les tâches planifiées de Claude, sur les offres payantes à partir de Pro (20 $ par mois).
+> - Plusieurs agents : Claude Cowork répartit une tâche complexe entre des sous-agents (offres payantes), et Claude Code, inclus dès Pro, permet d'écrire les vôtres.
 > - Sur mesure : le Claude Agent SDK (Python ou TypeScript, clé API), ou un agent construit pour vous de 2 500 à environ 10 000 € chez NoesisAI.
-> - La consigne d'Anthropic : la solution la plus simple d'abord, la complexité seulement quand elle est nécessaire.
 
 ## Avant l'outil : choisir la bonne tâche
 
@@ -92,6 +95,42 @@ Un agent que vous lancez à la main reste un assistant. Il devient autonome avec
 
 Une limite à connaître : une tâche planifiée part à une heure fixe, pas à l'arrivée d'un mail. Pour la plupart des tâches de bureau, la parade est simple : la faire tourner toutes les heures, en lui demandant de traiter ce qui est arrivé depuis son dernier passage. Si une heure de retard vous coûte un client (un appel, une demande de devis urgente), il faut un vrai déclencheur sur événement : c'est le cas du sur mesure.
 
+## Créer plusieurs agents IA avec Claude
+
+Un agent par tâche reste la règle. Mais quand vous en avez trois ou quatre, ou qu'un travail se découpe en morceaux indépendants (lire 40 devis, comparer trois fournisseurs), Claude sait faire travailler plusieurs agents en même temps. Deux outils le permettent, d'après la documentation consultée le 21 décembre 2026 :
+
+| | Claude Cowork | Claude Code |
+|---|---|---|
+| Pour qui | tout le monde, dans l'application Claude | les profils à l'aise avec un terminal ou un éditeur de code |
+| Comment | Claude découpe lui-même une tâche complexe et [coordonne plusieurs sous-agents en parallèle](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) | vous écrivez [vos propres sous-agents](https://code.claude.com/docs/en/sub-agents) dans le dossier `.claude/agents/` : consignes, outils autorisés, modèle |
+| Offre | payante (Pro, Max, Ultra, Team, Enterprise) | incluse dès Pro |
+| Mémoire | des projets avec leurs fichiers, leurs instructions et leur mémoire | des fichiers `CLAUDE.md` relus à chaque session, plus une mémoire automatique |
+
+Deux limites, écrites noir sur blanc dans [la documentation de Claude Code](https://code.claude.com/docs/en/agents) : plusieurs agents en parallèle multiplient la consommation, car chacun compte dans vos limites d'usage, et les équipes d'agents, où un agent chef répartit le travail entre plusieurs sessions, sont encore expérimentales et désactivées par défaut.
+
+### Les 5 règles qui font la différence
+
+1. **Des consignes comme pour une nouvelle recrue** : l'objectif, le contexte, à quoi ressemble un bon résultat, ce qui est interdit et quand s'arrêter pour vous poser une question.
+2. **Une mémoire écrite** : vos règles, vos décisions et vos interlocuteurs dans des fichiers que chaque agent relit avant de commencer et complète en fin de tâche.
+3. **Un skill par travail répété** : dès qu'une demande revient chaque semaine, la méthode s'écrit une fois et tous les agents la réutilisent (voir [notre article sur les Skills de Claude](/blog/skills-claude)).
+4. **Des tests avant les réglages** : 10 à 20 cas réels avec la réponse que vous jugez bonne, et une grille de questions fermées. Un changement de consignes ne se garde que si plus de cas passent.
+5. **Un relecteur, puis un seul résumé** : un agent relit le travail des autres, si possible avec un autre modèle que celui qui l'a produit, et vous ne lisez que sa synthèse.
+
+### Les consignes de l'agent coordinateur
+
+```
+Vous êtes le coordinateur de [équipe ou projet].
+Lisez d'abord le dossier mémoire : règles, décisions en cours, interlocuteurs.
+Découpez la demande du jour en tâches indépendantes, une par agent.
+Pour chaque tâche, écrivez une consigne : objectif, documents à lire,
+à quoi ressemble un bon résultat, ce qui est interdit, quand s'arrêter et demander.
+Quand les agents ont fini, faites relire chaque résultat par l'agent relecteur.
+Rendez-moi un seul résumé : ce qui est fait, ce qui attend ma validation,
+ce qui a échoué et pourquoi. N'envoyez, ne payez et ne supprimez rien sans mon accord.
+```
+
+La méthode complète, avec ses schémas (la boucle de tests, l'équipe d'agents, la revue du soir) et tous les prompts, est dans notre ressource gratuite [Devenir redoutable avec les agents IA](/ressources/devenir-redoutable-agents-ia).
+
 ## Créer un agent IA sur mesure
 
 Deux chemins, selon que vous avez un développeur ou non.
@@ -117,8 +156,8 @@ Le SDK fournit les outils de base (lire et écrire des fichiers, lancer des comm
 
 ## Notre avis
 
-Pour une PME, nous conseillons de créer le premier agent soi-même, gratuitement, dans un projet Claude : en une soirée, vous saurez si la tâche se décrit bien et si le résultat tient. C'est le meilleur cahier des charges possible pour la suite. Passez à une offre payante quand l'agent mérite de tourner seul chaque jour. Le sur mesure ne se justifie que quand l'agent doit réagir à un événement, écrire dans vos logiciels métier ou servir à toute l'équipe avec les mêmes règles. Dans ce cas, nous le construisons avec vous : voyez [notre offre d'automatisation et d'agents IA](/automatisation).
+Pour une PME, nous conseillons de créer le premier agent soi-même, gratuitement, dans un projet Claude : en une soirée, vous saurez si la tâche se décrit bien et si le résultat tient. C'est le meilleur cahier des charges possible pour la suite. Passez à une offre payante quand l'agent mérite de tourner seul chaque jour, et à plusieurs agents seulement quand le premier passe vos tests : cinq agents mal réglés, ce sont cinq fois plus de résultats à corriger. Le sur mesure ne se justifie que quand l'agent doit réagir à un événement, écrire dans vos logiciels métier ou servir à toute l'équipe avec les mêmes règles. Dans ce cas, nous le construisons avec vous : voyez [notre offre d'automatisation et d'agents IA](/automatisation).
 
 ## La ressource à télécharger
 
-Notre guide gratuit [Monter une équipe de 6 agents IA dans Claude](/ressources/6-agents-ia-claude) décrit six agents prêts à monter, pôle par pôle : la tâche, le déclencheur, les connecteurs, les instructions à copier et le temps de mise en place. Pour situer votre projet, [les 3 paliers d'un agent IA](/ressources/3-paliers-agents-ia) montrent ce qui change entre un agent à 500 € et un système complet. Et pour voir jusqu'où cela peut aller, [une entreprise entière dans Claude](/ressources/entreprise-agents-ia-claude) organise 24 agents en 8 pôles, livrés prêts à installer.
+Notre guide gratuit [Monter une équipe de 6 agents IA dans Claude](/ressources/6-agents-ia-claude) décrit six agents prêts à monter, pôle par pôle : la tâche, le déclencheur, les connecteurs, les instructions à copier et le temps de mise en place. Pour faire travailler plusieurs agents ensemble, [Devenir redoutable avec les agents IA](/ressources/devenir-redoutable-agents-ia) suit la méthode en 7 étapes, des consignes à la revue du soir. Pour situer votre projet, [les 3 paliers d'un agent IA](/ressources/3-paliers-agents-ia) montrent ce qui change entre un agent à 500 € et un système complet. Et pour voir jusqu'où cela peut aller, [une entreprise entière dans Claude](/ressources/entreprise-agents-ia-claude) organise 24 agents en 8 pôles, livrés prêts à installer.
