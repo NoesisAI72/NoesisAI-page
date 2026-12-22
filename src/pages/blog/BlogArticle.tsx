@@ -104,7 +104,7 @@ export function BlogArticle() {
   return (
     <LightPage>
       <Seo
-        title={`${a.titre} | NoesisAI`}
+        title={`${a.titre_seo ?? a.titre} | NoesisAI`}
         description={a.description}
         path={`/blog/${a.slug}`}
         image={`/og/blog/${a.slug}.jpg`}

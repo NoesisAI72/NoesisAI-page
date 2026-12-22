@@ -1,6 +1,7 @@
 ---
 titre: "Combien coûte un logiciel sur mesure pour une PME ?"
-description: "De 2 500 à 10 000 € chez NoesisAI, contre 15 000 € et plus en agence : ce qui fait le prix d'un logiciel sur mesure, et un simulateur pour estimer le vôtre."
+titre_seo: "Prix d'un logiciel sur mesure en 2026 : CRM, ERP, simulateur"
+description: "Combien coûte un logiciel sur mesure ? De 2 500 à 150 000 € : prix par outil (CRM, ERP, devis), ce qui les fait varier et un simulateur en 1 minute."
 date: 2026-11-14
 maj: 2026-12-12
 categorie: logiciel-metier
@@ -96,6 +97,8 @@ Un logiciel du marché reste le bon choix quand il couvre l'essentiel de votre f
 - un chiffre fiable qui demande de compiler plusieurs fichiers à la main ;
 - des licences payées pour des fonctions dont personne ne se sert ;
 - une partie de l'activité qui ralentit quand quelqu'un part en vacances.
+
+Pour trancher entre un abonnement et un outil à vous, notre comparatif [application métier : SaaS ou développement sur mesure](/blog/application-metier) met les deux côte à côte, coûts sur 3 ans compris.
 
 Pour aller plus loin, notre guide [le logiciel qui s'adapte à votre entreprise](/ressources/logiciel-sur-mesure-ia) montre à quoi ressemble un outil unique pour toute l'équipe, IA comprise.
 

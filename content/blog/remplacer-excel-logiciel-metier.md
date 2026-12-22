@@ -66,7 +66,7 @@ Gardez Excel pour ce qu'il fait le mieux : les calculs ponctuels, les analyses, 
 
 **Le logiciel du marché** fait déjà le travail si votre métier ressemble à celui de milliers d'autres. [Odoo](https://www.odoo.com/fr_FR/pricing) propose une application gratuite avec un nombre illimité d'utilisateurs, puis des plans par utilisateur et par mois. Pour un fichier clients, notre comparatif des [CRM gratuits](/blog/crm-gratuit) donne les offres vérifiées. La contrepartie : c'est à vous d'entrer dans le moule du logiciel.
 
-**Le logiciel sur mesure** reprend votre processus tel qu'il est, avec vos calculs et vos exceptions. Selon ce que contient le fichier, il prend la forme d'un [CRM sur mesure](/crm-sur-mesure) (clients, devis, relances) ou d'un [ERP sur mesure](/erp-sur-mesure) (commandes, stock, production, facturation).
+**Le logiciel sur mesure** reprend votre processus tel qu'il est, avec vos calculs et vos exceptions. Selon ce que contient le fichier, il prend la forme d'un [CRM sur mesure](/crm-sur-mesure) (clients, devis, relances) ou d'un [ERP sur mesure](/erp-sur-mesure) (commandes, stock, production, facturation). Si vous hésitez avec la troisième option, lisez notre comparatif [application métier : SaaS ou développement sur mesure](/blog/application-metier).
 
 ## Combien coûte le remplacement d'Excel pour 10 personnes ?
 

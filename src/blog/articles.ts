@@ -17,6 +17,8 @@ export const CATEGORIES: Record<Categorie, { label: string; offre: string; offre
 
 type Meta = {
   titre: string;
+  /** Titre affiché par Google, s'il doit différer du titre de l'article (facultatif) */
+  titre_seo?: string;
   description: string;
   /** Date de publication, AAAA-MM-JJ */
   date: string;

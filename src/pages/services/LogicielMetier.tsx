@@ -79,7 +79,7 @@ export function LogicielMetier() {
       <GuidesSection
         title="Préparer votre projet"
         subtitle="Nos guides pour chiffrer et cadrer un logiciel sur mesure."
-        items={[GUIDES.prixLogiciel, GUIDES.remplacerExcel, GUIDES.logiciel, GUIDES.implementation, GUIDES.premierChantier]}
+        items={[GUIDES.prixLogiciel, GUIDES.remplacerExcel, GUIDES.applicationMetier, GUIDES.logiciel, GUIDES.implementation, GUIDES.premierChantier]}
       />
       <FaqSection {...p.faq} />
       <CtaSection {...p.cta} />

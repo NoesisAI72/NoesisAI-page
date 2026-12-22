@@ -914,6 +914,12 @@ export const GUIDES = {
     text: "Quand sortir d'Excel, par quoi le remplacer (sans code, ERP, sur mesure), combien ça coûte et comment migrer sans rien perdre.",
     cta: "Lire l'article",
   },
+  applicationMetier: {
+    href: "/blog/application-metier",
+    title: "Application métier : SaaS ou sur mesure",
+    text: "Louer un logiciel ou faire construire le vôtre : coût sur 3 ans, adaptation à vos process, données et évolutions comparés.",
+    cta: "Lire l'article",
+  },
   prixAgent: {
     href: "/blog/prix-agent-ia",
     title: "Combien coûte un agent IA",
