@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/agent-ia-autonome-7-niveaux">
+<title>Ton agent IA n'est pas autonome : les 7 niveaux pour qu'il le devienne - NoesisAI</title>
+<meta name="description" content="Agent IA autonome : les 7 niveaux (harnais, boucle, graphe) pour arrêter de tout vérifier à sa place. Schémas, exemple suivi, diagnostic et prompts.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ton agent IA n&#x27;est pas autonome : les 7 niveaux pour qu&#x27;il le devienne, schémas inclus">
+<meta property="og:description" content="Agent IA autonome : les 7 niveaux (harnais, boucle, graphe) pour arrêter de tout vérifier à sa place. Schémas, exemple suivi, diagnostic et prompts.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#7c3aed;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/agent-ia-autonome-7-niveaux">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/agent-ia-autonome-7-niveaux.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ton agent IA n&#x27;est pas autonome : les 7 niveaux pour qu&#x27;il le devienne">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ton agent IA n&#x27;est pas autonome : les 7 niveaux pour qu&#x27;il le devienne">
+<meta name="twitter:description" content="Agent IA autonome : les 7 niveaux (harnais, boucle, graphe) pour arrêter de tout vérifier à sa place. Schémas, exemple suivi, diagnostic et prompts.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/agent-ia-autonome-7-niveaux.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://noesisai.fr/ressources/agent-ia-autonome-7-niveaux#article", "headline": "Ton agent IA n'est pas autonome : les 7 niveaux pour qu'il le devienne", "description": "Agent IA autonome : les 7 niveaux (harnais, boucle, graphe) pour arrêter de tout vérifier à sa place. Schémas, exemple suivi, diagnostic et prompts.", "image": "https://noesisai.fr/ressources/og/agent-ia-autonome-7-niveaux.jpg", "url": "https://noesisai.fr/ressources/agent-ia-autonome-7-niveaux", "mainEntityOfPage": "https://noesisai.fr/ressources/agent-ia-autonome-7-niveaux", "inLanguage": "fr-FR", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Ugo Sartini", "url": "https://noesisai.fr/a-propos", "sameAs": ["https://www.linkedin.com/in/ugo-sartini-automatisation-ia/", "https://www.instagram.com/ugoia2025/"]}, "publisher": {"@type": "Organization", "name": "NoesisAI", "url": "https://noesisai.fr/", "logo": {"@type": "ImageObject", "url": "https://noesisai.fr/logos/noesis-mark.png", "width": 350, "height": 350}}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noesisai.fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://noesisai.fr/ressources"}, {"@type": "ListItem", "position": 3, "name": "Ton agent IA n'est pas autonome : les 7 niveaux pour qu'il le devienne", "item": "https://noesisai.fr/ressources/agent-ia-autonome-7-niveaux"}]}]}</script>
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Ton agent IA n'est pas autonome : les 7 niveaux pour qu'il le devienne</h1>
+    <p class="sub">Harnais, boucle, graphe : ce que chaque niveau ajoute à ton agent, ce qu'il corrige, et la panne qui t'oblige à monter d'un cran. D'après l'article de m4lka sur X, avec ses schémas en français et un exemple suivi du début à la fin.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource (scoping local) --- */
+      main.resource .wrap p a,main.resource .callout a,main.resource td a,main.resource .liste a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2,.resource h3,.resource .schema{scroll-margin-top:24px}
+      .resource h2.num{display:flex;align-items:center}
+      .resource .plus{font-size:14.5px;line-height:1.65}
+      .numtag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--ink);margin-right:12px}
+      .som{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+      .som>a{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.3;text-decoration:none;transition:border-color .15s,transform .15s}
+      .som>a:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+      .som b{flex:0 0 30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:14px}
+      .som small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:2px}
+      .liste{margin:6px 0 20px;padding-left:20px}
+      .resource .liste li{margin:0 0 10px;font-size:16px;line-height:1.65;color:var(--ink-2)}
+      .resource .liste li strong{color:var(--ink)}
+      html body .resource ul.vert{list-style:none;padding:0;margin:6px 0 20px}
+      html body .resource ul.vert li{position:relative;padding:0 0 0 32px;margin:0 0 10px;font-size:16px;line-height:1.6;color:var(--ink-2)}
+      html body .resource ul.vert li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(4,120,87,.55);background:rgba(4,120,87,.07)}
+      .arbo{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 16px 10px;margin:12px 0 22px}
+      .arbo-r{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-weight:700;font-size:14px;color:var(--ink);margin:0 0 8px}
+      html body .resource .arbo ul{list-style:none;margin:0;padding:0 0 0 4px;border-left:1px solid var(--line)}
+      html body .resource .arbo li{display:grid;grid-template-columns:minmax(120px,160px) 1fr;gap:12px;margin:0;padding:6px 0 6px 14px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+      html body .resource .arbo ul li::before{display:none}
+      .arbo code{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13.5px;font-weight:600;color:var(--accent-a);background:none;padding:0}
+      .schema{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px;margin:24px 0 12px}
+      .schema-t{font-family:'Poppins',sans-serif;font-weight:600;font-size:15.5px;color:var(--ink);margin:0 0 4px}
+      .resource .schema .schema-s{font-size:13.5px;color:var(--ink-3);margin:0 0 18px}
+      .resource .schema .schema-pied{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line-soft);text-align:center;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+      .bx{position:relative;background:#fff;border:1px solid rgba(11,11,15,.2);border-radius:10px;padding:10px 10px;text-align:center;font-size:13.5px;line-height:1.35;color:var(--ink);font-weight:600;display:flex;flex-direction:column;justify-content:center}
+      .bx small{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;margin-top:3px}
+      .bx.fort{background:rgba(124,58,237,.09);border-color:rgba(124,58,237,.42)}
+      .tour{position:absolute;top:4px;right:7px;font-style:normal;font-size:13px;color:var(--accent-a);line-height:1}
+      .fl{font-style:normal;color:var(--ink-3);font-size:16px;display:flex;align-items:center;justify-content:center;line-height:1}
+      /* carte : harnais > graphe > boucles */
+      .c-h{border:1.5px solid rgba(11,11,15,.28);border-radius:14px;padding:12px 12px 10px}
+      .c-g{border:1.5px dashed rgba(124,58,237,.45);border-radius:12px;padding:12px 12px 8px;margin:8px 0}
+      .c-lab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:12.5px;font-weight:600;color:var(--ink-3);margin:0 0 10px}
+      .c-lab b{color:var(--ink)}
+      .c-lab .c-b b{color:var(--accent-a)}
+      .flux{display:grid;grid-template-columns:1fr auto 1.35fr auto 1fr auto 1fr auto 1fr;gap:7px;align-items:center}
+      .flux-4{display:grid;gap:6px}
+      .flux-4 .bx{padding:8px 22px 8px 8px;font-size:13px}
+      .c-retour{margin:8px 0 0;text-align:right;font-size:12.5px;color:var(--accent-a);font-weight:600}
+      .c-pied{display:block;font-size:12.5px;color:var(--ink-3)}
+      .c-trois{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+      .c-trois>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+      .c-trois b{display:block;font-family:'Poppins',sans-serif;color:var(--ink);font-size:14.5px}
+      /* échelle des 8 marches : un escalier qui monte vers la droite (0 en bas, 7 en haut) */
+      .echelle{display:flex;flex-direction:column-reverse;gap:6px}
+      .marche{display:grid;grid-template-columns:112px 1fr;column-gap:14px;align-items:center;margin-left:calc(var(--h) * 4.6%);border:1px solid rgba(11,11,15,.22);border-radius:10px;padding:8px 13px;background:#fff}
+      .marche.fin{background:rgba(124,58,237,.08);border-color:rgba(124,58,237,.42)}
+      .m-n{grid-column:1;grid-row:1;font-size:12px;color:var(--ink-3);font-weight:600;line-height:1.3}
+      .m-t{grid-column:1;grid-row:2;font-family:'Poppins',sans-serif;font-size:15px;color:var(--ink);line-height:1.25}
+      .m-c{grid-column:2;grid-row:1 / 3;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+      .m-c i{font-style:normal;font-weight:700;color:var(--rose)}
+      .m-c i::after{content:" : "}
+      .marche.fin .m-c i{color:var(--green)}
+      /* échelle des preuves */
+      .preuves{display:grid;grid-template-columns:auto 1fr;gap:12px}
+      .p-axe{display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--ink-3);text-align:center;width:64px}
+      .p-axe i{flex:1;width:1px;background:linear-gradient(var(--ink-3),rgba(11,11,15,.08));margin:6px 0}
+      .p-rangs{display:grid;gap:8px}
+      .p-rang{display:grid;grid-template-columns:28px 150px 1fr auto;gap:12px;align-items:center;border:1px solid rgba(11,11,15,.2);border-radius:10px;padding:10px 12px;background:#fff}
+      .p-rang.faux{border-style:dashed;background:var(--card)}
+      .p-rang>span:first-child{font-size:12px;color:var(--ink-3);font-weight:600}
+      .p-rang b{font-family:'Poppins',sans-serif;font-size:14.5px;color:var(--ink)}
+      .p-rang.faux b{color:var(--ink-3)}
+      .p-rang>span:nth-child(3){font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+      .badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1px solid}
+      .badge.ok{color:var(--green);border-color:rgba(4,120,87,.4);background:rgba(4,120,87,.06)}
+      .badge.mi{color:var(--accent-a);border-color:rgba(124,58,237,.35);background:rgba(124,58,237,.06)}
+      .badge.ko{color:var(--rose);border-color:rgba(225,29,72,.35);background:rgba(225,29,72,.05)}
+      /* trois prix du retour arrière */
+      .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      .t-col{border:1px solid rgba(11,11,15,.22);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;background:#fff}
+      .t-col.dur{border-style:dashed;background:var(--card)}
+      .t-col small{font-size:12px;color:var(--ink-3);font-weight:600}
+      .t-col b{font-family:'Poppins',sans-serif;font-size:16px;line-height:1.25;color:var(--ink);margin:6px 0 8px}
+      .t-col span{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+      .t-col em{margin-top:auto;padding-top:10px;border-top:1px solid var(--line-soft);font-style:normal;font-size:13px;font-weight:700;color:var(--ink)}
+      .t-col span+em{margin-top:auto}
+      .t-col.dur em{color:var(--rose)}
+      /* avant : tout à la file */
+      .file{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:7px;align-items:center}
+      /* la version courte */
+      .bref{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+      .bref>div{border:1px solid rgba(11,11,15,.2);border-radius:10px;padding:12px 10px;text-align:center;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+      .bref b{display:block;font-family:'Poppins',sans-serif;font-size:15px;color:var(--ink);margin-bottom:4px}
+      table.diag td:first-child{color:var(--ink)}
+      table.diag td:last-child,table.qui td:first-child,table.lecons td:last-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+      .prompt{background:#fff;border:1px solid var(--line);border-radius:13px;margin:12px 0 22px;overflow:hidden}
+      .prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border-bottom:1px solid var(--line-soft)}
+      .prompt-tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .prompt-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-a)}
+      .prompt .copy{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;transition:color .15s,border-color .15s,background .15s;white-space:nowrap}
+      .prompt .copy:hover{color:var(--ink);border-color:var(--ink-3)}
+      .prompt .copy.done{color:var(--green);border-color:rgba(4,120,87,.45);background:rgba(4,120,87,.06)}
+      .prompt pre{margin:0;padding:16px 16px 18px;font-family:ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace;font-size:13.5px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}
+      @media(max-width:860px){
+        .bref{grid-template-columns:1fr 1fr}
+      }
+      @media(max-width:700px){
+        .flux,.file{grid-template-columns:1fr}
+        .flux>.fl,.file>.fl{transform:rotate(90deg);height:16px}
+        .c-retour{text-align:center}
+        .c-trois,.trois{grid-template-columns:1fr}
+        .p-rang{grid-template-columns:24px 1fr auto;row-gap:4px}
+        .p-rang>span:nth-child(3){grid-column:2 / 4}
+        .p-axe{display:none}
+        .preuves{grid-template-columns:1fr}
+        .bx{font-size:13px;padding:9px 8px}
+        .bx small{font-size:12px}
+      }
+      @media(max-width:600px){
+        .som{grid-template-columns:1fr;gap:8px}
+        .marche{grid-template-columns:92px 1fr;column-gap:10px;padding:8px 10px;margin-left:calc(var(--h) * 1.8%)}
+        .m-t{font-size:14px}
+        .m-c{font-size:13px}
+        html body .resource .arbo li{grid-template-columns:1fr;gap:2px}
+        table.diag td:last-child,table.qui td:first-child,table.lecons td:last-child{white-space:normal}
+      }
+    </style>
+    <p class="lead reveal">Tu crois te servir de ton agent IA. Regarde de plus près : il écrit, tu relis. Il annonce «&nbsp;c'est fait&nbsp;», tu vérifies. Il casse quelque chose, tu lui expliques quoi, et tu relances. Ce n'est pas lui qui tourne en boucle : c'est toi.</p>
+    <p class="reveal">Derrière presque chaque installation dite «&nbsp;autonome&nbsp;», il y a une personne qui fait trois métiers à la place du système : donner à l'IA un endroit où travailler, lui dire si elle a eu juste, et décider de la suite. Ces trois métiers ont un nom : <strong>le harnais, la boucle et le graphe</strong>.</p>
+    <p class="reveal">On les présente souvent côte à côte, comme trois outils au choix, et c'est ce qui rend le sujet confus. Ce sont les marches d'une même échelle. Chaque niveau existe parce que celui du dessous casse d'une façon précise, et prévisible. Voici les 7 niveaux, ce que chacun ajoute, et la panne exacte qui te pousse au suivant.</p>
+    <div class="callout reveal"><b>La source :</b> <a href="https://x.com/m4lkxx/status/2114338456750997922" target="_blank" rel="noopener">«&nbsp;Harness, Loops, Graphs: What Each Layer Fixes and What It Breaks&nbsp;»</a>, publié par m4lka (@m4lkxx) sur X le 25 octobre 2026. Je reprends son échelle, ses règles et ses schémas, avec mes mots. L'auteur suit un bug informatique du début à la fin ; je l'ai remplacé par un cas de gestion, sans rien changer aux règles. Les prompts à copier et les encadrés «&nbsp;Côté Claude&nbsp;» sont mes ajouts.</div>
+    <div class="callout win reveal"><b>L'exemple qui nous suit tout du long :</b> un client écrit qu'il a été prélevé deux fois pour la même facture de 240 €. Ton agent doit régler le problème et préparer la réponse.</div>
+    <h2 class="reveal" id="carte">La carte en 30 secondes</h2>
+    <table class="matrix qui reveal">
+      <thead><tr><th>L'étage</th><th>Ce qu'il règle</th><th>Ce qu'il apporte</th></tr></thead>
+      <tbody>
+        <tr><td>Le harnais</td><td>ce que l'agent <strong>peut</strong> faire</td><td>un environnement : des accès, un suivi, des murs</td></tr>
+        <tr><td>La boucle</td><td>ce qui est <strong>vrai</strong></td><td>des preuves : un contrôle qui peut échouer</td></tr>
+        <tr><td>Le graphe</td><td>ce qui se passe <strong>ensuite</strong></td><td>une autorité : qui fait quoi, dans quel ordre, et qui valide</td></tr>
+      </tbody>
+    </table>
+    <figure class="schema reveal" id="schema-carte" aria-label="Un grand cadre, le harnais, contient un second cadre, le graphe. Dans le graphe : le cadrage de la réclamation se divise en quatre tâches en parallèle (corriger le compte du client, vérifier le client B, vérifier le client C, mettre à jour la procédure), chacune avec sa propre boucle de contrôle. Elles se rejoignent dans une étape de regroupement faite en code, puis un contrôle, puis la réponse au client. Si le contrôle échoue, on ne relance que ce qui a échoué.">
+      <figcaption class="schema-t">Les bons morceaux, et chaque morceau juste</figcaption>
+      <p class="schema-s">Le graphe choisit les morceaux, chaque boucle en vérifie un, et le harnais tient le tout.</p>
+      <div class="c-h">
+        <span class="c-lab"><span><b>Harnais</b> · l'environnement</span></span>
+        <div class="c-g">
+          <span class="c-lab"><span><b>Graphe</b> · qui décide de la suite</span><span class="c-b"><b>↻ Boucle</b> · les preuves</span></span>
+          <div class="flux"><div class="bx">Cadrage<small>la réclamation</small></div><i class="fl">→</i><div class="flux-4"><div class="bx"><em class="tour" title="sa propre boucle">↻</em>Corriger le compte</div><div class="bx"><em class="tour" title="sa propre boucle">↻</em>Vérifier le client B</div><div class="bx"><em class="tour" title="sa propre boucle">↻</em>Vérifier le client C</div><div class="bx"><em class="tour" title="sa propre boucle">↻</em>Mettre à jour la procédure</div></div><i class="fl">→</i><div class="bx">Regrouper<small>étape en code</small></div><i class="fl">→</i><div class="bx">Contrôle</div><i class="fl">→</i><div class="bx fort">Réponse au client</div></div>
+          <div class="c-retour">↺ on ne relance que ce qui a échoué</div>
+        </div>
+        <span class="c-pied">Accès · suivi · murs · journal</span>
+      </div>
+      <div class="c-trois"><div><b>Harnais = peut</b>ce qu'il a le droit de toucher</div><div><b>Boucle = vrai</b>ce qui est prouvé</div><div><b>Graphe = ensuite</b>ce qui se passe après</div></div>
+    </figure>
+    <p class="reveal">Et voici l'échelle que tu montes avec eux :</p>
+    <figure class="schema reveal" aria-label="Huit marches de plus en plus hautes. Niveau 0, le chat : c&#x27;est toi, et tout passe par toi. Niveau 1, le harnais, les mains : il casse faute de mémoire et de murs. Niveau 2, la mémoire : il se trompe avec assurance. Niveau 3, le contrôle : il répète l&#x27;erreur. Niveau 4, le retour : bonnes étapes, mauvaise forme. Niveau 5, la forme : relancer abîme le bon travail. Niveau 6, les barrières : il n&#x27;apprend jamais. Niveau 7, les leçons : la même erreur ne coûte jamais deux fois.">
+      <figcaption class="schema-t">Chaque correction crée la panne suivante</figcaption>
+      <p class="schema-s">Huit niveaux : chacun existe parce que celui du dessous casse.</p>
+      <div class="echelle"><div class="marche" style="--h:0"><span class="m-n">0 · Chat</span><b class="m-t">Toi</b><span class="m-c"><i>Casse</i>tout passe par toi</span></div><div class="marche" style="--h:1"><span class="m-n">1 · Harnais</span><b class="m-t">Les mains</b><span class="m-c"><i>Casse</i>ni mémoire, ni murs</span></div><div class="marche" style="--h:2"><span class="m-n">2 · Harnais</span><b class="m-t">La mémoire</b><span class="m-c"><i>Casse</i>faux, mais sûr de lui</span></div><div class="marche" style="--h:3"><span class="m-n">3 · Boucle</span><b class="m-t">Le contrôle</b><span class="m-c"><i>Casse</i>répète l'erreur</span></div><div class="marche" style="--h:4"><span class="m-n">4 · Boucle</span><b class="m-t">Le retour</b><span class="m-c"><i>Casse</i>bonnes étapes, mauvaise forme</span></div><div class="marche" style="--h:5"><span class="m-n">5 · Graphe</span><b class="m-t">La forme</b><span class="m-c"><i>Casse</i>relancer abîme le bon travail</span></div><div class="marche" style="--h:6"><span class="m-n">6 · Graphe</span><b class="m-t">Les barrières</b><span class="m-c"><i>Casse</i>n'apprend jamais</span></div><div class="marche fin" style="--h:7"><span class="m-n">7 · Apprendre</span><b class="m-t">Les leçons</b><span class="m-c"><i>Résultat</i>la même erreur ne coûte jamais deux fois</span></div></div>
+      <p class="schema-pied">Monte dans l'ordre. Conçois à partir du contrôle.</p>
+    </figure>
+    <nav class="som reveal" aria-label="Sommaire">
+      <a href="#n0"><b>0</b><span>Le chat<small>Tu fais tout</small></span></a>
+      <a href="#n1"><b>1</b><span>Les mains<small>Harnais : il agit seul</small></span></a>
+      <a href="#n2"><b>2</b><span>Mémoire et murs<small>Harnais : il continue</small></span></a>
+      <a href="#n3"><b>3</b><span>Le contrôle<small>Boucle : il peut avoir tort</small></span></a>
+      <a href="#n4"><b>4</b><span>Le retour<small>Boucle : il se corrige</small></span></a>
+      <a href="#n5"><b>5</b><span>La forme du travail<small>Graphe : les bons morceaux</small></span></a>
+      <a href="#n6"><b>6</b><span>Les barrières<small>Graphe : les erreurs restent petites</small></span></a>
+      <a href="#n7"><b>7</b><span>Les leçons<small>Il ne refait plus la même erreur</small></span></a>
+      <a href="#diagnostic"><b>?</b><span>À quel niveau es-tu ?<small>Le diagnostic en 7 symptômes</small></span></a>
+      <a href="#monter"><b>+</b><span>Comment monter<small>Et quand t'arrêter</small></span></a>
+    </nav>
+    <h2 class="num reveal" id="n0"><span class="numtag">0</span>Le chat : c'est toi qui fais tout</h2>
+    <p class="reveal">Tu colles le mail du client dans Claude ou ChatGPT. L'IA propose une réponse. Tu ouvres ton logiciel de facturation, tu cherches le doublon, tu recolles ce que tu as trouvé, et tu redemandes. Regarde qui fait quoi :</p>
+    <table class="matrix qui reveal">
+      <thead><tr><th>Le métier</th><th>Qui le fait</th><th>Comment</th></tr></thead>
+      <tbody>
+        <tr><td>Harnais</td><td>toi</td><td>tes mains : ouvrir le logiciel, copier, coller</td></tr>
+        <tr><td>Boucle</td><td>toi</td><td>tes yeux : décider si c'est juste</td></tr>
+        <tr><td>Graphe</td><td>toi</td><td>ta tête : décider de la suite</td></tr>
+      </tbody>
+    </table>
+    <p class="reveal">Le paradoxe : l'IA est la seule pièce du système qui ne porte pas le travail difficile. Elle est brillante, mais tout ce qu'il y a autour, c'est toi. Pour une question ponctuelle, c'est parfait. Pour un travail qui revient chaque semaine, c'est intenable.</p>
+    <div class="callout warn reveal"><b>Ce qui casse :</b> toi. Tu es le goulot d'étranglement sur les trois métiers à la fois.</div>
+    <h2 class="num reveal" id="n1"><span class="numtag">1</span>Le harnais : donne-lui des mains</h2>
+    <p class="reveal">Première idée, évidente : laisser l'agent toucher le monde. Un accès à ta boîte mail, à ton logiciel de facturation, à ton tableur, à ton CRM, et à un navigateur si la tâche le demande. Tout ce qui entoure l'IA s'appelle le <strong>harnais</strong> (en anglais, «&nbsp;harness&nbsp;»). La définition de l'auteur est la plus claire que je connaisse : enlève l'IA de ton schéma, et tout ce qui reste dessus, c'est le harnais.</p>
+    <p class="reveal">Dans notre exemple, l'agent retrouve lui-même la facture, repère les deux prélèvements et prépare l'avoir. Fini le copier-coller.</p>
+    <div class="callout reveal"><b>Le harnais, ce n'est pas «&nbsp;plus d'outils&nbsp;».</b> Chaque accès ajouté est un choix de plus où l'IA peut se tromper. Dix accès précis et bien décrits valent mieux que quarante qui se marchent dessus. Donne à l'agent le plus petit environnement qui lui permet de finir le travail.</div>
+    <div class="callout win reveal"><b>Côté Claude :</b> ce sont les connecteurs (messagerie, agenda, Drive, CRM…) et, dans Cowork, le dossier que tu lui confies. En vidéo : <a href="https://www.loom.com/share/c44ccf397f0d4e7082aa0ca3f5546884" target="_blank" rel="noopener">Cowork sur de vrais fichiers</a> et <a href="https://www.loom.com/share/96785cd2f3a2480e8f271c98b1fc6150" target="_blank" rel="noopener">installer Claude Code pas à pas</a>.</div>
+    <div class="callout warn reveal"><b>Ce qui casse :</b> il agit sans mémoire et sans murs. Au bout de quarante minutes, sa conversation déborde de relevés et de pièces comptables. Elle est résumée automatiquement, il oublie quelle piste il a déjà essayée, et il la retente. Et il a le droit de tout modifier, y compris l'exercice comptable déjà clôturé.</div>
+    <h2 class="num reveal" id="n2"><span class="numtag">2</span>Le harnais : une mémoire et des murs</h2>
+    <p class="reveal">Il manque deux choses : un suivi qui survit à la conversation, et des limites qui ne dépendent pas de la bonne volonté de l'IA.</p>
+    <p class="reveal"><strong>La mémoire vit en dehors de l'IA</strong>, dans un fichier que l'agent relit et complète à chaque étape :</p>
+    <div class="arbo reveal">
+      <div class="arbo-r">SUIVI.md</div>
+      <ul>
+        <li><code>objectif</code><span>rembourser le double prélèvement de la facture F-1182 (240 €)</span></li>
+        <li><code>déjà essayé</code><span>annuler la facture d'origine : impossible, elle est payée</span></li>
+        <li><code>ce qu'on sait</code><span>le doublon vient du prélèvement automatique du 14</span></li>
+        <li><code>prochaine étape</code><span>préparer un avoir de 240 €</span></li>
+        <li><code>jamais</code><span>toucher à l'exercice 2025, déjà clôturé</span></li>
+      </ul>
+    </div>
+    <p class="reveal">Ajoute des points de sauvegarde à chaque étape, et des documents qu'on se passe par leur emplacement au lieu de les recopier dans la conversation. La conversation est une mémoire vive, qui s'efface. Les fichiers sont le disque dur : eux n'oublient rien.</p>
+    <p class="reveal"><strong>Les murs</strong>, c'est tout ce qui tient même quand l'IA se trompe :</p>
+    <ul class="liste reveal">
+      <li><strong>des accès au strict nécessaire</strong>, par exemple la banque en lecture seule ;</li>
+      <li><strong>un espace de travail isolé</strong> : un dossier à part, une copie plutôt que l'original ;</li>
+      <li><strong>une liste des actions autorisées</strong>, et rien en dehors ;</li>
+      <li><strong>un budget ferme</strong> de temps et de dépense.</li>
+    </ul>
+    <div class="callout reveal"><b>Un mur n'est pas une consigne.</b> «&nbsp;Merci de ne pas toucher à la compta clôturée&nbsp;» est un souhait. Un accès que l'agent n'a pas, c'est un mur.</div>
+    <p class="reveal">Maintenant, l'agent peut travailler une heure, reprendre après une coupure, et il ne peut rien abîmer d'important.</p>
+    <div class="callout win reveal"><b>Côté Claude :</b> dans Claude Code, le fichier CLAUDE.md sert de mémoire de départ, et les réglages de permissions (ce qui est autorisé, ce qui est interdit) sont de vrais murs. Pour aller plus loin : <a href="/ressources/10-niveaux-memoire-entreprise">les 10 niveaux de la mémoire d'entreprise</a>.</div>
+    <div class="callout warn reveal"><b>Ce qui casse :</b> il termine par «&nbsp;C'est réglé ! Le solde du client devrait être bon maintenant.&nbsp;» <em>Devrait.</em> Le harnais l'a rendu capable, mais rien dans le système ne le rend juste. Un agent capable sans contrôle, c'est un moyen plus rapide de se tromper avec assurance.</div>
+    <h2 class="num reveal" id="n3"><span class="numtag">3</span>La boucle : un contrôle qui peut échouer</h2>
+    <p class="reveal">Une boucle, c'est quatre gestes : produire, contrôler, corriger, recommencer. Tout le monde regarde «&nbsp;recommencer&nbsp;». Le seul geste qui compte, c'est «&nbsp;contrôler&nbsp;» : sans un contrôle capable d'échouer, recommencer veut juste dire répéter l'erreur.</p>
+    <p class="reveal">Toutes les preuves ne se valent pas. Classe-les selon la difficulté à les truquer :</p>
+    <figure class="schema reveal" aria-label="Quatre niveaux de preuve, du plus dur au plus facile à truquer. Un, déterministe : le total tombe juste, le fichier s&#x27;importe, le solde est à zéro, c&#x27;est une preuve. Deux, observable : le journal montre ce qu&#x27;il a vraiment fait, c&#x27;est une preuve. Trois, indépendante : un relecteur dans une autre conversation, c&#x27;est un indice. Quatre, l&#x27;auto-déclaration : « j&#x27;en suis sûr », ce n&#x27;est pas un contrôle.">
+      <figcaption class="schema-t">L'échelle des preuves</figcaption>
+      <p class="schema-s">Un contrôle ne vaut que la preuve la plus faible qu'il accepte.</p>
+      <div class="preuves"><div class="p-axe">Dur à truquer<i></i>Facile à truquer</div><div class="p-rangs"><div class="p-rang"><span>01</span><b>Déterministe</b><span>le total tombe juste, le fichier s'importe sans erreur, le solde est à 0 €</span><span class="badge ok">Preuve</span></div><div class="p-rang"><span>02</span><b>Observable</b><span>le journal : a-t-il vraiment ouvert le relevé, ou dit-il juste l'avoir fait ?</span><span class="badge ok">Preuve</span></div><div class="p-rang"><span>03</span><b>Indépendante</b><span>un relecteur dans une autre conversation, avec une autre consigne</span><span class="badge mi">Indice</span></div><div class="p-rang faux"><span>04</span><b>Auto-déclaration</b><span>«&nbsp;j'en suis sûr&nbsp;», «&nbsp;ça a l'air bon&nbsp;», «&nbsp;aucune erreur&nbsp;»</span><span class="badge ko">Pas un contrôle</span></div></div></div>
+      <p class="schema-pied">Fais tourner la boucle sur des preuves, pas sur de l'assurance.</p>
+    </figure>
+    <p class="reveal">Si ta boucle accepte «&nbsp;l'IA dit que c'est fait&nbsp;», c'est de l'auto-déclaration, quel que soit le nombre d'étapes. Écris donc le contrôle <strong>avant</strong> que l'agent touche à quoi que ce soit. Pour notre client :</p>
+    <p class="reveal"><strong>C'est bon quand :</strong></p>
+    <ul class="vert reveal">
+      <li>le double prélèvement est retrouvé dans le relevé, <strong>avant</strong> toute correction ;</li>
+      <li>l'avoir couvre exactement 240 €, pas un centime de plus ;</li>
+      <li>le solde du client revient à 0 € ;</li>
+      <li>seules les écritures de ce client ont changé.</li>
+    </ul>
+    <p class="reveal">Regarde la première ligne. Un contrôle qui passe déjà avant la correction ne prouve rien : il doit pouvoir échouer, et tu dois le voir échouer une fois.</p>
+    <div class="callout win reveal"><b>Le bonus caché :</b> si tu n'arrives pas à écrire le contrôle, c'est que tu n'as pas encore compris la tâche. Écrire le contrôle, c'est écrire le cahier des charges.</div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À coller avant chaque tâche : le contrôle d'abord</span><button class="copy" type="button">Copier</button></div>
+<pre>Avant de faire quoi que ce soit, écris le contrôle de cette tâche : la liste des conditions qui prouvent que c'est réussi.
+Chaque condition doit se vérifier par un fait (un chiffre, un fichier, un solde), jamais par ton avis.
+Vérifie d'abord que la première condition échoue sur la situation actuelle, et montre-le-moi.
+Ensuite seulement, fais le travail. Tu n'as le droit d'écrire « terminé » que si chaque condition est vérifiée, preuve à l'appui.</pre>
+    </div>
+    <div class="callout warn reveal"><b>Ce qui casse :</b> l'agent échoue, recommence, et échoue de la même façon six fois de suite. Parce que «&nbsp;rouge&nbsp;» n'est pas un retour : c'est un verdict.</div>
+    <h2 class="num reveal" id="n4"><span class="numtag">4</span>La boucle : un retour qui fait avancer</h2>
+    <p class="reveal">Un verdict dit «&nbsp;faux&nbsp;». Un retour dit «&nbsp;faux ici, de cette façon, et tu as déjà essayé ça&nbsp;». La forme la plus simple : l'écart entre ce que l'agent attendait et ce qu'il a vu.</p>
+    <div class="arbo reveal">
+      <div class="arbo-r">La fiche d'échec</div>
+      <ul>
+        <li><code>échec</code><span>contrôle du solde client</span></li>
+        <li><code>attendu</code><span>solde à 0 €</span></li>
+        <li><code>vu</code><span>solde à -240 € (l'avoir a été passé deux fois)</span></li>
+        <li><code>périmètre</code><span>le compte de ce client uniquement</span></li>
+        <li><code>impasses</code><span>annuler la facture d'origine</span></li>
+      </ul>
+    </div>
+    <ul class="liste reveal">
+      <li><strong>Attendu et vu</strong> transforment un voyant rouge en direction.</li>
+      <li><strong>Le périmètre</strong> garde la tentative suivante dans un seul compte.</li>
+      <li><strong>Les impasses</strong> sont la mémoire de la boucle elle-même : la tentative 3 ne peut pas redevenir la tentative 1 en douce.</li>
+    </ul>
+    <p class="reveal">Ensuite, les sorties. Une boucle sans sortie, ce n'est pas de la persévérance, c'est une fuite d'argent :</p>
+    <div class="arbo reveal">
+      <div class="arbo-r">On s'arrête quand</div>
+      <ul>
+        <li><code>c'est vert</code><span>terminé</span></li>
+        <li><code>le même « vu » revient deux fois</code><span>stop, on remonte à un humain</span></li>
+        <li><code>le budget est épuisé</code><span>stop, on remonte à un humain</span></li>
+      </ul>
+    </div>
+    <p class="reveal">La règle du milieu est la plus importante. Quand l'agent obtient deux fois exactement le même résultat, il n'apprend plus rien de la boucle. Insister ne servira à rien : ce qui manque n'est pas de l'effort, c'est une information qu'il ne voit pas, ou une tâche mal posée. <strong>Une boucle peut réparer le travail, pas la question.</strong></p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À coller dans tes consignes : le retour et les sorties</span><button class="copy" type="button">Copier</button></div>
+<pre>Après chaque essai raté, écris une fiche d'échec avant de recommencer :
+- ÉCHEC : le contrôle qui a échoué
+- ATTENDU : ce que tu attendais
+- VU : ce que tu as réellement obtenu
+- PÉRIMÈTRE : ce que tu as le droit de toucher au prochain essai
+- IMPASSES : tout ce que tu as déjà essayé et qui n'a pas marché
+Ne retente jamais une piste listée dans IMPASSES.
+Arrête-toi et préviens-moi si le même VU revient deux fois, ou après [3] essais.</pre>
+    </div>
+    <div class="callout warn reveal"><b>Ce qui casse :</b> le travail devient excellent, un morceau à la fois. Mais la vraie demande disait : régler ce client, vérifier si les deux autres clients prélevés le même jour ont le même problème, et mettre à jour la procédure de prélèvement. L'agent fait tout à la file, dans la même conversation. La vérification du client C relit les conclusions du client B et les répète. Chaque étape est juste ; l'ensemble est lent, en série, et ne porte qu'une seule opinion. Aucun réglage de la boucle n'y changera rien : le problème n'est dans aucune étape, il est entre elles.</div>
+    <h2 class="num reveal" id="n5"><span class="numtag">5</span>Le graphe : la forme du travail</h2>
+    <p class="reveal">Le mot fait peur, l'idée est simple. Un graphe, c'est trois choses :</p>
+    <table class="matrix qui reveal">
+      <thead><tr><th>La pièce</th><th>Ce que c'est</th></tr></thead>
+      <tbody>
+        <tr><td>L'étape</td><td>un travail borné : une entrée, une sortie</td></tr>
+        <tr><td>Le lien</td><td>une vraie dépendance : ce résultat nourrit cette étape</td></tr>
+        <tr><td>L'état</td><td>ce qui survit d'une étape à l'autre</td></tr>
+      </tbody>
+    </table>
+    <p class="reveal">La plupart des flèches d'un processus ne sont pas des dépendances. Ce sont des habitudes : l'ordre dans lequel quelqu'un a pensé aux étapes. Pose donc la question du départ anticipé sur chaque flèche : <strong>qu'est-ce qui casserait si B commençait avant que A soit fini ?</strong> Si la réponse est «&nbsp;rien&nbsp;», la flèche est une habitude, et chaque minute d'attente est perdue.</p>
+    <p class="reveal">Vérifier le client B avant que la correction soit faite ? Rien ne casse. Envoyer la réponse au client avant la correction ? Oui. Cette flèche-là est réelle.</p>
+    <figure class="schema reveal" aria-label="Avant : corriger le compte, puis vérifier le client B, puis le client C, puis mettre à jour la procédure, l&#x27;un après l&#x27;autre.">
+      <figcaption class="schema-t">Avant : tout à la file, dans une seule conversation</figcaption>
+      <div class="file"><div class="bx">Corriger le compte</div><i class="fl">→</i><div class="bx">Vérifier le client B</div><i class="fl">→</i><div class="bx">Vérifier le client C</div><i class="fl">→</i><div class="bx">Mettre à jour la procédure</div></div>
+      <p class="schema-pied">Après : les quatre en parallèle, comme sur <a href="#schema-carte">la carte du début</a>.</p>
+    </figure>
+    <p class="reveal">Quatre choix décident si le graphe aide vraiment ou s'il fait juste joli :</p>
+    <ul class="liste reveal">
+      <li><strong>Coupe là où les choses échouent séparément.</strong> Deux morceaux qui peuvent casser pour des raisons différentes font deux étapes. S'ils cassent toujours ensemble, une seule.</li>
+      <li><strong>Donne à chaque agent sa propre pièce.</strong> Quatre agents dans la même conversation ne font pas une équipe : c'est un seul agent avec quatre casquettes, et la première opinion écrite devient celle de tout le monde.</li>
+      <li><strong>Pose la question de la même réponse.</strong> Si une étape doit donner le même résultat à chaque fois pour la même entrée, c'est du code, pas de l'IA : regrouper, trier, dédoublonner, compter. L'IA sert aux étapes où une autre réponse pourrait aussi être juste.</li>
+      <li><strong>Mets un contrôle à la sortie de chaque étape</strong>, pas tout à la fin, où chaque erreur est déjà mélangée au reste.</li>
+    </ul>
+    <div class="callout reveal"><b>Boucle ou graphe ?</b> Une boucle demande «&nbsp;ce morceau est-il juste ?&nbsp;». Un graphe demande «&nbsp;sont-ce les bons morceaux ?&nbsp;». Il te faut les deux : chaque étape du graphe tourne avec sa propre boucle du niveau 4.</div>
+    <div class="callout win reveal"><b>Côté Claude :</b> dans Claude Code, ce sont les sous-agents, qui travaillent chacun dans leur propre conversation et ne renvoient qu'un résumé. Pour en faire tourner plusieurs : <a href="/ressources/devenir-redoutable-agents-ia#plusieurs">la partie 6 du guide «&nbsp;Devenir redoutable avec les agents IA&nbsp;»</a> et <a href="/blog/creer-agent-ia">créer plusieurs agents IA avec Claude</a>.</div>
+    <div class="callout warn reveal"><b>Ce qui casse :</b> deux choses, toutes les deux nouvelles. Une vérification échoue, et tout le lot repart : les trois bons résultats reviennent différents. Pas meilleurs, juste différents, et il faut tout revérifier. Et tout ce qui passe un contrôle avance au même rythme : une faute de frappe dans la procédure et un remboursement au client reçoivent exactement le même traitement.</div>
+    <h2 class="num reveal" id="n6"><span class="numtag">6</span>Le graphe : des barrières et des chemins de retour</h2>
+    <p class="reveal"><strong>Gèle ce qui a passé.</strong> Dès qu'un résultat passe son contrôle, il passe en lecture seule : rien en aval n'a le droit de le rouvrir. Quand quelque chose échoue, seule l'étape ratée repart, avec sa fiche d'échec, et les résultats gelés restent tels quels. Relancer du bon travail, c'est lui offrir une nouvelle chance de casser, pour rien.</p>
+    <p class="reveal"><strong>Place tes barrières selon le prix du retour arrière.</strong> L'assurance de l'IA, c'est un élève qui note sa propre copie. La bonne question : si c'est faux, combien ça coûte de revenir en arrière ?</p>
+    <figure class="schema reveal" aria-label="Trois colonnes. Annulable en un clic : la procédure, une note, un brouillon ; ça part tout seul si le contrôle est vert. Annulable avec du ménage : une fiche client, un barème, une écriture comptable ; il faut un contrôle vert, le journal et une relecture. Pas de retour arrière : un mail envoyé, un remboursement, une suppression, un paiement ; une personne signe.">
+      <figcaption class="schema-t">La barrière dépend du prix du retour arrière</figcaption>
+      <p class="schema-s">Pas selon l'assurance de l'IA.</p>
+      <div class="trois"><div class="t-col"><small>On annule la modification</small><b>Annulable en un clic</b><span>la procédure, une note interne, un brouillon</span><em>→ part tout seul si c'est vert</em></div><div class="t-col"><small>On répare ce qu'il a touché</small><b>Annulable avec du ménage</b><span>une fiche client, un barème partagé, une écriture comptable</span><em>→ vert + journal + relecture</em></div><div class="t-col dur"><small>C'est déjà arrivé</small><b>Pas de retour arrière</b><span>un mail envoyé au client, un remboursement, une suppression, un paiement</span><em>× une personne signe</em></div></div>
+      <p class="schema-pied">L'IA classe le changement. Une règle écrite à l'avance décide de ce que ce classement débloque.</p>
+    </figure>
+    <p class="reveal">La dernière colonne n'a aucun score : ni 95 %, ni 99 %. Il n'y a pas de chiffre à battre, donc rien à négocier. Dans les deux premières, lis les preuves dans l'ordre de l'échelle : le contrôle, puis le journal, puis la relecture, et l'assurance de l'IA en tout dernier.</p>
+    <p class="reveal">L'IA peut dire «&nbsp;ce changement touche un paiement&nbsp;». Que «&nbsp;paiement&nbsp;» veuille dire une validation ou deux, c'est écrit avant le lancement, dans les règles du système, et ce n'est jamais l'IA qui en décide.</p>
+    <div class="callout win reveal"><b>Ne mets ton attention que là où le retour arrière n'existe pas.</b> Tu es l'étape la plus chère du système, et la plus lente. Place-toi là où une erreur est irréversible, et nulle part ailleurs. Dans notre exemple : la procédure mise à jour part toute seule, le remboursement attend ta validation, et tu ne lis les vérifications des clients B et C que si elles se contredisent.</div>
+    <div class="callout warn reveal"><b>Ce qui casse :</b> ça marche. Et la semaine suivante, un nouveau double prélèvement arrive. L'agent refait la même mauvaise première tentative, grille les deux mêmes essais et retombe sur la même solution. Le système est rapide, mais il n'a aucune mémoire d'une fois sur l'autre : tu le paies pour apprendre deux fois la même leçon.</div>
+    <h2 class="num reveal" id="n7"><span class="numtag">7</span>Le système apprend, à chaque étage</h2>
+    <p class="reveal">La plupart des gens qui arrivent ici ajoutent une flèche de retour vers le début, et s'arrêtent là. Mais chaque échec appartient à un étage précis, et une leçon ne tient que si elle atterrit sur l'étage qui la possède :</p>
+    <table class="matrix lecons reveal">
+      <thead><tr><th>L'échec</th><th>La leçon devient</th><th>L'étage</th></tr></thead>
+      <tbody>
+        <tr><td>l'agent ne voyait pas les relevés bancaires</td><td>un accès en lecture seule aux relevés</td><td>Harnais</td></tr>
+        <tr><td>il a retenté une piste écartée la semaine dernière</td><td>une ligne dans la liste «&nbsp;jamais&nbsp;»</td><td>Harnais (mémoire)</td></tr>
+        <tr><td>«&nbsp;réglé&nbsp;» sans avoir retrouvé le doublon</td><td>un contrôle obligatoire de plus</td><td>Boucle</td></tr>
+        <tr><td>les vérifications des clients B et C se recoupaient</td><td>une nouvelle règle de découpage</td><td>Graphe</td></tr>
+      </tbody>
+    </table>
+    <p class="reveal">Mets une leçon au mauvais étage, et elle devient un conseil. «&nbsp;Attention à ne pas faire le travail en double&nbsp;» dans un prompt, c'est un espoir. Une règle de découpage dans l'étape qui découpe, c'est une structure.</p>
+    <p class="reveal">Et une leçon est une contrainte, pas un compte rendu. On ne donne pas les journaux de la semaine dernière à l'agent de cette semaine : on lui donne la seule règle que ces journaux ont apprise.</p>
+    <div class="callout win reveal"><b>Le test du niveau 7 :</b> la même famille d'erreur ne te coûte jamais deux fois.</div>
+    <div class="callout win reveal"><b>Côté Claude :</b> une leçon sur la façon de faire un travail va dans un skill, une page d'instructions par travail. Le mode d'emploi est dans <a href="/blog/skills-claude">mon article sur les skills Claude</a>, et la <a href="/ressources/devenir-redoutable-agents-ia#outils">revue du soir</a> du guide «&nbsp;Devenir redoutable&nbsp;» fait ce tri chaque nuit.</div>
+    <h2 class="reveal" id="diagnostic">À quel niveau es-tu ?</h2>
+    <p class="reveal">Lis depuis le haut, et arrête-toi au premier symptôme qui te parle.</p>
+    <table class="matrix diag reveal">
+      <thead><tr><th>Le symptôme</th><th>Le niveau qui manque</th></tr></thead>
+      <tbody>
+        <tr><td>Tu fais des copier-coller entre l'IA et tes logiciels</td><td>1 · Harnais : les mains</td></tr>
+        <tr><td>L'agent retente ce qu'il a déjà essayé</td><td>2 · Harnais : la mémoire</td></tr>
+        <tr><td>«&nbsp;C'est fait&nbsp;» ne veut rien dire tant que tu n'as pas vérifié</td><td>3 · Boucle : le contrôle</td></tr>
+        <tr><td>Les nouveaux essais brûlent du budget sur la même erreur</td><td>4 · Boucle : le retour</td></tr>
+        <tr><td>Chaque étape est juste, mais l'ensemble est lent</td><td>5 · Graphe : la forme</td></tr>
+        <tr><td>Un échec veut dire tout refaire, et tout passe par toi</td><td>6 · Graphe : les barrières</td></tr>
+        <tr><td>La même erreur revient chaque semaine</td><td>7 · Apprendre</td></tr>
+      </tbody>
+    </table>
+    <div class="callout reveal"><b>C'est ton prochain niveau.</b> Pas celui d'après.</div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Le diagnostic, fait avec ton agent</span><button class="copy" type="button">Copier</button></div>
+<pre>Je vais te décrire comment je travaille avec toi sur une tâche précise : [la tâche].
+Pose-moi des questions une par une pour savoir lequel de ces symptômes je vis, en partant du premier :
+1. Je fais des copier-coller entre toi et mes logiciels.
+2. Tu retentes ce que tu as déjà essayé.
+3. « C'est fait » ne veut rien dire tant que je n'ai pas vérifié.
+4. Tes nouveaux essais refont la même erreur.
+5. Chaque étape est juste, mais l'ensemble est lent.
+6. Un échec veut dire tout refaire, et tout passe par moi.
+7. La même erreur revient chaque semaine.
+Arrête-toi au premier symptôme que je confirme. Dis-moi le niveau qui me manque et la première chose concrète à mettre en place pour ce niveau seulement.</pre>
+    </div>
+    <h2 class="reveal" id="monter">Comment monter</h2>
+    <p class="reveal"><strong>Tu ne peux pas sauter de niveau.</strong> Dix agents sans contrôle ne te donnent pas dix fois plus de travail : ils te donnent dix fois plus de ménage. Et une boucle parfaite sans harnais n'a nulle part où lancer ses contrôles.</p>
+    <p class="reveal"><strong>Mais tu conçois depuis le milieu.</strong> Avant de construire quoi que ce soit, écris le contrôle du niveau 3 sur papier. Si tu sais dire ce que veut dire «&nbsp;vert&nbsp;», tu sais quels accès le harnais doit avoir pour le prouver, et où le graphe doit placer ses barrières. Si tu ne sais pas le dire, aucun étage ne te sauvera.</p>
+    <p class="reveal"><strong>Et tu n'as pas besoin d'aller tout en haut.</strong> La plupart des tâches sont réglées au niveau 4. Ne monte que quand la panne de ton niveau actuel coûte plus cher que la construction du suivant.</p>
+    <figure class="schema reveal" aria-label="Le harnais rend l&#x27;agent capable. La boucle le rend honnête. Le graphe le rend organisé. L&#x27;apprentissage le rend meilleur qu&#x27;hier.">
+      <figcaption class="schema-t">La version courte</figcaption>
+      <div class="bref"><div><b>Le harnais</b>le rend capable</div><div><b>La boucle</b>le rend honnête</div><div><b>Le graphe</b>le rend organisé</div><div><b>L'apprentissage</b>le rend meilleur qu'hier</div></div>
+      <p class="schema-pied">Saute un étage, et c'est toi qui deviens la pièce manquante.</p>
+    </figure>
+    <p class="reveal">Le but n'a jamais été un agent qui se passe de toi. C'est un système qui a besoin de toi une seule fois, au bon endroit : là où une erreur ne se rattrape pas.</p>
+    <p class="plus reveal">Pour aller plus loin : <a href="/ressources/devenir-redoutable-agents-ia">devenir redoutable avec les agents IA</a>, <a href="/ressources/agent-ia-24-7-claude">créer un agent IA qui tourne 24/7 avec Claude</a>, et l'article original de m4lka, <a href="https://x.com/m4lkxx/status/2114338456750997922" target="_blank" rel="noopener">sur X</a> (en anglais).</p>
+    <script>
+      (function(){
+        document.querySelectorAll('.prompt .copy').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var pre = btn.closest('.prompt').querySelector('pre');
+            var text = pre.innerText;
+            var done = function(){ var old = btn.textContent; btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1700); };
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); }); }
+            else { fallback(text, done); }
+          });
+        });
+        function fallback(text, done){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+      })();
+    </script>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/6-agents-ia-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Monter une équipe de 6 agents IA dans Claude</a></li>
+    <li><a href="/ressources/equipe-55-agents-claude-code" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Monter une équipe de 55 agents IA dans Claude Code</a></li>
+    <li><a href="/ressources/3-paliers-agents-ia" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Agent IA à 500 €, 4 000 € ou 12 000 € : les 3 paliers</a></li>
+    <li><a href="/ressources/guide-automatisation-2026" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Automatiser son entreprise avec Claude et l'orchestration IA</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>
