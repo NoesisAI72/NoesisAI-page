@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/opus-5-6-projet-a-niveau">
+<title>Opus 5.6 : le prompt pour remettre ton projet à niveau - NoesisAI</title>
+<meta name="description" content="Le prompt à copier pour qu&#x27;Opus 5.6 contrôle la qualité, la sécurité et la vitesse de ton projet, puis corrige ce que tu valides. Avec 12 conseils d&#x27;usage.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Opus 5.6 : le prompt pour remettre ton projet à niveau">
+<meta property="og:description" content="Le prompt à copier pour qu&#x27;Opus 5.6 contrôle la qualité, la sécurité et la vitesse de ton projet, puis corrige ce que tu valides. Avec 12 conseils d&#x27;usage.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#7c3aed;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/opus-5-6-projet-a-niveau">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/opus-5-6-projet-a-niveau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Opus 5.6 : le prompt pour remettre ton projet à niveau">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Opus 5.6 : le prompt pour remettre ton projet à niveau">
+<meta name="twitter:description" content="Le prompt à copier pour qu&#x27;Opus 5.6 contrôle la qualité, la sécurité et la vitesse de ton projet, puis corrige ce que tu valides. Avec 12 conseils d&#x27;usage.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/opus-5-6-projet-a-niveau.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://noesisai.fr/ressources/opus-5-6-projet-a-niveau#article", "headline": "Opus 5.6 : le prompt pour remettre ton projet à niveau", "description": "Le prompt à copier pour qu'Opus 5.6 contrôle la qualité, la sécurité et la vitesse de ton projet, puis corrige ce que tu valides. Avec 12 conseils d'usage.", "image": "https://noesisai.fr/ressources/og/opus-5-6-projet-a-niveau.jpg", "url": "https://noesisai.fr/ressources/opus-5-6-projet-a-niveau", "mainEntityOfPage": "https://noesisai.fr/ressources/opus-5-6-projet-a-niveau", "inLanguage": "fr-FR", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "Ugo Sartini", "url": "https://noesisai.fr/a-propos", "sameAs": ["https://www.linkedin.com/in/ugo-sartini-automatisation-ia/", "https://www.instagram.com/ugoia2025/"]}, "publisher": {"@type": "Organization", "name": "NoesisAI", "url": "https://noesisai.fr/", "logo": {"@type": "ImageObject", "url": "https://noesisai.fr/logos/noesis-mark.png", "width": 350, "height": 350}}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noesisai.fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://noesisai.fr/ressources"}, {"@type": "ListItem", "position": 3, "name": "Opus 5.6 : le prompt pour remettre ton projet à niveau", "item": "https://noesisai.fr/ressources/opus-5-6-projet-a-niveau"}]}]}</script>
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Opus 5.6 : le prompt pour remettre ton projet à niveau</h1>
+    <p class="sub">Un site, une appli ou un outil interne fait avec Claude ? Un seul prompt pour le contrôler et le corriger sans casser ce qui marche. Avec les 12 conseils pour bien utiliser le nouveau modèle.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource (scoping local) --- */
+      main.resource .wrap p a,main.resource .callout a,main.resource td a,main.resource .liste a,main.resource .faq a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2,.resource h3{scroll-margin-top:24px}
+      .resource h2.num{display:flex;align-items:center}
+      .resource code{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.9em;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink);overflow-wrap:anywhere}
+      .numtag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--ink);margin-right:12px}
+      .som{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+      .som>a{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.3;text-decoration:none;transition:border-color .15s}
+      .som>a:hover{border-color:var(--ink-3)}
+      .som b{flex:0 0 30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:14px}
+      .som small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:2px}
+      .liste{margin:6px 0 20px;padding-left:22px}
+      .resource .liste li{margin:0 0 10px;font-size:16px;line-height:1.65;color:var(--ink-2)}
+      .resource .liste li strong{color:var(--ink)}
+      table.bref td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+      /* déroulé en 9 étapes */
+      .schema{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:24px 0}
+      .schema-t{font-family:'Poppins',sans-serif;font-weight:600;font-size:15.5px;color:var(--ink);margin:0 0 14px}
+      .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      .phase{border:1px solid rgba(11,11,15,.2);border-radius:11px;padding:11px 12px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+      .phase small{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:var(--ink-3);margin-bottom:5px}
+      .phase b{display:block;font-family:'Poppins',sans-serif;font-size:14.5px;color:var(--ink);margin-bottom:2px}
+      .phase.toi{background:rgba(124,58,237,.07);border-color:rgba(124,58,237,.42)}
+      .phase.toi em{font-style:normal;color:var(--accent-a)}
+      .resource .schema .schema-pied{margin:14px 0 0;font-size:13.5px;color:var(--ink-3)}
+      .prompt{background:#fff;border:1px solid var(--line);border-radius:13px;margin:12px 0 22px;overflow:hidden}
+      .prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border-bottom:1px solid var(--line-soft)}
+      .prompt-tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .prompt-tag::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--accent-a)}
+      .prompt .copy{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+      .prompt .copy:hover{color:var(--ink);border-color:var(--ink-3)}
+      .prompt .copy.done{color:var(--green);border-color:rgba(4,120,87,.45);background:rgba(4,120,87,.06)}
+      .prompt pre{margin:0;padding:16px 16px 18px;font-family:ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace;font-size:13.5px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}
+      .prompt.long pre{max-height:520px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+      .prompt.long.ouvert pre{max-height:none;-webkit-mask-image:none;mask-image:none}
+      .deplier{display:block;width:100%;padding:12px;border:0;border-top:1px solid var(--line-soft);background:var(--card);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+      .prompt.mini{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:10px 12px;background:var(--card)}
+      .prompt.mini pre{flex:1;padding:0;font-size:13px}
+      .conseils{display:grid;gap:12px;margin:18px 0 26px}
+      .conseil{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
+      .resource .conseil h3{display:flex;gap:11px;align-items:baseline;margin:0 0 6px;font-size:17px;line-height:1.35}
+      .conseil h3 b{color:var(--accent-a);font-size:15px;min-width:18px}
+      .resource .conseil p{margin:0;font-size:15.5px;line-height:1.6}
+      .compare{margin:18px 0 26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+      .compare img{display:block;width:100%;height:auto}
+      .cmp-t{display:grid;grid-template-columns:1fr 1fr;font-family:'Poppins',sans-serif;font-weight:600;font-size:13.5px;color:var(--ink)}
+      .cmp-t span{padding:9px 14px}
+      .compare figcaption{padding:11px 14px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+      .faq{margin:14px 0 26px}
+      .faq details{border-bottom:1px solid var(--line)}
+      .faq summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:16px;color:var(--ink)}
+      .resource .faq p{margin:0 0 16px;font-size:15.5px;line-height:1.65}
+      .resource .petit{font-size:14.5px;line-height:1.65}
+      @media(max-width:700px){.phases{grid-template-columns:1fr}}
+      @media(max-width:600px){
+        .som{grid-template-columns:1fr;gap:8px}
+        table.bref td:first-child{white-space:normal}
+        .prompt.mini{flex-direction:column;align-items:stretch}
+      }
+    </style>
+    <p class="lead reveal">Tu as fait un site, une appli ou un petit outil avec Claude, et il marche. Mais tu ne sais pas vraiment s'il est solide, s'il protège bien tes données, ni pourquoi il rame parfois.</p>
+    <p class="reveal">Opus 5.6 est sorti le 21 décembre 2026, et il vérifie davantage son travail que la version d'avant. C'est le bon moment pour lui confier une vraie révision. Le prompt de cette page lui fait lire ton projet, te poser des questions à choix, envoyer plusieurs agents l'examiner, puis corriger <strong>uniquement ce que tu as validé</strong>.</p>
+    <nav class="som reveal" aria-label="Sommaire">
+      <a href="#prompt"><b>1</b><span>Le prompt à copier<small>Et comment le lancer</small></span></a>
+      <a href="#court"><b>2</b><span>La version courte<small>Si tu n'as que le chat</small></span></a>
+      <a href="#comparaison"><b>3</b><span>Opus 5.5 contre 5.6<small>Trois exemples en images</small></span></a>
+      <a href="#conseils"><b>4</b><span>Les 12 conseils<small>Avec les phrases à copier</small></span></a>
+      <a href="#questions"><b>?</b><span>Questions rapides<small>Prix, quota, risques</small></span></a>
+      <a href="#sources"><b>+</b><span>Les sources<small>Tout est vérifiable</small></span></a>
+    </nav>
+    <h2 class="reveal" id="bref">En bref</h2>
+    <table class="matrix bref reveal">
+      <thead><tr><th></th><th>Ce qu'il faut savoir</th></tr></thead>
+      <tbody>
+        <tr><td>Le résultat</td><td>Des règles de qualité écrites pour ton projet, des corrections vérifiées une par une, un bilan avant / après</td></tr>
+        <tr><td>Le matériel</td><td>Claude Code (l'onglet <strong>Code</strong> de l'appli Claude, ou le terminal) et le dossier de ton projet</td></tr>
+        <tr><td>L'équipe</td><td>Jusqu'à trois agents pour contrôler, puis un agent neuf pour relire</td></tr>
+        <tr><td>La sécurité</td><td>Claude travaille à part, sur une copie ou une branche (une version parallèle du projet), et demande ton accord avant de modifier, supprimer ou publier</td></tr>
+        <tr><td>Le quota</td><td>Ce prompt consomme beaucoup. Avec l'offre Pro, commence par un seul contrôle</td></tr>
+        <tr><td>Le prix</td><td>Il faut une offre Claude payante ou un compte API. En gratuit, tu peux utiliser la version courte</td></tr>
+      </tbody>
+    </table>
+    <h2 class="num reveal" id="prompt"><span class="numtag">1</span>Lance le prompt dans ton projet</h2>
+    <figure class="schema reveal">
+      <figcaption class="schema-t">Ce qui se passe quand tu l'envoies</figcaption>
+      <div class="phases"><div class="phase"><small><span>Phase 1</span></small><b>Découvrir</b>Il lit tout et résume</div><div class="phase toi"><small><span>Phase 2</span><em>À toi</em></small><b>T'interroger</b>Tu cliques tes réponses</div><div class="phase"><small><span>Phase 3</span></small><b>Mesurer</b>L'état de départ</div><div class="phase toi"><small><span>Phase 4</span><em>À toi</em></small><b>Fixer les règles</b>Tu les valides</div><div class="phase"><small><span>Phase 5</span></small><b>Contrôler</b>Jusqu'à 3 agents en parallèle</div><div class="phase toi"><small><span>Phase 6</span><em>À toi</em></small><b>Le plan</b>Tu choisis quoi corriger</div><div class="phase"><small><span>Phase 7</span></small><b>Corriger</b>Un point à la fois, testé</div><div class="phase"><small><span>Phase 8</span></small><b>Faire relire</b>Par un agent neuf</div><div class="phase toi"><small><span>Phase 9</span><em>À toi</em></small><b>Le bilan</b>Tu gardes ou tu annules</div></div>
+      <p class="schema-pied">Neuf phases, et quatre moments où rien n'avance sans toi.</p>
+    </figure>
+    <ol class="liste reveal">
+      <li><strong>Ouvre ton projet dans Claude Code.</strong> Dans l'appli Claude : onglet <strong>Code</strong>, puis choisis le dossier. Dans le terminal : va dans le dossier et tape <code>claude</code>. Pas encore installé ? <a href="https://www.loom.com/share/96785cd2f3a2480e8f271c98b1fc6150" target="_blank" rel="noopener">Je te montre en vidéo</a>.</li>
+      <li><strong>Choisis Opus 5.6</strong> dans le menu des modèles, ou tape <code>/model</code>. Il n'apparaît pas ? Mets Claude Code à jour avec <code>claude update</code> (version 2.1.354 au minimum). En offre Enterprise, ton administrateur doit d'abord l'autoriser.</li>
+      <li><strong>Garde l'effort sur moyen</strong> (<code>medium</code>). C'est le réglage par défaut.</li>
+      <li><strong>Colle le prompt et envoie.</strong> Avec l'offre Pro, ajoute d'abord la ligne donnée juste en dessous.</li>
+      <li><strong>Réponds aux questions.</strong> Dans le doute, prends la réponse conseillée. Tu peux aussi écrire la tienne.</li>
+      <li><strong>Lis le plan avant de dire oui.</strong> Jusque-là, Claude a pour consigne de ne rien corriger.</li>
+    </ol>
+    <div class="prompt long reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Le prompt complet, à coller dans Claude Code</span><button class="copy" type="button">Copier</button></div>
+<pre>Je veux remettre ce projet à niveau : plus fiable, plus sûr, plus rapide, sans perdre ce qui fonctionne déjà.
+
+CE QUE J'ATTENDS À LA FIN
+- Des règles de qualité écrites pour ce projet, vérifiables, que j'aurai approuvées.
+- Des corrections dont chacune est prouvée par un test ou par une mesure avant / après.
+- Rien de changé dans ce que j'ai déclaré intouchable.
+- La liste honnête de ce qui reste fragile et de ce que tu n'as pas pu contrôler.
+
+L'ordre des phases et les moments où tu attends ma réponse sont fixes. Le reste, tu l'organises comme tu veux. Si tu ne peux pas ouvrir les fichiers du projet, dis-le et ne va pas plus loin.
+
+RÈGLES VALABLES DU DÉBUT À LA FIN
+1. Écris-moi en français courant. Je dirige une activité, je ne suis pas forcément technicien : tout terme technique est expliqué à sa première apparition.
+2. Avant mon feu vert sur le plan (phase 6), tu lis et tu mesures. Tu n'écris que ton journal, et tu prépares la branche ou la copie de la phase 3.
+3. Il te faut mon accord explicite pour : effacer des fichiers ou des données, envoyer du code en ligne, publier, modifier une base de données, installer un composant ou en changer de version majeure, utiliser un service facturé, changer ce que voient mes utilisateurs.
+4. Avant d'exécuter un test ou un script, vérifie sur quoi il agit. S'il touche de vraies données, de vrais clients ou un service facturé, ne l'exécute pas et explique-moi pourquoi.
+5. Un mot de passe ou une clé d'accès traîne dans le code ? Indique l'endroit, jamais la valeur, et dis-moi comment le remplacer.
+6. Tiens un journal dans remise-a-niveau/journal.md : où tu en es, ce qui est décidé, ce qui reste. Il doit suffire pour reprendre après une coupure. Il peut parler de failles, donc exclus ce dossier de git (via .git/info/exclude) et de toute mise en ligne.
+
+COMMENT ME POSER DES QUESTIONS
+Passe par ton outil de questions à choix (AskUserQuestion) : jusqu'à 4 questions à la fois, 2 à 4 réponses par question, en plusieurs séries. Place ta réponse conseillée en tête et justifie-la en une phrase. Permets plusieurs réponses si elles sont compatibles. Sans cet outil, numérote tes questions dans un message.
+Ne me demande que ce qui change ton travail et que le projet ne dit pas. Tes agents ne peuvent pas me parler : ils te remontent leurs questions, tu me les transmets.
+
+PHASE 1 : DÉCOUVRIR
+Lis le projet. Trouve son usage, sa façon de démarrer, ce dont il dépend, ses tests, son hébergement et les consignes écrites pour Claude. Vérifie si git est utilisé et s'il y a du travail non enregistré. Fais-m'en un résumé de dix lignes maximum, zones d'ombre comprises. Pas de code dans ce dossier ? Arrête-toi ici.
+
+PHASE 2 : M'INTERROGER
+Prévois trois ou quatre séries de questions, plus si un point important reste flou :
+- l'usage : qui s'en sert, est-ce déjà en service, quelle est ma priorité pour les mois à venir ;
+- l'intouchable : écrans, parcours, textes, réglages à garder tels quels ;
+- la fiabilité : les pannes fréquentes, ce qui m'agace, l'ambition (essai, outil interne, produit vendu) ;
+- la sécurité : les données présentes, les droits de chacun, les paiements, les incidents passés ;
+- la vitesse : ce qui traîne, sur quel appareil, avec combien de personnes ;
+- l'étendue : un seul contrôle ou les trois, sachant que chaque agent consomme mon quota ;
+- l'organisation : ce que tu peux faire sans me consulter, et où tu travailles. Avec git, conseille-moi une nouvelle branche. Sans git, conseille-moi une copie du dossier, avec git activé dans la copie et les fichiers de mots de passe exclus. S'il y a du travail non enregistré, demande-moi d'abord quoi en faire.
+Termine par une reformulation, que je confirme.
+
+PHASE 3 : PRENDRE LES MESURES DE DÉPART
+Crée la branche ou la copie. Relève ensuite l'état des lieux : tous les tests une fois, la construction du projet, les contrôles déjà en place, et une ou deux mesures de vitesse sur ce que je trouve lent (trois essais chacune, garde la valeur médiane). Consigne les commandes utilisées pour pouvoir les rejouer. Ce qui est déjà en panne est noté comme déjà en panne.
+Aucun test ? Le plan devra commencer par quelques tests simples sur les parcours intouchables.
+
+PHASE 4 : FIXER LES RÈGLES DU PROJET
+Présente un petit tableau : la règle, son intérêt ici, la façon de la vérifier, le niveau actuel, le niveau visé. Cinq règles maximum par thème, à la mesure du projet. Pour t'inspirer :
+- fiabilité : parcours clés testés, erreurs traitées, doublons et code inutilisé, accessibilité des écrans ;
+- sécurité : aucun secret dans le code, droits contrôlés côté serveur, saisies vérifiées, composants sans faille connue, données personnelles réduites au nécessaire ;
+- vitesse : délai d'affichage ou de réponse, poids des pages, demandes répétées, temps de construction.
+Le niveau visé est toujours au moins égal au niveau actuel. Je valide thème par thème, par questions à choix. Une fois le plan validé, tu écriras les règles retenues dans STANDARDS.md, signalé par une ligne dans CLAUDE.md.
+
+PHASE 5 : CONTRÔLER À PLUSIEURS
+Lance un agent par thème retenu, en même temps, sans droit de modification. Chacun reçoit le but, les règles validées, la liste de l'intouchable et les mesures de départ. Celui qui s'occupe de la sécurité examine le code et les réglages, sans jamais simuler d'attaque, ni sur mon site ni ailleurs.
+Chaque agent rapporte au maximum dix problèmes, du plus grave au moins grave : l'emplacement exact, la preuve, l'effet concret pour moi ou mes utilisateurs, le remède et son risque. Il distingue le constaté du supposé. « Rien de grave » est une réponse acceptée.
+De ton côté, pendant ce temps :
+- relis les consignes écrites pour Claude (CLAUDE.md et règles du projet) : consignes périmées ou contradictoires, fichiers et commandes disparus, règles de style qui rendent tes réponses pénibles à lire, majuscules et interdictions sans raison. Conserve ce qui protège le projet ou vient d'un incident réel. Pour mes consignes générales (~/.claude), propose, ne modifie pas ;
+- si le projet utilise l'API Claude, compare le modèle et les réglages à la documentation du jour : https://platform.claude.com/docs/en/models/opus-5-6/migration-guide. Un changement de modèle joue sur le prix et sur les réponses : c'est une décision séparée, que je prends.
+Va ensuite vérifier toi-même dans le code chaque problème important. Ce que dit un agent est un indice, pas une preuve.
+
+PHASE 6 : ME PRÉSENTER LE PLAN
+Un tableau trié par utilité : le problème en mots simples, le remède, le bénéfice, le risque, la vérification. Trois groupes : urgent, utile, peut attendre. Ajoute une estimation grossière de la durée.
+Je choisis par questions à choix ce qu'on fait, ce qu'on repousse et ce qu'on oublie. Tu ne corriges rien avant ma réponse.
+
+PHASE 7 : CORRIGER, UN POINT À LA FOIS
+Suis l'ordre du plan. Une correction égale un enregistrement local (commit). Après chacune, passe une fois les tests qui la concernent et, si elle vise la vitesse, reprends la mesure.
+Tu la gardes à trois conditions : les tests passent, le but est atteint, aucune mesure ne se dégrade au-delà de la variation normale. Sinon tu annules celle-là seulement, tu écris pourquoi, et tu continues. Interdit de désactiver ou d'assouplir un test pour faire passer une correction. Une autre idée en chemin ? Garde-la pour le bilan.
+Tiens-moi au courant en une ou deux phrases à chaque nouvelle correction et avant toute opération longue.
+
+PHASE 8 : FAIRE RELIRE
+Donne le résultat à un agent qui n'a rien fait jusque-là. Il reçoit le but, les règles, l'intouchable, la liste des changements et les commandes de vérification, mais pas ton opinion. Sa mission : relire en spécialiste sévère, trouver ce qui a pu casser, prouver chaque remarque.
+Contrôle ses remarques, corrige celles qui tiennent. Si besoin, recommence une seule fois avec un autre agent. Ce qui n'est pas réglé après deux relectures va dans le bilan.
+
+PHASE 9 : ME RENDRE LE BILAN
+Rejoue tous les tests et les mesures de départ, avec les mêmes commandes. Puis une page :
+- le tableau avant / après, règle par règle ;
+- ce qui a changé et ce qui a été annulé, en mots simples ;
+- ce qui reste fragile, ce que tu n'as pas pu vérifier, ce que je dois regarder moi-même ;
+- où se trouve le travail, comment l'adopter, comment revenir à la version d'avant.
+Demande-moi enfin, par question à choix : garder, ajuster ou annuler. Rien n'est fusionné ni mis en ligne sans ma réponse.</pre>
+      <button class="deplier" type="button" aria-expanded="false">Voir tout le prompt</button>
+    </div>
+    <h3 class="reveal">Tu es sur l'offre Pro ? Un seul contrôle pour commencer</h3>
+    <p class="reveal">Ajoute cette ligne à la fin du prompt, avant d'envoyer :</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">À ajouter pour économiser ton quota</span><button class="copy" type="button">Copier</button></div>
+<pre>Aujourd'hui, limite-toi à la sécurité : un seul agent de contrôle, cinq problèmes maximum, une seule relecture. On verra la fiabilité et la vitesse une autre fois.</pre>
+    </div>
+    <p class="reveal">Tu peux remplacer la sécurité par la fiabilité ou la vitesse. Si ton projet est en ligne avec des données de clients, garde la sécurité en premier. Pour suivre ta consommation : <code>/usage</code> dans Claude Code, ou <a href="https://claude.ai/settings/usage" target="_blank" rel="noopener">la page Utilisation</a> de ton compte.</p>
+    <h3 class="reveal">À la fin : garder ou annuler</h3>
+    <p class="reveal">Ouvre ton projet et refais toi-même les gestes importants : te connecter, créer un devis, envoyer un formulaire. Ensuite seulement, réponds à Claude.</p>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Pour garder (tu travaillais sur une branche)</span><button class="copy" type="button">Copier</button></div>
+<pre>Fusionne ce travail dans ma version principale. Ne mets rien en ligne.</pre>
+    </div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Pour garder (tu travaillais sur une copie)</span><button class="copy" type="button">Copier</button></div>
+<pre>Guide-moi pour remplacer l'original par la copie, en conservant une sauvegarde de l'original.</pre>
+    </div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">Pour annuler</span><button class="copy" type="button">Copier</button></div>
+<pre>Remets-moi sur ma version d'avant et conserve ce travail de côté, sans l'effacer.</pre>
+    </div>
+    <div class="callout warn reveal"><b>Ne compte pas sur <code>/rewind</code> pour tout annuler.</b> Cette commande ne récupère pas toujours les fichiers modifiés par les agents ou par le terminal. C'est pour ça que le prompt travaille sur une branche ou une copie.</div>
+    <div class="callout win reveal" data-fin="2027-01-04T01:00:00+01:00"><b>Le bon moment, c'est maintenant :</b> jusqu'au 4 janvier à 1 h (heure de Paris), ton utilisation compte moitié moins dans tes limites avec les offres Pro, Max, Ultra, Team et Enterprise par siège, si ton compte existait avant le 21 décembre à 19 h. C'est automatique.<span data-fin="2026-12-25T08:59:00+01:00"> Et si ton abonnement avait déjà commencé à cette date, tu as en plus une remise à zéro gratuite de tes limites, à déclencher toi-même dans <strong>Paramètres &gt; Utilisation</strong> avant le 25 décembre à 8 h 59. Garde-la pour le moment où tu approches de ta limite.</span> <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion" target="_blank" rel="noopener">Conditions officielles</a>.</div>
+    <script>document.querySelectorAll('[data-fin]').forEach(function(e){if(Date.now()>Date.parse(e.getAttribute('data-fin')))e.remove();});</script>
+    <h2 class="num reveal" id="court"><span class="numtag">2</span>Tu n'as que le chat ? La version courte</h2>
+    <p class="reveal">Dans le chat, Claude lit tes fichiers et te rend un plan, mais il ne travaille pas dans ton dossier. C'est un bon premier avis, à confier ensuite à Claude Code ou à ton développeur.</p>
+    <p class="reveal">Clique sur <strong>+</strong>, joins tes fichiers principaux ou ton dépôt GitHub, puis colle le prompt.</p>
+    <div class="callout warn reveal"><b>N'envoie jamais tes mots de passe.</b> Laisse de côté le fichier <code>.env</code> et tout ce qui contient des clés d'accès.</div>
+    <div class="prompt reveal">
+      <div class="prompt-bar"><span class="prompt-tag">La version courte, pour le chat</span><button class="copy" type="button">Copier</button></div>
+<pre>Voici les fichiers de mon projet. Prépare-moi un plan pour le rendre plus fiable, plus sûr et plus rapide, sans abîmer ce qui fonctionne.
+
+1. Lis tout, puis résume en cinq lignes ce que tu as compris et ce qu'il te manque.
+2. Interroge-moi par petites séries de questions à choix, uniquement sur ce que les fichiers ne montrent pas : qui l'utilise, ce qui ne doit pas bouger, quelles données il contient, ce qui est lent, le niveau que je vise.
+3. Propose quelques règles de qualité simples, que l'on peut vérifier.
+4. Donne-moi un plan de dix corrections maximum, triées par utilité. Pour chacune : le fichier, l'extrait qui le prouve, le risque, la façon de vérifier.
+
+Distingue ce que tu as lu de ce que tu déduis. Tu n'as rien pu exécuter : liste clairement ce qui devra être testé.
+Pour finir, rédige le prompt que je donnerai à Claude Code pour appliquer les corrections que j'aurai retenues.</pre>
+    </div>
+    <h2 class="num reveal" id="comparaison"><span class="numtag">3</span>Opus 5.5 contre Opus 5.6, sur la même tâche</h2>
+    <p class="reveal">Trois comparaisons publiées par Anthropic. Ce sont leurs démonstrations, choisies par eux : elles montrent une tendance, pas une garantie sur ton projet.</p>
+    <figure class="compare reveal">
+      <img loading="lazy" decoding="async" src="/ressources/img/opus-5-6-triceratops.webp" width="1280" height="720" alt="Deux tricératops en 3D côte à côte : celui d&#x27;Opus 5.5 à gauche, celui d&#x27;Opus 5.6 à droite, plus détaillé">
+      <figcaption>Un tricératops en 3D : mêmes consignes, environ 32 heures de travail et une quarantaine de retours pour chacun. Image : Anthropic.</figcaption>
+    </figure>
+    <figure class="compare reveal">
+      <div class="cmp-t"><span>Opus 5.5</span><span>Opus 5.6</span></div>
+      <img loading="lazy" decoding="async" src="/ressources/img/opus-5-6-golden-gate.webp" width="1280" height="635" alt="Le pont du Golden Gate modélisé en 3D : version simple d&#x27;Opus 5.5 à gauche, version avec la ville éclairée d&#x27;Opus 5.6 à droite">
+      <figcaption>Le Golden Gate dans un logiciel 3D, à la souris et au clavier, sans écrire de code. Image : Anthropic.</figcaption>
+    </figure>
+    <figure class="compare reveal">
+      <div class="cmp-t"><span>Opus 5.5</span><span>Opus 5.6</span></div>
+      <img loading="lazy" decoding="async" src="/ressources/img/opus-5-6-puzzle.webp" width="1200" height="338" alt="Un puzzle de la Terre en cours : quelques pièces posées par Opus 5.5 à gauche, une grande partie par Opus 5.6 à droite">
+      <figcaption>Un puzzle de la Terre en 300 pièces, en cours de route. À l'arrivée : 300 pièces posées par Opus 5.6, 28 par Opus 5.5. Image : Anthropic.</figcaption>
+    </figure>
+    <h2 class="num reveal" id="conseils"><span class="numtag">4</span>Les 12 conseils pour bien l'utiliser</h2>
+    <p class="reveal">Les 11 premiers viennent de <a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener">l'article d'Addy Osmani</a>, d'Anthropic, et le dernier de la documentation officielle. Je les résume avec mes mots, avec des phrases à copier adaptées à une petite entreprise.</p>
+    <div class="conseils">
+      <article class="conseil reveal">
+        <h3><b>1</b>Donne-lui tout le travail, et un moyen de se noter</h3>
+        <p>Il réussit mieux une grosse tâche quand il peut vérifier seul : un test, un temps à battre, une liste de points. Exemple d'Anthropic : un outil met environ 4 secondes à convertir un texte de 1 000 liens. Avec la correction d'Opus 5.6, 0,03 seconde. Avec celle d'Opus 5.5, 3,96.</p>
+        <div class="prompt mini"><pre>C'est réussi si la page des devis s'ouvre en moins de 2 secondes et si tous les tests passent.</pre><button class="copy" type="button">Copier</button></div>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>2</b>Fixe le but, pas le chemin</h3>
+        <p>En dictant chaque étape, tu obtiens ta méthode, pas forcément la meilleure. Chargé de créer un programme d'échecs, il a entraîné de lui-même un petit réseau de neurones que personne ne lui avait demandé.</p>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>3</b>Montre plutôt que d'expliquer</h3>
+        <p>Une capture, une photo ou un croquis valent mieux qu'un long texte. Avec plusieurs documents, demande aussi ce qui se contredit : tu sauras s'il les a vraiment lus.</p>
+        <div class="prompt mini"><pre>Voici le devis signé et le plan. Dis-moi tout ce qui ne correspond pas entre les deux.</pre><button class="copy" type="button">Copier</button></div>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>4</b>Prévois un deuxième message, précis</h3>
+        <p>Le premier résultat est une base. «&nbsp;Fais mieux&nbsp;» ne l'aide pas : dis quoi, où, et jusqu'où.</p>
+        <div class="prompt mini"><pre>Sur mobile, grossis les prix et espace les cartes. Ne touche pas aux textes.</pre><button class="copy" type="button">Copier</button></div>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>5</b>Fais relire par un agent neuf</h3>
+        <p>Celui qui a fait le travail voit mal ses propres défauts. Limite le nombre de relectures, sinon ça s'éternise.</p>
+        <div class="prompt mini"><pre>Fais relire cette page par un agent qui n'y a pas travaillé, dans la peau d'un client exigeant. Deux relectures maximum.</pre><button class="copy" type="button">Copier</button></div>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>6</b>Dis-lui jusqu'où vérifier</h3>
+        <p>Il contrôle plus que l'ancien modèle, donc certaines tâches durent plus longtemps. Parfait pour déplacer une base de données, excessif pour une faute de frappe. À mettre dans ton fichier CLAUDE.md :</p>
+        <div class="prompt mini"><pre>Vérifie une fois ce que tu viens de modifier, et l'ensemble une fois à la fin. Pour un changement risqué, contrôle autant qu'il le faut.</pre><button class="copy" type="button">Copier</button></div>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>7</b>Tu changes d'avis ? Dis ce qui ne bouge pas</h3>
+        <p>Il s'adapte bien en cours de route. Précise que tout le reste est à garder, et demande le résultat dans un nouveau dossier pour comparer.</p>
+        <div class="prompt mini"><pre>Change seulement ce que j'ai entouré sur la capture. Tout le reste est à garder tel quel. Mets le résultat dans un nouveau dossier.</pre><button class="copy" type="button">Copier</button></div>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>8</b>Fais le ménage dans ton CLAUDE.md</h3>
+        <p>C'est le fichier de consignes que Claude relit à chaque session. Une vieille règle du type «&nbsp;sacrifie la grammaire&nbsp;» peut rendre ses réponses pénibles à lire. La commande <code>/doctor prompt-audit</code> repère ces consignes et ne modifie rien sans ton accord (version 2.1.283 au minimum).</p>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>9</b>Commence en effort moyen</h3>
+        <p>Les niveaux ne correspondent pas à ceux d'Opus 5.5 : refais tes essais. Tente «&nbsp;bas&nbsp;» quand tu peux vérifier d'un coup d'œil. Dans Claude Code, c'est <code>/effort</code>.</p>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>10</b>Laisse-le travailler</h3>
+        <p>Sur une longue tâche, il peut préparer longtemps avant d'agir : près de six minutes sur un puzzle, qu'il a ensuite terminé. Donne-lui une durée et demande des nouvelles.</p>
+        <div class="prompt mini"><pre>Vise environ 60 minutes. Dis-moi ton plan en deux phrases, puis préviens-moi à chaque grande étape.</pre><button class="copy" type="button">Copier</button></div>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>11</b>Prends le bon modèle</h3>
+        <p>Opus 5.6 pour les images, la 3D, l'usage de la souris, les problèmes avec un score à battre et le développement courant. Pour diriger une grande équipe d'agents ou travailler des jours sans surveillance, Anthropic conseille plutôt Fable 5.2.</p>
+      </article>
+      <article class="conseil reveal">
+        <h3><b>12</b>Parle-lui normalement</h3>
+        <p>Inutile de crier «&nbsp;CRITIQUE&nbsp;» ou «&nbsp;TU DOIS&nbsp;» : les modèles récents peuvent en faire trop. Une consigne calme, avec sa raison, suffit. C'est dans le <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">guide officiel</a>.</p>
+      </article>
+    </div>
+    <h2 class="reveal" id="questions">Questions rapides</h2>
+    <div class="faq reveal">
+      <details><summary>C'est gratuit ?</summary><p>Cette page et les prompts, oui. Opus 5.6 et Claude Code demandent une offre Claude payante ou un compte API. La version courte fonctionne avec l'offre gratuite, sur Sonnet 5.6 et dans la limite de ton quota.</p></details>
+      <details><summary>Combien de quota ça consomme ?</summary><p>Beaucoup, et ça dépend de la taille du projet : aucun chiffre sérieux à te donner. Si tu atteins ta limite, reviens plus tard dans la même session et écris «&nbsp;reprends à partir de remise-a-niveau/journal.md&nbsp;».</p></details>
+      <details><summary>Claude peut-il casser mon projet ?</summary><p>Le prompt le fait travailler à part et demander ton accord. Mais une consigne n'est pas un verrou : garde une sauvegarde, lis les demandes d'autorisation et teste avant de mettre en ligne.</p></details>
+      <details><summary>Mon projet est-il sûr après le contrôle ?</summary><p>Mieux contrôlé, pas garanti. Avec des paiements ou des données sensibles, fais aussi passer un professionnel.</p></details>
+      <details><summary>Existe-t-il un label «&nbsp;Opus 5.6&nbsp;» ?</summary><p>Non. Le prompt fixe des règles pour ton projet, avec toi, et suit la façon de travailler conseillée par Anthropic.</p></details>
+      <details><summary>Claude a changé de modèle en route, c'est normal ?</summary><p>Oui, ça arrive. Quand ses protections repèrent un sujet sensible, comme la cybersécurité, Claude Code peut passer sur un autre modèle, Opus 4.8 par exemple, et te le signale. Tape <code>/model</code> pour revenir sur Opus 5.6.</p></details>
+      <details><summary>Et si mon projet n'a pas été fait avec Claude ?</summary><p>Ça marche aussi, tant que Claude Code peut ouvrir le dossier du code.</p></details>
+    </div>
+    <h2 class="reveal" id="sources">Les sources</h2>
+    <p class="petit reveal">Vérifiées le 23 décembre 2026, en anglais pour la plupart :</p>
+    <ul class="liste reveal">
+      <li><a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/" target="_blank" rel="noopener">l'article d'Addy Osmani sur Opus 5.6</a> et <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">l'annonce d'Anthropic</a> ;</li>
+      <li>la documentation de Claude Code : <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener">modèles et effort</a>, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">agents</a>, <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">fichier CLAUDE.md</a>, <a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener">retour en arrière</a> ;</li>
+      <li>si ton appli utilise l'API Claude : <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" target="_blank" rel="noopener">le guide de migration vers Opus 5.6</a>.</li>
+    </ul>
+    <p class="petit reveal">Pour aller plus loin : <a href="/ressources/claude-code-bonnes-pratiques">les bonnes pratiques de Claude Code</a>, <a href="/ressources/10-non-negociables-claude">les 10 non négociables avec Claude</a> et <a href="/ressources/outils-securite-vibe-coding">les outils pour sécuriser une appli faite avec l'IA</a>.</p>
+    <script>
+      (function(){
+        document.querySelectorAll('.prompt .copy').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var text = btn.closest('.prompt').querySelector('pre').textContent;
+            var done = function(){ btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = 'Copier'; btn.classList.remove('done'); }, 1700); };
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); }); }
+            else { fallback(text, done); }
+          });
+        });
+        document.querySelectorAll('.deplier').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var o = btn.closest('.prompt').classList.toggle('ouvert');
+            btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Replier le prompt' : 'Voir tout le prompt';
+          });
+        });
+        function fallback(text, done){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+      })();
+    </script>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/10-non-negociables-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Mes 10 non négociables avec Claude</a></li>
+    <li><a href="/ressources/memo-claude-code" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Le mémo Claude Code</a></li>
+    <li><a href="/ressources/prompts-claude-code" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">La bibliothèque de prompts Claude Code, décodée</a></li>
+    <li><a href="/ressources/unlazy-claude-code" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Unlazy : la skill gratuite qui empêche Claude Code de dire « c'est fini » trop tôt</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>
