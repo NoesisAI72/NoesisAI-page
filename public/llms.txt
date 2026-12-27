@@ -32,6 +32,7 @@ Fiche complète (mise à jour : décembre 2026) : https://noesisai.fr/a-propos#e
 
 ## Blog
 
+- [ChatGPT Plus, Pro ou Business : quel abonnement choisir ?](https://noesisai.fr/blog/abonnement-chatgpt-entreprise): ChatGPT Plus coûte 20 $ par mois, Pro dès 100 $, Business 20 $ par personne en annuel. Prix vérifiés en décembre 2026 et budget d'une PME de 1 à 20 personnes.
 - [Agent IA : définition, exemples et usages en entreprise](https://noesisai.fr/blog/agent-ia): Un agent IA reçoit un objectif, choisit ses étapes et agit dans vos outils. Définition, exemples en PME et test en 5 questions pour savoir s'il vous en faut un.
 - [Application métier : SaaS ou développement sur mesure ?](https://noesisai.fr/blog/application-metier): Logiciel SaaS ou application métier sur mesure : coût sur 3 ans, adaptation à vos process, données, évolutions et IA. La comparaison honnête pour une PME.
 - [Automatisation IA en PME : par où commencer, en 5 étapes](https://noesisai.fr/blog/automatisation-ia-pme): Automatiser avec l'IA dans une PME : l'inventaire des tâches, le calcul du temps perdu, une grille notée sur 10 pour choisir la première, puis la bonne voie.
