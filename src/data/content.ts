@@ -322,6 +322,21 @@ export const TESTIMONIALS = {
       cas: "bunker-game",
       source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
     },
+    {
+      // Avis public, texte repris mot pour mot de Sortlist (11/12/2026) : ce que la cliente a le plus apprécié (objectif : une formation générique IA dans un programme de la CCI).
+      quote: "La présentation globale de la prise en main de l'IA, approche très didactique.",
+      author: "Céline Marcoz-Blondeel, dirigeante",
+      company: "We make places",
+      source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
+    },
+    {
+      // Avis public, texte repris mot pour mot de Sortlist (27/12/2026) : ce que le client a le plus apprécié (objectif : un CRM sur mesure avec automatisations IA). Signé « Théo », sans nom de famille.
+      quote:
+        "Leur compréhension rapide de nos enjeux métiers et leur capacité à traduire nos besoins en solutions concrètes. L'équipe a été très réactive, force de proposition sur les fonctionnalités d'IA, et le déploiement s'est fait sans perturber notre quotidien. Le gain de temps pour nos équipes est immédiat.",
+      author: "Théo, fondateur",
+      company: "Coruscate Agency",
+      source: { label: "Avis vérifié sur Sortlist", url: "https://www.sortlist.fr/agency/noesisai#reviews" },
+    },
   ] as { quote: string; author: string; company: string; logo?: string; cas?: string; note?: number; source?: { label: string; url: string } }[],
 };
 
