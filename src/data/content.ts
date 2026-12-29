@@ -242,8 +242,8 @@ export const LEAD_MAGNET = {
 export const TESTIMONIALS = {
   badge: "Avis clients",
   /** Note moyenne affichée avec les étoiles. */
-  /** Note publique vérifiable : la fiche Sortlist (4,92/5, 6 avis au 10/12/2026). À remplacer par la note Google dès qu'elle existe. */
-  rating: { value: 4.9, outOf: 5, label: "6 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
+  /** Note publique vérifiable : la fiche Sortlist (4,95/5, 8 avis au 29/12/2026). À remplacer par la note Google dès qu'elle existe. */
+  rating: { value: 4.9, outOf: 5, label: "8 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
   /** Badges à lauriers (texte libre ; la partie `strong` est en gras). */
   badges: [
     { text: "Plus de 40 projets", strong: "IA livrés" },
