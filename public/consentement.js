@@ -238,6 +238,44 @@ button:focus-visible,input:focus-visible{outline:2px solid #a78bfa;outline-offse
     ouvrir(true);
   });
 
+  // ------------------------------------------------------------------ conversions (Google Analytics)
+  // Deux événements, envoyés avec gtag et soumis au mode consentement comme le reste :
+  //   clic_rdv       clic sur un lien de prise de rendez-vous iClosed (c'est un clic, pas une réservation)
+  //   generate_lead  formulaire accepté par /api/lead (ressource) ; aucune donnée personnelle
+  // Ici plutôt que dans chaque page : ce fichier est chargé par tout le site et toutes les ressources.
+  function evenement(nom, parametres) {
+    gtag("event", nom, parametres);
+  }
+
+  document.addEventListener(
+    "click",
+    function (e) {
+      var lien = e.target && e.target.closest ? e.target.closest('a[href*="iclosed.io"]') : null;
+      if (lien) evenement("clic_rdv", { libelle: (lien.textContent || "").trim().slice(0, 80) });
+    },
+    true
+  );
+
+  var fetchOrigine = window.fetch;
+  if (fetchOrigine) {
+    window.fetch = function (url, options) {
+      var reponse = fetchOrigine.apply(this, arguments);
+      try {
+        if (typeof url === "string" && url.split("?")[0] === "/api/lead") {
+          var corps = JSON.parse((options && options.body) || "{}");
+          reponse.then(
+            function (r) {
+              // « company » est le champ piège anti-robot : rempli, le serveur n'enregistre rien.
+              if (r.ok && !corps.company) evenement("generate_lead", { ressource: String(corps.ressource || "").slice(0, 100) });
+            },
+            function () {}
+          );
+        }
+      } catch (e) {}
+      return reponse;
+    };
+  }
+
   window.noesisCookies = { ouvrir: ouvrir, choix: lire };
 
   var choix = lire();
