@@ -3,7 +3,7 @@ titre: "Combien coûte un logiciel sur mesure pour une PME ?"
 titre_seo: "Prix d'un logiciel sur mesure en 2026 : CRM, ERP, simulateur"
 description: "Combien coûte un logiciel sur mesure ? De 2 500 à 150 000 € : prix par outil (CRM, ERP, devis), ce qui les fait varier et un simulateur en 1 minute."
 date: 2026-11-14
-maj: 2026-12-12
+maj: 2026-12-30
 categorie: logiciel-metier
 mot_cle: "logiciel sur mesure prix"
 brouillon: false
@@ -26,6 +26,12 @@ faq:
 
 Chez NoesisAI, un logiciel sur mesure pour une PME coûte de **2 500 € à environ 10 000 €**. Le prix dépend surtout de deux choses : le nombre de personnes qui vont l'utiliser et les fonctionnalités qu'il doit couvrir. Dans les agences de développement classiques, les grilles publiées démarrent plutôt autour de 15 000 € et dépassent souvent 50 000 €. Voici d'où viennent ces écarts, et comment estimer votre budget en une minute avec [notre simulateur](#simulateur).
 
+> **En bref**
+> - Un outil centré sur un seul processus : à partir de 2 500 € HT chez NoesisAI, à partir de 7 000 € dans les grilles d'agences.
+> - Un CRM sur mesure pour 8 personnes : 7 000 à 9 000 € HT chez NoesisAI, 30 000 à 50 000 € dans les grilles d'agences.
+> - Une première version d'ERP pour 15 personnes : 9 500 à 10 000 € HT chez NoesisAI.
+> - Après la mise en ligne : l'hébergement (quelques dizaines d'euros par mois), l'usage de l'IA et les évolutions, sans licence par utilisateur.
+
 ## Les prix d'un logiciel sur mesure en 2026
 
 | Ce que vous faites construire | Chez NoesisAI | Grilles publiées par des agences |
@@ -34,6 +40,14 @@ Chez NoesisAI, un logiciel sur mesure pour une PME coûte de **2 500 € à en
 | Un logiciel métier qui couvre plusieurs étapes et plusieurs services, avec des droits par rôle | jusqu'à 10 000 € environ | 15 000 à 50 000 € |
 
 Les chiffres des agences viennent des grilles que des sociétés de développement françaises affichent sur leur site (relevé de novembre 2026). Pour une application complète reliée à de nombreux logiciels, ces grilles montent jusqu'à 150 000 €. Ces agences facturent en général de 500 à 700 € HT la journée de développement : un projet de deux mois à une personne coûte donc de 20 000 à 28 000 €.
+
+## Simulateur : le prix de votre logiciel sur mesure en une minute
+
+Six questions, et l'estimation se met à jour à chaque choix. Elle part de nos prix publiés et des grilles d'agences relevées en novembre 2026.
+
+<!-- simulateur:logiciel -->
+
+Ce sont les mêmes questions que nous posons au premier échange pour vous donner une fourchette ferme. La suite de l'article explique ce qui fait monter ou descendre le résultat.
 
 ## Prix par type d'outil : CRM, ERP, devis, application
 
@@ -47,6 +61,10 @@ Voici ce que donne notre simulateur pour les outils qu'on nous demande le plus. 
 | [ERP sur mesure](/erp-sur-mesure) | 15 personnes, 4 rôles, devis, planning, stocks, factures et pilotage, comptabilité connectée | 9 500 à 10 000 € pour une première version, puis module par module | 30 000 à 50 000 € |
 
 Les montants sont hors taxes. Pour un outil qui ne ressemble à aucune de ces lignes, le [simulateur](#simulateur) donne votre fourchette en six questions.
+
+### Combien coûte un ERP pour une PME ?
+
+Tout dépend du nombre de services à relier. Chez NoesisAI, une première version qui couvre devis, planning, stocks et factures revient à 9 500 à 10 000 € HT pour 15 personnes. On peut aussi commencer par un seul module, celui qui fait perdre le plus de temps, à partir de 2 500 €, et garder le logiciel de comptabilité en place. Le détail est sur la page [ERP sur mesure](/erp-sur-mesure).
 
 ## Ce qui fait varier le prix
 
@@ -78,6 +96,24 @@ Trois raisons, qui n'enlèvent rien à la qualité :
 - **Nous partons de briques éprouvées** : une base de données standard, des écrans qui marchent sur ordinateur comme sur téléphone, un hébergement sûr. On ne réinvente pas ce qui existe, on construit ce qui est propre à votre activité.
 - **Nous construisons ce qui sert, pas plus.** Un logiciel sur mesure n'a pas besoin de cent fonctions : il a besoin des vôtres. On commence par l'étape qui vous fait perdre le plus de temps.
 
+## Comment comparer deux devis de logiciel sur mesure
+
+Deux devis au même prix peuvent couvrir des choses très différentes. Avant de signer, posez les mêmes questions à chaque prestataire, nous compris, et demandez les réponses par écrit :
+
+```
+1. Quelles étapes de notre activité sont couvertes, et qu'est-ce qui est exclu ?
+2. Combien d'utilisateurs et de rôles sont compris ? Que coûte un utilisateur de plus ?
+3. Quelles connexions à nos outils actuels sont comprises ?
+4. La reprise de nos données est-elle comprise ? Qui nettoie les fichiers ?
+5. À quel moment pouvons-nous essayer l'outil avec nos vrais dossiers ?
+6. Que paierons-nous chaque mois : hébergement, IA, maintenance, licences ?
+7. Comment sont chiffrées les corrections et les évolutions ?
+8. À qui appartiennent le code et les données ? Comment les récupérer si nous partons ?
+9. Qui forme l'équipe, et qui répond en cas de blocage ?
+```
+
+Si une réponse reste floue, demandez une première étape plus petite, avec un périmètre écrit. Comparez aussi le coût sur 3 ans, abonnements et évolutions compris, plutôt que le seul prix de départ.
+
 ## Les coûts après la mise en ligne
 
 Un logiciel sur mesure ne s'arrête pas au jour de sa livraison. Comptez :
@@ -100,12 +136,4 @@ Un logiciel du marché reste le bon choix quand il couvre l'essentiel de votre f
 
 Pour trancher entre un abonnement et un outil à vous, notre comparatif [application métier : SaaS ou développement sur mesure](/blog/application-metier) met les deux côte à côte, coûts sur 3 ans compris.
 
-Pour aller plus loin, notre guide [le logiciel qui s'adapte à votre entreprise](/ressources/logiciel-sur-mesure-ia) montre à quoi ressemble un outil unique pour toute l'équipe, IA comprise.
-
-## Simulateur : le prix de votre logiciel sur mesure en une minute
-
-Six questions, et l'estimation se met à jour à chaque choix. Elle part de nos prix publiés et des grilles d'agences relevées en novembre 2026.
-
-<!-- simulateur:logiciel -->
-
-Ce sont les mêmes questions que nous posons au premier échange pour vous donner une fourchette ferme. Vous pouvez aussi voir [des exemples de projets](/projets) ou [notre offre de logiciel métier sur mesure](/logiciel-metier).
+Pour aller plus loin, notre guide [le logiciel qui s'adapte à votre entreprise](/ressources/logiciel-sur-mesure-ia) montre à quoi ressemble un outil unique pour toute l'équipe, IA comprise. Vous pouvez aussi voir [des exemples de projets](/projets) ou [notre offre de logiciel métier sur mesure](/logiciel-metier).
