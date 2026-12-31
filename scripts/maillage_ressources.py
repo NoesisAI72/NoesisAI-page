@@ -24,7 +24,7 @@ CLUSTERS = {
                "claude-logiciels-sans-api", "sources-branchees-claude", "markitdown", "skills-claude-pme", "claude-gestion-de-projet",
                "claude-transport-clients-a-perte", "agents-ia-batiment-claude", "claude-metre-plan-dwg", "claude-autocad"],
     "usage": ["5-reglages-claude", "choisir-modele-claude", "18-fonctions-claude", "claude-vs-cowork", "plugins-claude",
-              "prompt-claude-honnete", "10-projets-claude", "llm-council", "loop-claude-3-prompts", "audit-historique-claude",
+              "coffre-a-prompts-claude", "prompt-claude-honnete", "10-projets-claude", "llm-council", "loop-claude-3-prompts", "audit-historique-claude",
               "claude-duet", "claude-regarde-videos", "claude-seo-10-outils", "skills-sh-trouver-skill-claude",
               "scanner-skills-ia", "claude-apps"],
     "memoire": ["10-niveaux-memoire-entreprise", "memoire-entreprise", "memoire-ia", "5-etages-contexte-claude",
