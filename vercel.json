@@ -34,6 +34,10 @@
     {
       "source": "/ressources/agents-ia-batiment-claude/competences/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/ressources/coffre-a-prompts-claude/fichiers/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ],
   "redirects": [{ "source": "/agents-vocaux", "destination": "/automatisation", "permanent": true }],

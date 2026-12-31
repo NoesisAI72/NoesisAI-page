@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/coffre-a-prompts-claude">
+<title>Le coffre à prompts : 60 prompts Claude prêts à copier - NoesisAI</title>
+<meta name="description" content="60 prompts Claude en français, rangés en 7 dossiers : positionnement, LinkedIn, pubs, prospection, tableaux de bord. À copier ou à télécharger.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Le coffre à prompts : 60 prompts Claude">
+<meta property="og:description" content="60 prompts Claude en français, rangés en 7 dossiers : positionnement, LinkedIn, pubs, prospection, tableaux de bord. À copier ou à télécharger.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#7c3aed;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/coffre-a-prompts-claude">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/coffre-a-prompts-claude.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le coffre à prompts : 60 prompts Claude prêts à copier">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le coffre à prompts : 60 prompts Claude prêts à copier">
+<meta name="twitter:description" content="60 prompts Claude en français, rangés en 7 dossiers : positionnement, LinkedIn, pubs, prospection, tableaux de bord. À copier ou à télécharger.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/coffre-a-prompts-claude.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://noesisai.fr/ressources/coffre-a-prompts-claude#article", "headline": "Le coffre à prompts : 60 prompts Claude prêts à copier", "description": "60 prompts Claude en français, rangés en 7 dossiers : positionnement, LinkedIn, pubs, prospection, tableaux de bord. À copier ou à télécharger.", "image": "https://noesisai.fr/ressources/og/coffre-a-prompts-claude.jpg", "url": "https://noesisai.fr/ressources/coffre-a-prompts-claude", "mainEntityOfPage": "https://noesisai.fr/ressources/coffre-a-prompts-claude", "inLanguage": "fr-FR", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Ugo Sartini", "url": "https://noesisai.fr/a-propos", "sameAs": ["https://www.linkedin.com/in/ugo-sartini-automatisation-ia/", "https://www.instagram.com/ugoia2025/"]}, "publisher": {"@type": "Organization", "name": "NoesisAI", "url": "https://noesisai.fr/", "logo": {"@type": "ImageObject", "url": "https://noesisai.fr/logos/noesis-mark.png", "width": 350, "height": 350}}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noesisai.fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://noesisai.fr/ressources"}, {"@type": "ListItem", "position": 3, "name": "Le coffre à prompts : 60 prompts Claude prêts à copier", "item": "https://noesisai.fr/ressources/coffre-a-prompts-claude"}]}]}</script>
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>Le coffre à prompts : 60 prompts Claude prêts à copier</h1>
+    <p class="sub">Positionnement, LinkedIn, mails, pubs, tableaux de bord, prospection, plan 2027. Un fichier de contexte à remplir une seule fois, et tu ne repars plus d'une page blanche.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource (scoping local) --- */
+      main.resource .wrap p a,main.resource .callout a,main.resource td a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2,.fic,.dossier,.pr{scroll-margin-top:24px}
+      .resource .plus{font-size:14.5px;line-height:1.65}
+      .resource .avant{margin-top:44px;font-size:18px}
+      .ic{flex:0 0 auto;width:25px;height:21px}
+      .ic.f{width:16px;height:20px}
+      .arbre,.fic-t h3,.dossier code{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+      .arbre{background:#fffefb;border:1px solid #e0d3c3;border-radius:16px;overflow:hidden;margin:26px 0 30px;font-size:14px;box-shadow:0 24px 50px -36px rgba(60,40,20,.5)}
+      .arbre-t{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:#f4ece3;border-bottom:1px solid #e0d3c3}
+      .arbre-t b{font-size:17px;text-transform:uppercase;letter-spacing:.01em}
+      .arbre-t span{color:#6b6058}
+      .arbre-c{padding:12px 20px 16px}
+      .arbre .lg{display:flex;align-items:center;gap:10px;min-height:34px;color:var(--ink);text-decoration:none}
+      .arbre .dos{margin:6px 0 0 14px}
+      .arbre .lg b{font-size:15px;font-weight:700}
+      .arbre .lg span,.arbre li span{color:#6b6058;font-size:13px}
+      .arbre .dos:hover b,.arbre li a:hover b{text-decoration:underline;text-underline-offset:3px}
+      .resource .arbre ul{list-style:none;margin:0 0 0 26px;padding:0;border-left:1.5px solid #d9ccbf}
+      .resource .arbre .rac+ul{margin-left:12px}
+      .resource .arbre li{position:relative;margin:0;padding:0 0 0 24px;font-size:14px;line-height:1.4}
+      .resource .arbre li::before{content:"";position:absolute;left:0;top:50%;width:17px;height:1.5px;border-radius:0;background:#d9ccbf}
+      .resource .arbre li:last-child::after{content:"";position:absolute;left:-2px;top:calc(50% + 1.5px);bottom:0;width:3px;background:#fffefb}
+      .arbre li a{display:flex;align-items:center;gap:9px;min-height:32px;padding:3px 6px;border-radius:7px;color:var(--ink)}
+      html body main.resource .arbre a[href]{text-decoration:none}
+      .arbre li b{font-weight:500;white-space:nowrap}
+      .arbre li.fav a{background:#fde6dc}
+      .arbre li.fav b{color:#b83a0e;font-weight:700}
+      .arbre-b{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;background:#1b1a2e;color:#fff}
+      .arbre-b a{background:#c9410f;color:#fff;font-weight:700;border-radius:9px;padding:9px 15px}
+      .arbre-b a:hover{filter:brightness(1.1)}
+      .voies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 26px}
+      .voie{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px}
+      .pour{display:inline-block;font-size:12px;font-weight:600;color:var(--accent-a)}
+      .resource .voie h3{margin:6px 0 6px;font-size:18px}
+      .resource .voie p{margin:0 0 8px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+      .resource .voie p.tu{margin:10px 0 0;font-size:13.5px;color:var(--ink-3)}
+      .etapes,.principes{display:grid;gap:10px;margin:18px 0}
+      .etape,.principe{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px}
+      .etape-n{width:32px;height:32px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Poppins','Inter',sans-serif;font-weight:700;font-size:15px;color:var(--ink)}
+      .resource .etape h3,.resource .principe h3{margin:4px 0 3px;font-size:16.5px}
+      .resource .etape p,.resource .principe p{margin:0;font-size:15px;line-height:1.6;min-width:0}
+      .avap{display:grid;grid-template-columns:2fr 3fr;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+      .avap b{font-size:12.5px;color:var(--ink-3)}
+      .avap .ap b{color:var(--green)}
+      .resource .avap p{font-size:14px;line-height:1.5}
+      .resource .avap .ap p{color:var(--ink)}
+      .dossier{display:flex;align-items:center;gap:16px;margin:54px 0 10px}
+      .dossier .ic{width:46px;height:39px}
+      .resource .dossier h2{margin:0;line-height:1.15}
+      .resource .dossier p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--ink-3)}
+      .dossier code{font-size:13.5px;color:var(--ink-2)}
+      .fic{margin:24px 0 26px}
+      .fic-t{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+      .resource .fic-t h3{margin:0;flex:1 1 auto;min-width:0;font-size:16px;font-weight:600;letter-spacing:0;overflow-wrap:anywhere}
+      .fic-t a{font-size:13px;font-weight:600;color:var(--ink-3)}
+      .prompt{border-radius:13px;margin:12px 0 20px;overflow:hidden}
+      .prompt.pr{margin:0 0 8px}
+      .prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;cursor:pointer;list-style:none}
+      .prompt-bar::-webkit-details-marker{display:none}
+      .prompt[open]>.prompt-bar{border-bottom:1px solid var(--line-soft)}
+      .prompt-tag{font-size:13.5px;color:var(--ink-2);font-weight:600}
+      .pn{flex:0 0 28px;font-family:'Poppins','Inter',sans-serif;font-weight:700;font-size:15px;color:var(--accent-a);text-align:center}
+      .pt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+      .pt b{font-size:15.5px;font-weight:600;line-height:1.35;color:var(--ink)}
+      .pt small{font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+      .etq{display:inline-block;margin-left:9px;font-size:12px;font-weight:600;color:#fff;background:var(--accent-a);border-radius:999px;padding:2px 10px;vertical-align:1px}
+      .acts{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+      .voir{font-size:12.5px;font-weight:600;color:var(--accent-a);white-space:nowrap}
+      .voir::after{content:"Voir ▾"}
+      .prompt[open] .voir::after{content:"Masquer ▴"}
+      .prompt .copy{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;transition:color .15s,border-color .15s,background .15s;white-space:nowrap}
+      .prompt .copy:hover{color:var(--ink);border-color:var(--ink-3)}
+      .prompt .copy.done{color:var(--green);border-color:rgba(4,120,87,.45);background:rgba(4,120,87,.07)}
+      html body main.resource .prompt a.dl{font-size:12.5px;font-weight:600;color:#fff;background:var(--accent-a);border:1px solid var(--accent-a);border-radius:8px;padding:5px 12px;text-decoration:none;white-space:nowrap}
+      .fournir{padding:12px 16px 0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+      .fournir b{color:var(--ink)}
+      .prompt pre{margin:0;padding:14px 16px 18px;font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13.5px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}
+      .packs{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
+      html body main.resource a.pack{display:inline-flex;align-items:center;font-weight:600;font-size:15px;color:#fff;background:var(--accent-a);border:1.5px solid var(--accent-a);border-radius:11px;padding:11px 18px;text-decoration:none}
+      html body main.resource a.pack.sec{color:var(--accent-a);background:transparent}
+      .pack:hover{filter:brightness(1.12)}
+      table.depart td{vertical-align:top}
+      table.depart td:first-child{font-weight:600;width:36%}
+      table.depart td span{display:block;margin-bottom:5px}
+      @media(max-width:760px){.voies{grid-template-columns:1fr}}
+      @media(max-width:600px){
+        .arbre-t,.arbre-c,.arbre-b{padding-left:13px;padding-right:13px}
+        .arbre-t b{font-size:15px}
+        .arbre .lg,.arbre li a{min-height:40px}
+        .arbre .dos{margin-left:4px}
+        .resource .arbre ul{margin-left:16px}
+        .resource .arbre li{padding-left:18px}
+        .resource .arbre li::before{width:13px}
+        .arbre li a{flex-wrap:wrap;column-gap:9px;row-gap:0;padding:5px 4px}
+        .arbre li b{font-size:13.5px}
+        .arbre li span{flex:1 0 100%;padding-left:25px;font-size:12.5px}
+        .avap{grid-template-columns:1fr;gap:8px}
+        .prompt .copy,.prompt .dl{min-height:40px;display:inline-flex;align-items:center;padding-left:15px;padding-right:15px}
+        .prompt-bar{flex-wrap:wrap;row-gap:8px}
+        .pn{flex-basis:22px}
+        .pt{flex:1 1 calc(100% - 40px)}
+        .pr .acts{margin-left:34px;flex:1 0 auto;justify-content:space-between}
+        .fic-t a{padding:10px 0}
+        table.depart,table.depart tbody,table.depart tr,.resource table.depart td{display:block;width:auto}
+        table.depart thead{display:none}
+        table.depart tr{padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+        .resource table.depart td{border:0;padding:0}
+        table.depart td+td{margin-top:7px}
+        table.depart td span{padding:4px 0;margin:0}
+      }
+    </style>
+    <p class="lead reveal">Le même brief, réécrit à chaque nouvelle conversation : l'offre, la cible, le ton. Et à l'arrivée, un texte correct qui irait aussi bien au concurrent. Ce coffre règle les deux : un fichier de contexte que tu remplis une fois, et 60 prompts rangés par usage.</p>
+    <p class="reveal">Clique sur un fichier pour aller à ses prompts. Tu peux tout copier ici, un par un, ou <a href="#telecharger">télécharger le dossier complet</a> en bas de page.</p>
+    <nav class="arbre reveal" aria-label="Le contenu du coffre">
+      <div class="arbre-t"><b>Le coffre à prompts</b><span>pour Claude</span></div>
+      <div class="arbre-c">
+      <div class="lg rac"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#e8531f" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><b>coffre-a-prompts/</b><span>le dossier à ouvrir dans Claude</span></div>
+      <ul>
+        <li class="fav"><a href="#contexte"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#e8531f" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>mon-contexte.md</b><span>offre, clients, ton : rempli une seule fois</span></a></li>
+        <li><a href="#installer"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#0a84d6" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>CLAUDE.md</b><span>les règles que Claude lit en premier</span></a></li>
+        <li><a href="#methode"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#6d3fd4" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>methode-prompt.md</b><span>les 6 principes d'un bon prompt</span></a></li>
+      </ul>
+      <a class="lg dos" href="#positionnement"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#e8531f" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><b>positionnement/</b><span>8 prompts</span></a>
+      <ul>
+        <li><a href="#f-audit-page-accueil"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>audit-page-accueil.md</b><span>à qui ta page parle vraiment</span></a></li>
+        <li><a href="#f-voix-du-client"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>voix-du-client.md</b><span>les mots exacts de tes avis</span></a></li>
+        <li><a href="#f-ton-de-marque"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>ton-de-marque.md</b><span>ton style, tiré de 5 contenus</span></a></li>
+        <li><a href="#f-client-ideal"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>client-ideal.md</b><span>problèmes · déclics · objections</span></a></li>
+        <li><a href="#f-pubs-concurrentes"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>pubs-concurrentes.md</b><span>décortiquer, puis contre-pied</span></a></li>
+        <li><a href="#f-avocat-du-diable"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>avocat-du-diable.md</b><span>la critique avant le lancement</span></a></li>
+      </ul>
+      <a class="lg dos" href="#contenu-linkedin"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#1f9d4d" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><b>contenu-linkedin/</b><span>8 prompts</span></a>
+      <ul>
+        <li><a href="#f-post-linkedin"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>post-linkedin.md</b><span>accroche · idée · 3 versions</span></a></li>
+        <li><a href="#f-recyclage-x4"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>recyclage-x4.md</b><span>un contenu, quatre formats</span></a></li>
+        <li><a href="#f-chaine-4-prompts"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>chaine-4-prompts.md</b><span>idée · texte · relecture · ressource</span></a></li>
+        <li><a href="#f-angles-visio"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>angles-visio.md</b><span>les histoires cachées dans tes appels</span></a></li>
+        <li><a href="#f-carrousel"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>carrousel.md</b><span>10 slides, texte prêt à poser</span></a></li>
+      </ul>
+      <a class="lg dos" href="#mails-pubs-presse"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#0a84d6" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><b>mails-pubs-presse/</b><span>14 prompts</span></a>
+      <ul>
+        <li><a href="#f-campagnes-mail"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>campagnes-mail.md</b><span>séquences · objets · relances</span></a></li>
+        <li><a href="#f-textes-de-pub"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>textes-de-pub.md</b><span>accroches · angles · variantes</span></a></li>
+        <li><a href="#f-pitch-presse"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>pitch-presse.md</b><span>journalistes · angles d'histoire</span></a></li>
+      </ul>
+      <a class="lg dos" href="#tableaux-de-bord"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#dd9612" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><b>tableaux-de-bord/</b><span>7 prompts</span></a>
+      <ul>
+        <li><a href="#f-tes-chiffres"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>tes-chiffres.md</b><span>7 tableaux dans Claude, sans coder</span></a></li>
+      </ul>
+      <a class="lg dos" href="#prospection-vente"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#6d3fd4" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><b>prospection-vente/</b><span>12 prompts</span></a>
+      <ul>
+        <li><a href="#f-prospection"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>prospection.md</b><span>mail à froid · LinkedIn · relance</span></a></li>
+        <li><a href="#f-suivi-client"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>suivi-client.md</b><span>brief · proposition · compte rendu</span></a></li>
+      </ul>
+      <a class="lg dos" href="#skills-claude"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#0f8f7e" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><b>skills-claude/</b><span>6 prompts</span></a>
+      <ul>
+        <li><a href="#f-prompt-en-skill"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>prompt-en-skill.md</b><span>ce que tu refais chaque semaine</span></a></li>
+        <li><a href="#f-reglages"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>reglages.md</b><span>projets · mémoire · tâches planifiées</span></a></li>
+      </ul>
+      <a class="lg dos" href="#bilan-annuel"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#857970" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><b>bilan-annuel/</b><span>5 prompts</span></a>
+      <ul>
+        <li><a href="#f-plan-2027"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#b5a99c" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><b>plan-2027.md</b><span>bilan · cap · feuille de route</span></a></li>
+      </ul>
+      </div>
+      <div class="arbre-b"><span>60 prompts · 7 dossiers</span><a href="#telecharger">Télécharger le coffre</a></div>
+    </nav>
+    <h2 class="reveal" id="contexte"><span class="numtag">1</span>Remplis ton contexte, une seule fois</h2>
+    <p class="reveal">Claude ne connaît ni ton offre, ni tes clients, ni ta façon d'écrire. Tant qu'il ne les a pas, il écrit pour tout le monde. <b>mon-contexte.md</b> est un simple fichier texte qui les contient. Les prompts du coffre commencent par le lire.</p>
+    <p class="reveal">Pas besoin de le rédiger : colle ce prompt dans Claude, il t'interroge et il écrit. Réponds en parlant plutôt qu'en tapant, ça va plus vite.</p>
+    <details class="prompt" open>
+      <summary class="prompt-bar"><span class="prompt-tag">mon-contexte.md · Le prompt qui le remplit avec toi</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button><a class="dl" href="/ressources/coffre-a-prompts-claude/fichiers/mon-contexte.md" download>Le modèle</a></span></summary>
+<pre>Tu vas m'aider à remplir mon-contexte.md, le fichier que tu liras avant chacune de mes demandes.
+
+Pose-moi les questions une par une, et attends ma réponse à chaque fois. Je réponds en vrac, à l'oral si besoin. Couvre ces 7 blocs :
+1. Mon entreprise : ce que je fais, depuis quand, où, avec qui.
+2. Mon offre : ce que je vends, à quel prix, ce qui est compris, ce que je refuse de faire.
+3. Mes clients : qui ils sont, leur problème, ce qui les décide, ce qui les fait hésiter, les mots qu'ils emploient.
+4. Mes preuves : résultats vérifiables, exemples, avis que j'ai le droit de citer.
+5. Mes concurrents : qui ils sont, en quoi je suis différent.
+6. Mon ton : tutoiement ou vouvoiement, 2 textes qui me ressemblent, les mots que je ne veux jamais lire.
+7. Mes règles : ce que tu ne dois jamais écrire, promettre ou supposer.
+
+Si une réponse est floue ou pourrait venir de n'importe quel concurrent, relance-moi une fois avec une question précise.
+
+Quand tout est couvert, écris mon-contexte.md en deux pages au plus, avec un titre par bloc et des phrases courtes. Marque [À COMPLÉTER] ce que je n'ai pas su dire. N'ajoute rien que je ne t'aie dit.</pre>
+    </details>
+    <div class="callout reveal"><b>Garde-le à jour.</b> Nouveau prix, nouvelle offre, nouvel avis client : tu changes la ligne ici, et toutes les réponses suivantes en tiennent compte.</div>
+    <h2 class="reveal" id="installer"><span class="numtag">2</span>Ouvre le coffre dans Claude</h2>
+    <p class="reveal">Trois façons de faire, selon ton abonnement. Prends la première qui te va.</p>
+    <div class="voies reveal">
+      <div class="voie"><span class="pour">Offre payante, sur ordinateur</span><h3>Le dossier entier</h3>
+        <p>Dans l'appli de bureau Claude, crée un projet à partir d'un dossier existant et choisis <b>coffre-a-prompts</b>. Le fichier CLAUDE.md sert de consignes au dossier.</p>
+        <p class="tu">Tu écris « passe ma campagne à l'avocat du diable », Claude ouvre le bon prompt.</p></div>
+      <div class="voie"><span class="pour">Gratuit compris</span><h3>Un projet Claude</h3>
+        <p>Sur claude.ai, crée un projet. Colle le texte de CLAUDE.md dans ses instructions, puis ajoute mon-contexte.md et les fichiers dont tu te sers.</p>
+        <p class="tu">En gratuit, tu as droit à 5 projets.</p></div>
+      <div class="voie"><span class="pour">Sans rien installer</span><h3>Copier, coller</h3>
+        <p>Colle d'abord ton contexte dans une conversation, puis le prompt choisi sur cette page.</p>
+        <p class="tu">Parfait pour essayer ce soir, même sur téléphone.</p></div>
+    </div>
+    <details class="prompt">
+      <summary class="prompt-bar"><span class="prompt-tag">CLAUDE.md · Les règles que Claude lit en premier</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+<pre># Règles du coffre à prompts
+
+Ce dossier contient mes prompts, rangés par thème. Lis ces règles avant de répondre.
+
+## Avant chaque demande
+1. Lis `mon-contexte.md` : mon offre, mes clients, mon ton. S'il contient encore [À COMPLÉTER] sur un point utile, pose-moi la question.
+2. Si ma demande correspond à un prompt du dossier, ouvre le fichier concerné, dis-moi lequel tu utilises, puis suis-le.
+3. S'il manque une information entre crochets, demande-la avant de commencer.
+
+## Quand tu écris
+- Reprends mon ton, pas un ton passe-partout. Phrases courtes, mots simples, français.
+- N'invente jamais un chiffre, un client, un avis, une citation ou une date. Écris [À VÉRIFIER] ou [À COMPLÉTER].
+- Pas de tiret long, pas de « ce n'est pas X, c'est Y », pas de conclusion qui répète le début.
+- Si un texte irait aussi bien à un concurrent, recommence-le.
+
+## Ce que tu ne fais pas sans mon accord
+- Envoyer, publier ou supprimer quoi que ce soit.
+- Modifier `mon-contexte.md` : propose le changement, je valide.
+
+## Où trouver quoi
+- `positionnement/` : page d'accueil, avis, ton, client idéal, concurrents, critique avant lancement
+- `contenu-linkedin/` : posts, recyclage, chaîne en 4 prompts, carrousel
+- `mails-pubs-presse/` : campagnes mail, publicités, journalistes
+- `tableaux-de-bord/` : 7 tableaux à partir de tes exports
+- `prospection-vente/` : premiers contacts, relances, propositions
+- `skills-claude/` : transformer un prompt en skill, projets, mémoire, tâches planifiées
+- `bilan-annuel/` : bilan, cap 2027, feuille de route</pre>
+    </details>
+    <p class="reveal">Avant de t'en servir, vérifie que Claude a bien lu tes fichiers :</p>
+    <details class="prompt" open>
+      <summary class="prompt-bar"><span class="prompt-tag">Le test de départ</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+<pre>Lis CLAUDE.md et mon-contexte.md. Dis-moi en 5 lignes ce que tu as compris de mon entreprise, ce qui te manque, et quels dossiers de prompts tu vois.</pre>
+    </details>
+    <p class="plus reveal">Dans les prompts, les passages entre [CROCHETS] sont à remplacer par tes informations. En vidéo : <a href="https://www.loom.com/share/9eb106a73a1c4600b21f505b1fbeab23" target="_blank" rel="noopener">découvrir Claude</a> et <a href="https://www.loom.com/share/c44ccf397f0d4e7082aa0ca3f5546884" target="_blank" rel="noopener">Claude qui travaille sur de vrais fichiers</a>.</p>
+    <h2 class="reveal" id="methode"><span class="numtag">3</span>Les 6 principes d'un bon prompt</h2>
+    <p class="reveal">Ils viennent du <a href="https://platform.claude.com/docs/fr/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">guide officiel d’Anthropic</a>, l'éditeur de Claude. Les 60 prompts les appliquent déjà. Lis-les pour écrire les tiens, ou pour adapter ceux du coffre.</p>
+    <div class="principes reveal">
+      <div class="principe"><div class="etape-n">1</div><div><h3>Donne le contexte, et la raison</h3><p>Claude découvre ton entreprise à chaque conversation. Dis-lui pour qui c'est, et pourquoi tu le demandes.</p><div class="avap"><div><b>Avant</b><p>Écris un mail de relance.</p></div><div class="ap"><b>Après</b><p>Écris un mail de relance pour un artisan qui a reçu mon devis il y a 8 jours. Il est sur les chantiers toute la journée et lit ses mails le soir, sur son téléphone : fais court.</p></div></div></div></div>
+      <div class="principe"><div class="etape-n">2</div><div><h3>Décris le résultat attendu</h3><p>Le format, la longueur, le lecteur. Et dis ce que tu veux, plutôt que ce que tu ne veux pas.</p><div class="avap"><div><b>Avant</b><p>Fais-moi un résumé, mais pas trop long.</p></div><div class="ap"><b>Après</b><p>Résume en 5 phrases, pour quelqu'un qui n'était pas à la réunion et doit décider aujourd'hui.</p></div></div></div></div>
+      <div class="principe"><div class="etape-n">3</div><div><h3>Montre un exemple</h3><p>Un texte que tu aimes en apprend plus à Claude que dix adjectifs. Trois exemples variés, c'est encore mieux.</p><div class="avap"><div><b>Avant</b><p>Écris avec un ton chaleureux et pro.</p></div><div class="ap"><b>Après</b><p>Voici 3 mails que j'ai écrits. Reprends leur ton et leur longueur.</p></div></div></div></div>
+      <div class="principe"><div class="etape-n">4</div><div><h3>Mets la matière d'abord, bien séparée</h3><p>Quand tu colles un long texte, place-le en haut, entre deux balises, et ta demande en dessous. Claude ne mélange plus les deux.</p><div class="avap"><div><b>Avant</b><p>Analyse ça : (12 pages collées à la suite)</p></div><div class="ap"><b>Après</b><p>&lt;avis&gt; ... tes avis ... &lt;/avis&gt;<br>Trouve les 5 expressions qui reviennent le plus.</p></div></div></div></div>
+      <div class="principe"><div class="etape-n">5</div><div><h3>Découpe quand tu veux garder la main</h3><p>Une demande, un résultat que tu relis, puis la suite. C'est le principe de la chaîne de 4 prompts LinkedIn.</p><div class="avap"><div><b>Avant</b><p>Trouve une idée, écris le post et la ressource.</p></div><div class="ap"><b>Après</b><p>Donne-moi 5 idées et arrête-toi. J'en choisis une, puis on écrit.</p></div></div></div></div>
+      <div class="principe"><div class="etape-n">6</div><div><h3>Autorise-le à dire « je ne sais pas »</h3><p>Sans ça, il comble les trous. Demande aussi la phrase ou la source sur laquelle il s'appuie.</p><div class="avap"><div><b>Avant</b><p>Quels sont les points forts de mon concurrent ?</p></div><div class="ap"><b>Après</b><p>D'après ces 3 pages, quels sont ses points forts ? Cite la phrase à chaque fois. Si ce n'est pas écrit, dis-le.</p></div></div></div></div>
+    </div>
+    <details class="prompt">
+      <summary class="prompt-bar"><span class="prompt-tag">methode-prompt.md · Le prompt qui améliore tes prompts</span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+<pre>Voici un prompt que j'utilise : [COLLE TON PROMPT].
+
+Relis-le avec ces 6 questions : le contexte et la raison sont-ils donnés ? Le résultat attendu est-il décrit ? Y a-t-il un exemple ? La matière est-elle séparée de la demande ? Faut-il le découper ? As-tu le droit de dire que tu ne sais pas ?
+
+Dis-moi ce qui manque, pose-moi les questions utiles, puis réécris-le. Reste aussi court que possible : n'ajoute une phrase que si elle change le résultat.</pre>
+    </details>
+    <p class="avant reveal"><b>Et maintenant, les 60 prompts.</b> Ouvre, copie, remplace les crochets.</p>
+    <div class="dossier reveal" id="positionnement"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#e8531f" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><div><h2>Ton positionnement</h2><p><code>positionnement/</code> · 8 prompts</p></div></div>
+    <p class="reveal">Savoir à qui tu parles, avec quels mots, et ce que les autres ne disent pas.</p>
+    <section class="fic reveal" id="f-audit-page-accueil">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#e8531f" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>audit-page-accueil.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/audit-page-accueil.md" download aria-label="Télécharger audit-page-accueil.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-1">
+        <summary class="prompt-bar"><span class="pn">1</span><span class="pt"><b>À qui parle ta page d'accueil</b><small>Avant de refaire ton site, ou quand les demandes ne sont pas les bonnes.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> L'adresse de ta page, ou une capture, ou son texte.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici ma page d'accueil : [ADRESSE, CAPTURE OU TEXTE DE LA PAGE].
+
+Lis-la comme quelqu'un qui ne me connaît pas et qui reste dix secondes.
+
+1. Dis-moi à quel client elle parle vraiment : son métier, sa taille, son problème, son niveau d'urgence. Appuie chaque point sur une phrase exacte de la page.
+2. Compare avec le client visé dans mon contexte. Où est l'écart ?
+3. Relève les phrases qu'un concurrent pourrait signer sans rien changer.
+4. Dis ce qui manque pour que mon vrai client se reconnaisse dès le premier écran.
+5. Propose 3 versions du titre et du sous-titre, avec pour chacune le client qu'elle attire et celui qu'elle fait fuir.
+
+Termine par la seule modification à faire cette semaine. Si tu n'arrives pas à ouvrir la page, dis-le et demande-moi le texte.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-voix-du-client">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#e8531f" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>voix-du-client.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/voix-du-client.md" download aria-label="Télécharger voix-du-client.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-2">
+        <summary class="prompt-bar"><span class="pn">2</span><span class="pt"><b>Les mots exacts de tes clients</b><small>Avant d'écrire une pub, une page ou un post.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> tes avis Google, tes témoignages, des mails ou des messages de clients.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+&lt;avis&gt;
+[COLLE ICI TES AVIS, TÉMOIGNAGES ET MESSAGES DE CLIENTS]
+&lt;/avis&gt;
+
+Trouve dans ces avis les mots que je dois reprendre dans mes textes.
+
+Fais un tableau à 4 colonnes : la phrase exacte du client (entre guillemets, sans la retoucher), ce qu'elle révèle (problème de départ, déclic, résultat, crainte levée), combien d'avis disent la même chose, et où m'en servir (titre, pub, mail, page).
+
+Puis donne-moi :
+- les 5 expressions qui reviennent le plus, dans leurs mots à eux ;
+- ce que je mets en avant et dont aucun client ne parle ;
+- ce qu'ils adorent et que je ne dis nulle part ;
+- 3 accroches construites uniquement avec leurs mots.
+
+Ne reformule jamais une citation. S'il y a moins de 10 avis, préviens-moi que la tendance est fragile.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-ton-de-marque">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#e8531f" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>ton-de-marque.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/ton-de-marque.md" download aria-label="Télécharger ton-de-marque.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-3">
+        <summary class="prompt-bar"><span class="pn">3</span><span class="pt"><b>Ton style, tiré de 5 contenus</b><small>Une seule fois, puis tu ranges le résultat dans mon-contexte.md.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> 5 textes que tu as écrits toi-même et que tu aimes.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+&lt;textes&gt;
+[COLLE ICI 5 TEXTES QUE TU AS ÉCRITS TOI-MÊME : POSTS, MAILS, PAGES]
+&lt;/textes&gt;
+
+Déduis de ces textes ma façon d'écrire, pour que tu puisses la reprendre ensuite.
+
+Analyse la longueur des phrases, les débuts, les fins, le tutoiement ou le vouvoiement, les mots qui reviennent, l'humour, la ponctuation, ce que je n'écris jamais.
+
+Rends-moi une fiche de style d'une page :
+1. Mon ton en 3 adjectifs, chacun prouvé par une phrase de mes textes.
+2. 8 règles concrètes et vérifiables (pas « sois authentique », plutôt « une idée par phrase, 15 mots au plus »).
+3. Les mots que j'utilise, et ceux que je n'utilise jamais.
+4. Un même message écrit deux fois : dans un style passe-partout, puis dans le mien.
+
+Ensuite, écris un paragraphe test sur [UN SUJET DE MON MÉTIER] avec cette fiche. Je te dirai ce qui sonne faux et tu corrigeras la fiche.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-client-ideal">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#e8531f" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>client-ideal.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/client-ideal.md" download aria-label="Télécharger client-ideal.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-4">
+        <summary class="prompt-bar"><span class="pn">4</span><span class="pt"><b>Le portrait de ton client idéal</b><small>Pour arrêter de viser « les PME ».</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> 3 clients avec qui tout s'est bien passé, décrits en vrac.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici 3 clients avec qui tout s'est bien passé : [DÉCRIS-LES EN VRAC : MÉTIER, TAILLE, POURQUOI ILS SONT VENUS, CE QU'ILS ONT ACHETÉ, CE QU'ILS ONT DIT].
+
+Pose-moi d'abord 5 questions, une par une, sur ce qui te manque pour bien les comprendre.
+
+Puis dresse le portrait du client que je dois viser :
+1. Sa situation, juste avant de me chercher.
+2. Ses 3 problèmes, avec ce que chacun lui coûte en temps, en argent ou en tranquillité.
+3. Ce qu'il a déjà essayé, et pourquoi ça n'a pas suffi.
+4. Le déclic : l'événement qui le fait passer à l'action.
+5. Qui décide avec lui, et ce que cette personne veut savoir.
+6. Les signes qu'un prospect n'est pas pour moi.
+
+Sépare ce qui vient de mes réponses de ce que tu supposes, et marque tes suppositions [À VÉRIFIER]. Finis par 3 questions à poser à mon prochain client pour les vérifier.</pre>
+      </details>
+      <details class="prompt pr" id="p-5">
+        <summary class="prompt-bar"><span class="pn">5</span><span class="pt"><b>La table des objections</b><small>Avant une série de rendez-vous ou une page de vente.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> les phrases que tes prospects te disent quand ils hésitent.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici ce que mes prospects me disent quand ils hésitent : [COLLE LES PHRASES ENTENDUES EN RENDEZ-VOUS OU REÇUES PAR MAIL].
+
+Classe-les par inquiétude réelle : le prix, la confiance, le temps, le risque, le « pas maintenant ».
+
+Pour chacune, donne :
+- ce que la personne craint derrière la phrase ;
+- la question à lui poser avant de répondre ;
+- une réponse honnête en 2 phrases, dans mon ton ;
+- la preuve qu'il me faudrait (exemple client, chiffre, démonstration), et si je l'ai déjà dans mon contexte.
+
+Signale les objections qui sont justifiées : celles-là se règlent en changeant l'offre, pas l'argumentaire. N'invente ni preuve ni chiffre.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-pubs-concurrentes">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#e8531f" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>pubs-concurrentes.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/pubs-concurrentes.md" download aria-label="Télécharger pubs-concurrentes.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-6">
+        <summary class="prompt-bar"><span class="pn">6</span><span class="pt"><b>Décortiquer les pubs des concurrents</b><small>Avant de lancer une campagne.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> des captures de leurs pubs (la bibliothèque publicitaire de Meta est publique).</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Je te joins des captures de pubs de mes concurrents : [DÉPOSE TES CAPTURES].
+
+Fais un tableau, une ligne par pub : la marque, l'accroche mot pour mot, la promesse, l'émotion visée, la preuve apportée, l'offre, l'action demandée, et le client à qui elle parle.
+
+Ensuite :
+1. Ce qu'ils disent tous. C'est le bruit de fond de mon marché.
+2. Ce qu'un seul dit.
+3. Les questions que se pose mon client et auxquelles aucune pub ne répond.
+
+Ne dis pas qu'une pub « marche » : une capture ne montre pas ses résultats. Si un texte est illisible, écris [ILLISIBLE].</pre>
+      </details>
+      <details class="prompt pr" id="p-7">
+        <summary class="prompt-bar"><span class="pn">7</span><span class="pt"><b>Trouver le contre-pied</b><small>Juste après le prompt précédent, dans la même conversation.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le tableau que Claude vient de produire.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+À partir de l'analyse des pubs concurrentes, trouve-moi 3 positions que je peux prendre et qu'ils ne peuvent pas prendre facilement.
+
+Pour chacune :
+- l'idée en une phrase ;
+- ce que tout le monde dit, et ce que je dis à la place ;
+- pourquoi c'est vrai chez moi, avec l'élément de mon contexte qui le prouve ;
+- le client qu'elle attire et celui qu'elle fait partir ;
+- une accroche et une idée de visuel ;
+- ce qu'un concurrent répondrait.
+
+Écarte toute position que je ne peux pas prouver. Classe les 3 de la plus sûre à la plus audacieuse et dis laquelle tu testerais en premier.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-avocat-du-diable">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#e8531f" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>avocat-du-diable.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/avocat-du-diable.md" download aria-label="Télécharger avocat-du-diable.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-8">
+        <summary class="prompt-bar"><span class="pn">8</span><span class="pt"><b>L'avocat du diable<span class="etq">Mon préféré</span></b><small>La veille d'un lancement, quand il est encore temps.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> ta campagne : page, pub, mail ou offre.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici ce que je m'apprête à lancer : [COLLE TA PAGE, TA PUB, TON MAIL OU TON OFFRE].
+
+Ton rôle est de l'attaquer. Pas d'encouragement, pas de compliment pour adoucir.
+
+Lis-la quatre fois, dans la peau de quatre personnes :
+1. Le client pressé, qui lit 5 secondes sur son téléphone.
+2. Le client méfiant, qui s'est déjà fait avoir.
+3. Le concurrent, qui cherche la faille.
+4. La personne qui doit valider la dépense.
+
+Pour chacune : ce qu'elle ne comprend pas, ce qu'elle ne croit pas, la raison précise pour laquelle elle part. Cite la phrase en cause.
+
+Puis classe les problèmes : bloquant, gênant, détail. Pour chaque bloquant, propose une correction prête à coller.
+
+Finis par ta réponse franche : est-ce que tu lancerais demain, oui ou non, et pourquoi. Si un point est solide, ne fabrique pas de critique pour faire nombre.</pre>
+      </details>
+    </section>
+    <div class="callout reveal"><b>Mon préféré est le n° 8.</b> Il est pénible, et c'est pour ça que je le garde. Passe-lui ta campagne la veille, pas une heure avant.</div>
+    <div class="dossier reveal" id="contenu-linkedin"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#1f9d4d" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><div><h2>Ton contenu LinkedIn</h2><p><code>contenu-linkedin/</code> · 8 prompts</p></div></div>
+    <p class="reveal">De l'idée du lundi à la ressource que tu offres en commentaire.</p>
+    <section class="fic reveal" id="f-post-linkedin">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#1f9d4d" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>post-linkedin.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/post-linkedin.md" download aria-label="Télécharger post-linkedin.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-9">
+        <summary class="prompt-bar"><span class="pn">9</span><span class="pt"><b>Un post, 3 versions</b><small>Quand tu as l'idée mais pas la première ligne.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> ton idée en vrac, dictée si tu préfères.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Mon idée de post : [RACONTE EN VRAC : CE QUI S'EST PASSÉ, CE QUE TU EN PENSES, CE QUE LE LECTEUR DOIT RETENIR].
+
+Avant d'écrire, dis-moi en une phrase l'idée que tu retiens. S'il y en a deux, demande-moi laquelle garder.
+
+Écris ensuite 3 versions qui partent d'angles différents :
+A. L'histoire : une scène précise, puis ce qu'elle apprend.
+B. Le désaccord : ce que tout le monde répète, et pourquoi je pense autrement.
+C. Le mode d'emploi : le problème, puis les étapes.
+
+Pour chaque version : les 2 premières lignes doivent donner envie d'ouvrir la suite, une idée par paragraphe, des mots simples, une fin qui appelle une vraie réponse. 1 300 caractères au plus.
+
+N'invente ni chiffre, ni client, ni dialogue. Là où un exemple vrai aiderait, écris [EXEMPLE À AJOUTER]. Termine en me disant laquelle tu publierais et pourquoi.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-recyclage-x4">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#1f9d4d" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>recyclage-x4.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/recyclage-x4.md" download aria-label="Télécharger recyclage-x4.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-10">
+        <summary class="prompt-bar"><span class="pn">10</span><span class="pt"><b>Un contenu, quatre formats</b><small>Quand un post, un article ou une vidéo a bien marché.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le contenu d'origine, ou sa transcription.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+&lt;contenu&gt;
+[COLLE ICI TON POST, TON ARTICLE OU LA TRANSCRIPTION DE TA VIDÉO]
+&lt;/contenu&gt;
+
+Dis-moi d'abord l'idée la plus forte de ce contenu, en une phrase.
+
+Transforme-la en 4 formats, chacun pensé pour l'endroit où il sera lu :
+1. Un post LinkedIn, 1 300 caractères au plus.
+2. Un carrousel de 8 pages : un titre de 8 mots au plus et une phrase par page.
+3. Un mail à ma liste : objet, texte de 150 mots, une seule action demandée.
+4. Un script de vidéo de 45 secondes : la première phrase, le déroulé, ce qu'on voit à l'écran.
+
+Change l'entrée en matière à chaque fois : quelqu'un qui me suit partout ne doit pas lire quatre fois la même chose. Garde les faits et les chiffres du contenu d'origine, sans rien ajouter.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-chaine-4-prompts">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#1f9d4d" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>chaine-4-prompts.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/chaine-4-prompts.md" download aria-label="Télécharger chaine-4-prompts.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-11">
+        <summary class="prompt-bar"><span class="pn">11</span><span class="pt"><b>Chaîne 1/4 : l'idée</b><small>Quatre prompts à la suite, dans la même conversation. Celui-ci ouvre.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> ce qui s'est passé dans ta semaine.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Nous allons faire un post LinkedIn en 4 étapes : l'idée, le texte, la relecture, puis la ressource à offrir. Ne fais que la première maintenant.
+
+Voici ma semaine : [EN VRAC : QUESTIONS DE CLIENTS, PROBLÈMES RÉGLÉS, AGACEMENTS, DÉCOUVERTES].
+
+Propose-moi 5 idées de post. Pour chacune : l'idée en une phrase, le lecteur qu'elle concerne, pourquoi il s'arrêterait dessus, la preuve ou l'exemple que je peux apporter, et la ressource gratuite qui irait avec (liste de contrôle, modèle, prompt, tableau).
+
+Écarte les idées que n'importe qui dans mon métier pourrait publier. Dis laquelle tu choisirais, puis attends mon choix.</pre>
+      </details>
+      <details class="prompt pr" id="p-12">
+        <summary class="prompt-bar"><span class="pn">12</span><span class="pt"><b>Chaîne 2/4 : le texte</b><small>Une fois l'idée choisie.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le numéro de l'idée retenue.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Je choisis l'idée [NUMÉRO].
+
+Pose-moi au plus 3 questions pour obtenir le détail vrai qui rendra le post crédible, et attends mes réponses.
+
+Puis écris 5 premières lignes différentes, et le post complet avec celle que tu juges la meilleure. Règles : une seule idée, une phrase par ligne quand ça aide à lire, des mots de tous les jours, 1 300 caractères au plus.
+
+Annonce la ressource à la fin en disant précisément ce qu'il y a dedans et comment la demander. Pas de promesse que la ressource ne tient pas.</pre>
+      </details>
+      <details class="prompt pr" id="p-13">
+        <summary class="prompt-bar"><span class="pn">13</span><span class="pt"><b>Chaîne 3/4 : la relecture</b><small>Avant de publier.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> rien, Claude relit ce qu'il vient d'écrire.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Relis ce post comme si tu ne l'avais pas écrit.
+
+1. Le lecteur comprend-il en 2 lignes de quoi on parle et pourquoi ça le concerne ?
+2. Quelles phrases sonnent « écrit par une IA » ? Cite-les : les tournures « ce n'est pas X, c'est Y », les listes de trois mots, les grandes conclusions.
+3. Quelle phrase peut disparaître sans que rien ne manque ?
+4. Quelle affirmation serait contestée en commentaire, et ai-je de quoi répondre ?
+5. Est-ce que ça ressemble aux textes de mon contexte ?
+
+Donne ensuite la version corrigée, puis la liste de ce que tu as changé. Mets en évidence ce que je dois vérifier moi-même avant de publier.</pre>
+      </details>
+      <details class="prompt pr" id="p-14">
+        <summary class="prompt-bar"><span class="pn">14</span><span class="pt"><b>Chaîne 4/4 : la ressource à offrir</b><small>Pour que le post serve à quelque chose.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le post validé.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Le post est validé. Crée maintenant la ressource que je promets.
+
+Elle doit régler un seul problème, se lire en moins de 10 minutes et s'utiliser le jour même.
+
+Donne-moi :
+1. Son titre, qui reprend les mots du post.
+2. Son plan, en 5 parties au plus.
+3. Son contenu complet : étapes, exemples, modèle à remplir ou liste à cocher.
+4. Le message privé de 3 lignes qui l'accompagne.
+5. La question à poser deux jours plus tard à ceux qui l'ont reçue, sans rien vendre.
+
+Tout ce que le post annonce doit s'y trouver : vérifie point par point et signale ce qui manque. Livre la ressource dans un document que je peux modifier.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-angles-visio">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#1f9d4d" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>angles-visio.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/angles-visio.md" download aria-label="Télécharger angles-visio.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-15">
+        <summary class="prompt-bar"><span class="pn">15</span><span class="pt"><b>Les histoires cachées dans tes appels</b><small>Une fois par mois, sur tes visios transcrites.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> la transcription d'un ou plusieurs appels, avec l'accord des participants.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+&lt;transcriptions&gt;
+[JOINS OU COLLE ICI LA TRANSCRIPTION DE TES APPELS]
+&lt;/transcriptions&gt;
+
+Cherche dans ces appels de quoi écrire : une question posée plusieurs fois, une idée reçue, un moment où la personne a compris, une comparaison que j'ai trouvée en parlant, un désaccord.
+
+Pour chaque trouvaille : la citation exacte avec son moment dans l'appel, l'angle de post, la première ligne, et le format qui lui va (histoire, mode d'emploi, avis).
+
+Donne-m'en 8 au plus, classées de la plus forte à la plus faible.
+
+Rends tout anonyme : aucun nom de personne ou d'entreprise, aucun montant, aucun détail qui permettrait de reconnaître le client. Si une histoire ne tient plus une fois anonymisée, écarte-la et dis-le.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-carrousel">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#1f9d4d" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>carrousel.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/carrousel.md" download aria-label="Télécharger carrousel.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-16">
+        <summary class="prompt-bar"><span class="pn">16</span><span class="pt"><b>Un carrousel de 10 slides</b><small>Pour une méthode, une liste ou un avant/après.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le sujet et ce que le lecteur doit savoir faire à la fin.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Sujet du carrousel : [SUJET]. À la fin, le lecteur doit savoir : [CE QU'IL SAURA FAIRE].
+
+Écris le texte de 10 slides, prêt à poser dans mon outil de mise en page :
+- Slide 1 : la promesse, 8 mots au plus.
+- Slide 2 : le problème, tel que le lecteur le vit.
+- Slides 3 à 8 : une étape ou une idée par slide, un titre de 6 mots au plus et 25 mots de texte au plus.
+- Slide 9 : le résumé que l'on garde en capture d'écran.
+- Slide 10 : une seule action à faire.
+
+Pour chaque slide, ajoute une ligne « Visuel » : ce qu'on montre, simple à fabriquer.
+
+Vérifie que la slide 2 donne envie de voir la 3, et que chaque slide se comprend seule. Ajoute le texte du post qui accompagne le carrousel, 500 caractères au plus.</pre>
+      </details>
+    </section>
+    <p class="plus reveal">Pour aller plus loin : <a href="/ressources/linkedin-skills-claude">les skills LinkedIn pour Claude</a>.</p>
+    <div class="dossier reveal" id="mails-pubs-presse"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#0a84d6" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><div><h2>Tes mails, tes pubs, la presse</h2><p><code>mails-pubs-presse/</code> · 14 prompts</p></div></div>
+    <p class="reveal">Tout ce qui part vers des gens qui ne t'attendent pas.</p>
+    <section class="fic reveal" id="f-campagnes-mail">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#0a84d6" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>campagnes-mail.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/campagnes-mail.md" download aria-label="Télécharger campagnes-mail.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-17">
+        <summary class="prompt-bar"><span class="pn">17</span><span class="pt"><b>La séquence de bienvenue</b><small>Quand quelqu'un laisse son mail et n'entend plus parler de toi.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> ce que la personne a demandé en s'inscrivant.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Quelqu'un vient de s'inscrire à ma liste pour recevoir : [CE QU'IL A DEMANDÉ].
+
+Écris une séquence de 5 mails sur 12 jours. Pour chacun : le jour d'envoi, l'objet, le texte (150 mots au plus), l'action demandée.
+
+1. Le jour même : ce qu'il a demandé, et comment s'en servir en premier.
+2. Une erreur courante qu'il peut éviter tout de suite.
+3. Un exemple concret, tiré de mon contexte. S'il n'y en a pas, écris [EXEMPLE À AJOUTER].
+4. La question que mes clients me posent avant d'acheter, avec une vraie réponse.
+5. Mon offre, pour qui elle est, pour qui elle n'est pas.
+
+Un mail, une idée, une action. Écris comme on écrit à une seule personne. Rappelle-moi le lien de désinscription.</pre>
+      </details>
+      <details class="prompt pr" id="p-18">
+        <summary class="prompt-bar"><span class="pn">18</span><span class="pt"><b>La campagne pour une offre</b><small>Un lancement, une ouverture de places, une nouveauté.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> L'offre, le prix, la date limite réelle.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+J'envoie une campagne pour : [OFFRE, PRIX, DATE LIMITE OU NOMBRE DE PLACES, S'ILS SONT RÉELS].
+
+Écris 4 mails : l'annonce, la preuve ou la démonstration, les questions fréquentes, le dernier rappel.
+
+Pour chacun : 3 objets, le texte d'aperçu, le mail (180 mots au plus), le texte du bouton.
+
+La campagne doit rester lisible pour quelqu'un qui n'ouvre que le dernier mail. N'invente aucune urgence : si je n'ai donné ni date ni limite, propose une autre raison d'agir maintenant.
+
+Termine par la liste de ce que je dois vérifier avant l'envoi : liens, prix, dates, segment, version mobile.</pre>
+      </details>
+      <details class="prompt pr" id="p-19">
+        <summary class="prompt-bar"><span class="pn">19</span><span class="pt"><b>20 objets de mail</b><small>Le mail est écrit, il manque l'objet.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le texte du mail.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici mon mail : [COLLE LE MAIL].
+
+Propose 20 objets, 45 caractères au plus, rangés en 5 familles : le bénéfice clair, la question, la curiosité, le chiffre ou le fait présent dans le mail, le ton d'un collègue.
+
+Pour chacun, donne le nombre de caractères et un texte d'aperçu qui complète l'objet sans le répéter.
+
+Élimine ce que le mail ne tient pas, les fausses réponses (« Re: »), les majuscules et les mots qui sentent la promo.
+
+Choisis-en 2 à tester l'un contre l'autre, assez différents pour m'apprendre quelque chose, et dis ce que le test me dira.</pre>
+      </details>
+      <details class="prompt pr" id="p-20">
+        <summary class="prompt-bar"><span class="pn">20</span><span class="pt"><b>Réveiller ceux qui n'ouvrent plus</b><small>Une fois par trimestre, avant de nettoyer ta liste.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> depuis quand ils n'ouvrent plus, et ce qu'ils avaient demandé.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Une partie de ma liste n'ouvre plus mes mails depuis [DURÉE]. Ils s'étaient inscrits pour [RAISON].
+
+Écris 3 mails courts, à une semaine d'écart :
+1. Un mail utile, sans rien demander : la meilleure chose que je puisse leur donner en 100 mots.
+2. Une question simple, avec 3 réponses possibles sur lesquelles cliquer, pour savoir ce qui les intéresse encore.
+3. Un au revoir poli : sans clic de leur part, j'arrête de leur écrire.
+
+Pas de reproche, pas de « tu nous manques ». Donne pour chacun l'objet et le texte d'aperçu. Dis-moi ensuite quoi faire de chaque groupe : ceux qui cliquent, ceux qui ouvrent, ceux qui ne bougent pas.</pre>
+      </details>
+      <details class="prompt pr" id="p-21">
+        <summary class="prompt-bar"><span class="pn">21</span><span class="pt"><b>La lettre du mois</b><small>Quand tu repousses ta newsletter depuis trois semaines.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> tes notes, liens et nouvelles du mois, en vrac.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici mes notes du mois : [EN VRAC : CE QUE J'AI FAIT, APPRIS, LU, PUBLIÉ].
+
+Fais-en une lettre qui se lit en 3 minutes :
+1. Une ouverture de 3 phrases sur la chose la plus utile du mois.
+2. Une idée développée, avec ce que le lecteur peut faire dès cette semaine.
+3. Deux ou trois choses courtes : un outil, une lecture, un conseil, et pourquoi ça compte.
+4. Une question à laquelle on a envie de répondre.
+
+Coupe tout ce qui n'intéresse que moi. Propose 5 objets. Si mes notes sont trop minces pour une lettre utile, dis-le et pose-moi 3 questions pour les étoffer.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-textes-de-pub">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#0a84d6" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>textes-de-pub.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/textes-de-pub.md" download aria-label="Télécharger textes-de-pub.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-22">
+        <summary class="prompt-bar"><span class="pn">22</span><span class="pt"><b>10 accroches</b><small>Quand toutes tes accroches se ressemblent.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> L'offre et le client visé.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Offre à promouvoir : [OFFRE]. Client visé : [CLIENT].
+
+Écris 10 accroches de pub, une par déclencheur : le problème dit avec ses mots, l'erreur courante, le résultat concret, le coût de ne rien faire, l'idée reçue, la question, la scène vécue, l'objection prise de face, la comparaison, la preuve.
+
+12 mots au plus. Compréhensible sans connaître ma marque.
+
+Reprends les expressions de mes clients si elles sont dans mon contexte. Si une accroche demande une preuve que je n'ai pas, marque-la [PREUVE À TROUVER].
+
+Note chacune sur 10 pour la clarté et sur 10 pour la singularité, puis garde les 3 meilleures.</pre>
+      </details>
+      <details class="prompt pr" id="p-23">
+        <summary class="prompt-bar"><span class="pn">23</span><span class="pt"><b>5 angles pour la même offre</b><small>Avant de produire des visuels.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> L'offre, et ce que tu as déjà testé.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Offre : [OFFRE]. Déjà testé : [ANGLES OU PUBS PASSÉS, AVEC LES RÉSULTATS SI TU LES AS].
+
+Trouve 5 angles de campagne vraiment différents. Deux angles sont différents s'ils parlent à un autre moment, un autre problème ou une autre personne. Changer les mots ne suffit pas.
+
+Pour chacun :
+- le client et le moment de sa vie où la pub le touche ;
+- la promesse en une phrase ;
+- la preuve qu'il faut montrer ;
+- le format le plus adapté (image, vidéo, carrousel, témoignage) ;
+- la première phrase ;
+- le risque.
+
+Classe-les par facilité de production, puis propose un plan de test : lesquels d'abord, et ce qui me ferait arrêter ou continuer.</pre>
+      </details>
+      <details class="prompt pr" id="p-24">
+        <summary class="prompt-bar"><span class="pn">24</span><span class="pt"><b>La pub Facebook et Instagram complète</b><small>Une fois l'angle choisi.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> L'angle, l'offre, la page d'arrivée.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Angle retenu : [ANGLE]. Offre : [OFFRE]. Page d'arrivée : [ADRESSE OU TEXTE].
+
+Écris une pub Facebook et Instagram complète, en 2 longueurs :
+- Courte : l'essentiel dans les 125 premiers caractères.
+- Longue : le problème, ce qui change, la preuve, l'offre, l'action.
+
+Ajoute 3 titres, une description, le bouton, le texte à poser sur l'image (6 mots au plus) et une description précise du visuel pour la personne qui le fabrique.
+
+Contrôle ensuite : la page d'arrivée tient-elle la promesse de la pub, avec les mêmes mots ? Y a-t-il une promesse de résultat, un avant/après ou une allusion à une caractéristique personnelle du lecteur qui pourrait être refusée ? Signale tout ce qui pose question.</pre>
+      </details>
+      <details class="prompt pr" id="p-25">
+        <summary class="prompt-bar"><span class="pn">25</span><span class="pt"><b>Les annonces Google</b><small>Pour ceux qui te cherchent déjà.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> les recherches visées et la page d'arrivée.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Recherches visées : [LISTE DE MOTS-CLÉS]. Page d'arrivée : [ADRESSE OU TEXTE].
+
+Range d'abord les recherches par intention : prêt à acheter, compare, se renseigne. Dis lesquelles ne méritent pas mon budget.
+
+Pour chaque groupe prêt à acheter, écris une annonce : 15 titres de 30 caractères au plus et 4 descriptions de 90 caractères au plus. Affiche le nombre de caractères de chacun, et réécris ceux qui dépassent.
+
+Les titres doivent fonctionner dans n'importe quel ordre : pas de suite, pas de répétition.
+
+Ajoute 10 mots à exclure, et ce que la page d'arrivée doit afficher en haut pour répondre à la recherche.</pre>
+      </details>
+      <details class="prompt pr" id="p-26">
+        <summary class="prompt-bar"><span class="pn">26</span><span class="pt"><b>Des variantes qui apprennent quelque chose</b><small>Quand une pub marche et que tu veux aller plus loin.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> la pub actuelle et ses résultats.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici ma pub actuelle et ses résultats : [TEXTE, VISUEL, DÉPENSE, CLICS, DEMANDES].
+
+Ne la réécris pas entièrement. Propose 6 variantes, chacune changeant une seule chose : l'accroche, la preuve, l'offre, le visuel, l'action demandée ou le client visé.
+
+Pour chaque variante : ce qui change, l'hypothèse testée (« si ça marche mieux, c'est que... »), et ce que j'en ferai si c'est confirmé.
+
+Dis-moi si mes chiffres sont assez nombreux pour conclure quoi que ce soit. S'ils ne le sont pas, dis combien il en faudrait, plutôt que de désigner un gagnant.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-pitch-presse">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#0a84d6" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>pitch-presse.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/pitch-presse.md" download aria-label="Télécharger pitch-presse.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-27">
+        <summary class="prompt-bar"><span class="pn">27</span><span class="pt"><b>Les angles d'histoire</b><small>Quand tu penses n'avoir rien à raconter à la presse.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> ce qui se passe dans ton entreprise, en vrac.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici ce qui se passe chez moi : [EN VRAC : NOUVEAUTÉ, CLIENTS, CHIFFRES, PARCOURS, CE QUE J'OBSERVE SUR MON MARCHÉ].
+
+Cherche ce qui intéresserait des lecteurs qui ne me connaissent pas. Mon entreprise n'est pas l'histoire : elle en est l'exemple.
+
+Donne-moi 5 angles. Pour chacun : le titre tel qu'un journal l'écrirait, pourquoi maintenant, ce que le lecteur apprend, le type de média (local, professionnel, économique, spécialisé), et les preuves à réunir.
+
+Sois sévère : dis lesquels n'ont d'intérêt que pour moi. Si aucun ne tient, explique ce qui manque et ce que je pourrais mesurer ou raconter pour en créer un vrai.</pre>
+      </details>
+      <details class="prompt pr" id="p-28">
+        <summary class="prompt-bar"><span class="pn">28</span><span class="pt"><b>Le mail au journaliste</b><small>Une fois l'angle choisi.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> L'angle, le nom du journaliste, un de ses articles.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Angle : [ANGLE]. Journaliste : [NOM, MÉDIA]. Un de ses articles récents : [LIEN OU TEXTE].
+
+Lis l'article et dis-moi honnêtement si mon sujet entre dans ce qu'il couvre. Si non, arrête-toi là et décris le profil à chercher.
+
+Si oui, écris un mail de 120 mots au plus :
+- un objet qui ressemble à un titre d'article ;
+- une première phrase qui donne l'information, pas ma présentation ;
+- pourquoi ses lecteurs, et pourquoi maintenant ;
+- ce que je peux lui fournir : interview, chiffres, client à interroger, photos ;
+- mon numéro.
+
+Pas de flatterie sur son article. Ajoute une relance de 40 mots, à envoyer une seule fois, cinq jours plus tard.</pre>
+      </details>
+      <details class="prompt pr" id="p-29">
+        <summary class="prompt-bar"><span class="pn">29</span><span class="pt"><b>Le communiqué d'une page</b><small>Pour une annonce factuelle.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> les faits : qui, quoi, quand, où, combien.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Les faits : [QUI, QUOI, QUAND, OÙ, COMBIEN, POURQUOI].
+
+Écris un communiqué d'une page : un titre factuel de 12 mots au plus, un chapeau qui répond à qui, quoi, quand, où, pourquoi, deux paragraphes de développement, une citation de moi, trois lignes sur l'entreprise, le contact presse.
+
+La citation est une proposition : mets-la entre crochets [CITATION À VALIDER]. Écris-la comme on parle.
+
+Aucun superlatif. « Leader », « innovant » et « révolutionnaire » sont interdits : remplace-les par un fait. Liste à la fin les informations manquantes et les chiffres dont on me demandera la source.</pre>
+      </details>
+      <details class="prompt pr" id="p-30">
+        <summary class="prompt-bar"><span class="pn">30</span><span class="pt"><b>Préparer une interview</b><small>Un journaliste a dit oui.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le sujet, le média, la durée.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Je suis interviewé par [MÉDIA] sur [SUJET], pendant [DURÉE].
+
+1. Aide-moi à choisir les 3 messages à faire passer, chacun en une phrase que l'on peut citer telle quelle.
+2. Pour chacun, trouve dans mon contexte un exemple concret. S'il n'y en a pas, demande-le-moi.
+3. Liste 10 questions probables, dont 4 que je n'ai pas envie qu'on me pose.
+4. Pose-les-moi une par une, attends ma réponse, puis dis-moi ce qui était flou, trop long ou risqué.
+
+À la fin, résume mes 3 meilleures réponses sur une fiche que je relirai juste avant.</pre>
+      </details>
+    </section>
+    <div class="callout warn reveal"><b>Relis chaque promesse.</b> Un chiffre, un « avant/après », une fausse urgence : si tu ne peux pas le prouver, ça ne part pas. C'est toi qui signes la pub, pas Claude.</div>
+    <div class="dossier reveal" id="tableaux-de-bord"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#dd9612" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><div><h2>Tes tableaux de bord</h2><p><code>tableaux-de-bord/</code> · 7 prompts</p></div></div>
+    <p class="reveal">Tu déposes un export, Claude construit un tableau que tu peux manipuler.</p>
+    <section class="fic reveal" id="f-tes-chiffres">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#dd9612" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>tes-chiffres.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/tes-chiffres.md" download aria-label="Télécharger tes-chiffres.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-31">
+        <summary class="prompt-bar"><span class="pn">31</span><span class="pt"><b>Tes ventes du mois</b><small>Le premier lundi du mois.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> L'export de tes factures ou de ta caisse, en Excel ou CSV.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Je te joins l'export de mes ventes : [JOINS TON FICHIER].
+
+Avant de construire quoi que ce soit, dis-moi ce que tu comprends des colonnes, la période couverte, les doublons et les cases vides. Attends mon accord.
+
+Crée ensuite un tableau de bord interactif que je peux ouvrir à côté de la conversation :
+- le chiffre d'affaires du mois, comparé au mois précédent et au même mois l'an dernier si les données existent ;
+- le nombre de ventes et le panier moyen ;
+- les 5 offres et les 5 clients qui pèsent le plus ;
+- la courbe mois par mois ;
+- un filtre par période et par offre.
+
+Précise si les montants sont HT ou TTC. Écris sous chaque chiffre comment il est calculé. Finis par 3 constats et une question à creuser.</pre>
+      </details>
+      <details class="prompt pr" id="p-32">
+        <summary class="prompt-bar"><span class="pn">32</span><span class="pt"><b>Ta trésorerie sur 13 semaines</b><small>Quand tu regardes ton solde pour savoir si tout va bien.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> ton solde du jour, les factures à encaisser, les charges à payer.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Solde du jour : [MONTANT]. Je te joins ou te colle mes factures à encaisser et mes charges à payer, avec les dates : [FICHIER OU LISTE].
+
+Pose-moi les questions qui manquent : salaires, charges sociales, TVA, loyers, emprunts, abonnements, impôts.
+
+Construis un tableau de bord sur 13 semaines : solde de départ, encaissements, décaissements, solde de fin, avec une alerte sur chaque semaine qui passe sous [SEUIL].
+
+Ajoute 3 boutons pour simuler : un client qui paie 30 jours plus tard, une vente en moins, une dépense repoussée.
+
+Sépare ce qui est certain de ce qui est prévu. C'est un outil de pilotage : rappelle-moi de le vérifier avec mon comptable avant une décision importante.</pre>
+      </details>
+      <details class="prompt pr" id="p-33">
+        <summary class="prompt-bar"><span class="pn">33</span><span class="pt"><b>Tes devis en cours</b><small>Chaque lundi, avant de relancer.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> la liste de tes devis : client, montant, date, état.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici mes devis en cours : [FICHIER OU LISTE : CLIENT, MONTANT, DATE D'ENVOI, ÉTAT, DERNIER ÉCHANGE].
+
+Crée un tableau de bord avec :
+- le total en attente et le nombre de devis ;
+- leur âge : moins de 7 jours, 7 à 30 jours, plus de 30 jours ;
+- la part de devis signés, en nombre et en montant ;
+- la liste à relancer cette semaine, du plus prioritaire au moins prioritaire, avec la raison ;
+- une case à cocher par relance faite.
+
+Explique ta règle de priorité en une phrase, pour que je puisse la changer. N'attribue pas de probabilité de signature au hasard : si je n'ai pas d'historique, dis-le.</pre>
+      </details>
+      <details class="prompt pr" id="p-34">
+        <summary class="prompt-bar"><span class="pn">34</span><span class="pt"><b>Tes publicités</b><small>Chaque semaine de campagne.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> L'export de tes campagnes, et les ventes ou demandes reçues.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Je te joins l'export de mes campagnes et la liste des demandes reçues : [FICHIERS].
+
+Crée un tableau de bord qui répond à une question : où va mon argent, et que rapporte-t-il ?
+- dépense, clics, demandes et ventes, par campagne ;
+- coût par clic, par demande et par vente ;
+- évolution semaine par semaine ;
+- les pubs classées par coût par demande.
+
+Affiche « pas assez de données » plutôt qu'un classement quand les volumes sont trop faibles. Si les demandes ne peuvent pas être reliées à une campagne, dis-le et explique quoi mettre en place.
+
+Conclus par 3 décisions possibles : arrêter, garder, tester. Avec le chiffre qui les justifie.</pre>
+      </details>
+      <details class="prompt pr" id="p-35">
+        <summary class="prompt-bar"><span class="pn">35</span><span class="pt"><b>Tes posts LinkedIn</b><small>Une fois par mois.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> L'export des statistiques LinkedIn, ou un tableau de tes posts.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici mes posts et leurs chiffres : [FICHIER OU LISTE : DATE, TEXTE, IMPRESSIONS, COMMENTAIRES, DEMANDES REÇUES].
+
+Classe chaque post par sujet, par format et par type d'accroche. Montre-moi ton classement avant d'aller plus loin.
+
+Crée ensuite un tableau de bord :
+- impressions et commentaires par sujet, par format, par type d'accroche ;
+- les 5 posts qui ont amené des demandes, à part de ceux qui ont seulement fait du bruit ;
+- le rythme de publication ;
+- un filtre par période.
+
+Compare des moyennes seulement quand il y a au moins 5 posts dans le groupe. Finis par ce que je continue, ce que j'arrête, et un test pour le mois prochain.</pre>
+      </details>
+      <details class="prompt pr" id="p-36">
+        <summary class="prompt-bar"><span class="pn">36</span><span class="pt"><b>Tes clients qui reviennent, et ceux qui dorment</b><small>Une fois par trimestre.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> L'historique des achats : client, date, montant.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Je te joins l'historique des achats de mes clients : [FICHIER : CLIENT, DATE, MONTANT]. Les noms peuvent être remplacés par des numéros.
+
+Crée un tableau de bord qui range mes clients en 4 groupes : nouveaux, réguliers, en train de s'éloigner, endormis. Propose des seuils adaptés à mon rythme de vente et laisse-moi les modifier.
+
+Affiche pour chaque groupe : le nombre de clients, le chiffre d'affaires, la date du dernier achat.
+
+Ajoute la part de mon chiffre d'affaires faite par mes 3 plus gros clients, et une alerte si elle dépasse [SEUIL] %.
+
+Termine par la liste des 10 clients à recontacter en premier, avec la raison et une idée de message pour chacun.</pre>
+      </details>
+      <details class="prompt pr" id="p-37">
+        <summary class="prompt-bar"><span class="pn">37</span><span class="pt"><b>Ce que chaque offre te rapporte vraiment</b><small>Avant d'augmenter tes prix ou d'arrêter une offre.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> tes offres : prix, coûts directs, heures passées.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici mes offres : [NOM, PRIX HT, COÛTS DIRECTS, HEURES PASSÉES, NOMBRE DE VENTES SUR L'ANNÉE].
+
+Demande-moi ce qui manque, surtout les heures qu'on oublie : échanges, corrections, déplacements, administratif.
+
+Crée un tableau de bord :
+- la marge en euros et en pourcentage, par offre ;
+- ce que rapporte une heure de travail, par offre ;
+- la part de chaque offre dans mes ventes et dans ma marge ;
+- un curseur de prix et un curseur d'heures pour voir l'effet d'un changement.
+
+Signale l'offre qui se vend bien et rapporte peu, et celle qui rapporte et se vend peu. Montre les calculs. Ne me dis pas quoi faire : donne-moi les 3 questions que ces chiffres posent.</pre>
+      </details>
+    </section>
+    <p class="plus reveal">Claude crée ces tableaux dans une fenêtre à côté de la conversation. Si rien ne s'ouvre, va dans Paramètres, Capacités, et active « Créer et modifier des fichiers ». Avec un fichier Excel ou CSV déposé, ça marche aussi en gratuit.</p>
+    <p class="plus reveal">Retire les données dont Claude n'a pas besoin avant de déposer un export : téléphones, adresses, noms de particuliers.</p>
+    <div class="dossier reveal" id="prospection-vente"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#6d3fd4" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><div><h2>Ta prospection et tes ventes</h2><p><code>prospection-vente/</code> · 12 prompts</p></div></div>
+    <p class="reveal">Du premier message au client mécontent.</p>
+    <section class="fic reveal" id="f-prospection">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#6d3fd4" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>prospection.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/prospection.md" download aria-label="Télécharger prospection.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-38">
+        <summary class="prompt-bar"><span class="pn">38</span><span class="pt"><b>Trier une liste de prospects</b><small>Avant d'écrire à 200 personnes pour rien.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> ta liste d'entreprises, avec ce que tu sais d'elles.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici ma liste : [FICHIER : ENTREPRISE, ACTIVITÉ, TAILLE, VILLE, SITE, NOTES].
+
+À partir du client visé dans mon contexte, propose 5 critères de tri et leur importance. Attends mon accord.
+
+Classe ensuite chaque ligne en A (à contacter cette semaine), B (plus tard), C (à écarter), avec une raison en 10 mots au plus.
+
+Pour les A, ajoute l'information à vérifier avant de les contacter.
+
+Quand une donnée manque, écris « inconnu » : ne la devine pas. Rends-moi le fichier trié, et dis combien de lignes tu as classées dans chaque groupe.</pre>
+      </details>
+      <details class="prompt pr" id="p-39">
+        <summary class="prompt-bar"><span class="pn">39</span><span class="pt"><b>La fiche avant de contacter</b><small>5 minutes avant d'écrire ou d'appeler.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le nom de l'entreprise et son site.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Je veux contacter [NOM, FONCTION] chez [ENTREPRISE], site : [ADRESSE].
+
+Cherche sur le web et sur leur site ce qui m'aide à écrire un message utile :
+1. Ce qu'ils vendent, à qui, en 2 phrases.
+2. Ce qui a changé récemment : recrutement, ouverture, nouvelle offre, prise de parole.
+3. Le problème que mon offre pourrait régler chez eux, et l'indice qui te le fait penser.
+4. L'accroche : une phrase qui prouve que j'ai regardé.
+5. La raison de ne pas les contacter, s'il y en a une.
+
+Donne la source et la date de chaque information. Écris « supposition » quand c'en est une. Limite-toi aux informations professionnelles et publiques.</pre>
+      </details>
+      <details class="prompt pr" id="p-40">
+        <summary class="prompt-bar"><span class="pn">40</span><span class="pt"><b>Le mail à froid</b><small>Le premier contact, quand personne ne t'attend.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> la fiche du prospect, ou ce que tu sais de lui.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Prospect : [NOM, FONCTION, ENTREPRISE, CE QUE JE SAIS D'EUX].
+
+Écris un premier mail de 90 mots au plus :
+- objet de 5 mots au plus, comme un collègue l'écrirait ;
+- première phrase sur lui, avec un fait vérifiable ;
+- le problème, dit avec ses mots ;
+- ce que je fais, en une phrase, avec une preuve de mon contexte ;
+- une seule question facile à laquelle répondre.
+
+Interdits : « je me permets », « j'espère que vous allez bien », trois liens, une pièce jointe.
+
+Donne 2 versions, une qui part du problème, une qui part de l'actualité de l'entreprise. Ajoute en bas une ligne qui dit comment ne plus recevoir de message de ma part.</pre>
+      </details>
+      <details class="prompt pr" id="p-41">
+        <summary class="prompt-bar"><span class="pn">41</span><span class="pt"><b>Le message LinkedIn</b><small>Après une demande de contact acceptée, ou un commentaire.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> son profil, et la raison du contact.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Personne : [NOM, FONCTION, CE QU'ELLE PUBLIE]. Raison du contact : [COMMENTAIRE, POINT COMMUN, ÉVÉNEMENT, VISITE DE PROFIL].
+
+Écris :
+1. La note qui accompagne la demande de contact, 200 caractères au plus.
+2. Le premier message après acceptation, 60 mots au plus : pas d'offre, une question sincère sur son travail.
+3. La suite si elle répond avec intérêt : comment proposer un échange, sans forcer.
+4. La suite si elle répond « pas intéressé » : une phrase qui laisse une bonne impression.
+
+Écris comme on parle. Si la raison du contact est trop faible pour justifier un message, dis-le et propose plutôt un commentaire à laisser sous un de ses posts.</pre>
+      </details>
+      <details class="prompt pr" id="p-42">
+        <summary class="prompt-bar"><span class="pn">42</span><span class="pt"><b>La relance sans « je me permets »</b><small>Pas de réponse depuis quelques jours.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le premier message et sa date.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici mon premier message, envoyé le [DATE], resté sans réponse : [COLLE LE MESSAGE].
+
+Écris 3 relances, à 4, 10 et 20 jours. Chacune apporte quelque chose de nouveau :
+1. Une information ou un exemple utile, même s'il ne me répond jamais.
+2. Le même problème, vu sous un autre angle, avec une question plus simple.
+3. La clôture : je n'écris plus, et la porte reste ouverte.
+
+50 mots au plus. Ne dis jamais « je reviens vers vous », « avez-vous vu mon message », ni rien qui culpabilise.
+
+Dis-moi aussi ce qui, dans mon premier message, a pu empêcher la réponse, et comment tu l'aurais écrit.</pre>
+      </details>
+      <details class="prompt pr" id="p-43">
+        <summary class="prompt-bar"><span class="pn">43</span><span class="pt"><b>La trame d'appel</b><small>Avant une session de téléphone.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> qui tu appelles et ce que tu veux obtenir.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+J'appelle [TYPE DE PERSONNE] pour obtenir [RENDEZ-VOUS, INFORMATION, ACCORD].
+
+Écris une trame, pas un texte à réciter :
+- les 15 premières secondes : qui je suis, pourquoi lui, et la permission de continuer ;
+- 5 questions, de la plus facile à la plus importante ;
+- la phrase qui relie sa réponse à ce que je fais ;
+- la proposition de rendez-vous ;
+- les réponses à « pas le temps », « envoyez-moi un mail », « on a déjà quelqu'un », « c'est combien ? » ;
+- le message à laisser sur le répondeur, 20 secondes.
+
+Ensuite, joue le prospect : pressé, un peu sec, mais honnête. Attends mes réponses, et après l'échange dis-moi où je l'ai perdu.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-suivi-client">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#6d3fd4" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>suivi-client.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/suivi-client.md" download aria-label="Télécharger suivi-client.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-44">
+        <summary class="prompt-bar"><span class="pn">44</span><span class="pt"><b>Le brief avant un rendez-vous</b><small>La veille, ou dans la voiture.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> les échanges passés avec cette personne.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+J'ai rendez-vous avec [NOM, ENTREPRISE] le [DATE]. Voici nos échanges : [MAILS, NOTES, DEVIS].
+
+Prépare une page, pas plus :
+1. Où on en est, en 3 phrases.
+2. Ce qu'il veut, et ce qui l'inquiète, avec ses propres mots.
+3. Ce que j'ai promis, et ce qui n'est pas encore fait.
+4. Les 5 questions à poser.
+5. L'objection probable et comment y répondre.
+6. L'objectif du rendez-vous, et le repli si je ne l'obtiens pas.
+
+Mets en haut le point que je ne dois surtout pas oublier. Signale les contradictions entre les documents.</pre>
+      </details>
+      <details class="prompt pr" id="p-45">
+        <summary class="prompt-bar"><span class="pn">45</span><span class="pt"><b>Le compte rendu d'appel</b><small>Dans l'heure qui suit, tant que c'est frais.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> tes notes, ta dictée ou la transcription.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici mes notes ou la transcription de l'appel avec [NOM] : [COLLE OU JOINS].
+
+Rends-moi trois choses :
+
+A. Le compte rendu pour moi : la situation, le besoin, le budget et le délai s'ils ont été dits, les décideurs, les objections, le niveau d'intérêt et la phrase qui le montre.
+
+B. Le mail à lui envoyer, 120 mots au plus : ce que j'ai compris, ce qu'on a décidé, qui fait quoi pour quand.
+
+C. Ma liste d'actions, avec une date pour chacune.
+
+Ce qui n'a pas été dit s'écrit « non abordé ». Ne transforme pas une hésitation en accord.</pre>
+      </details>
+      <details class="prompt pr" id="p-46">
+        <summary class="prompt-bar"><span class="pn">46</span><span class="pt"><b>La proposition commerciale</b><small>Quand le client a dit « envoyez-moi quelque chose ».</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le compte rendu d'appel et tes prix.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici le compte rendu de l'échange et mes prix : [COLLE LES DEUX].
+
+Rédige une proposition de 2 pages au plus :
+1. Sa situation, avec ses mots, pour qu'il se dise « il a compris ».
+2. Ce qui change pour lui à la fin.
+3. Ce que je fais, étape par étape, avec les délais.
+4. Ce qui est compris, et ce qui ne l'est pas.
+5. Le prix. Deux options s'il y a une vraie différence entre elles.
+6. Ce que j'attends de lui.
+7. La prochaine étape, une seule.
+
+Utilise uniquement les prix, délais et engagements que je t'ai donnés. Là où il en manque un, écris [À VALIDER]. Avant de rédiger, liste-moi ces trous.</pre>
+      </details>
+      <details class="prompt pr" id="p-47">
+        <summary class="prompt-bar"><span class="pn">47</span><span class="pt"><b>Relancer un devis</b><small>Le devis est parti, le silence s'installe.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le devis, sa date, le dernier échange.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Devis envoyé le [DATE] à [NOM] pour [OBJET, MONTANT]. Dernier échange : [RÉSUMÉ OU MAIL].
+
+Dis-moi d'abord les 3 raisons les plus probables de son silence, d'après nos échanges, et ce qui te le fait penser.
+
+Écris ensuite une relance par raison, 70 mots au plus, qui aide la personne à décider au lieu de la presser : une précision, une option plus légère, une question sur le calendrier.
+
+Ajoute un message de clôture, à envoyer si rien ne bouge, qui me permette de classer le devis sans abîmer la relation.
+
+Aucune remise tant que je ne l'ai pas demandée.</pre>
+      </details>
+      <details class="prompt pr" id="p-48">
+        <summary class="prompt-bar"><span class="pn">48</span><span class="pt"><b>Répondre à « c'est trop cher »</b><small>Quand tu sens que tu vas baisser ton prix.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le message du client et ton offre.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Le client m'écrit : [COLLE SON MESSAGE]. Mon offre : [RÉSUMÉ ET PRIX].
+
+Avant de répondre, aide-moi à comprendre : trop cher par rapport à quoi ? Un concurrent, son budget, ce qu'il croit obtenir ? Donne-moi la question qui permet de le savoir.
+
+Prépare ensuite 3 réponses :
+A. Il compare : ce qui est différent, sans dénigrer personne.
+B. Il n'a pas le budget : une version réduite, en retirant du contenu, pas en baissant le prix.
+C. Il ne voit pas la valeur : le coût de son problème aujourd'hui, avec ses propres chiffres s'il m'en a donné.
+
+80 mots au plus chacune, ton calme. Dis-moi aussi dans quel cas il vaut mieux refuser ce client.</pre>
+      </details>
+      <details class="prompt pr" id="p-49">
+        <summary class="prompt-bar"><span class="pn">49</span><span class="pt"><b>Répondre à un client mécontent</b><small>Avant de répondre à chaud.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> son message, et les faits de ton côté.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Un client est mécontent : [COLLE SON MESSAGE]. Les faits de mon côté : [CE QUI S'EST PASSÉ].
+
+1. Dis-moi ce qu'il reproche vraiment, sous l'agacement.
+2. Sépare ce qui est fondé, ce qui ne l'est pas, et ce que je dois vérifier.
+3. Propose 2 solutions, avec ce que chacune me coûte.
+4. Écris la réponse : je reconnais le problème précis, je dis ce que je fais et pour quand, je m'arrête là. 120 mots au plus. Pas de justification en chaîne, pas de « nous sommes désolés pour la gêne occasionnée ».
+
+Si le message évoque un avocat, une assurance ou un remboursement contesté, ne rédige pas d'aveu : dis-moi de faire relire la réponse avant l'envoi.</pre>
+      </details>
+    </section>
+    <div class="callout reveal"><b>Écrire à un professionnel sans son accord préalable ?</b> Possible si ton message concerne son métier, s'il est informé et s'il peut refuser simplement, à chaque envoi. Pour un particulier, il faut son accord avant. <a href="https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel" target="_blank" rel="noopener">La règle de la CNIL</a>.</div>
+    <p class="plus reveal">Pour constituer ta liste : <a href="/ressources/prospects-google-maps">trouver des prospects sur Google Maps</a>.</p>
+    <div class="dossier reveal" id="skills-claude"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#0f8f7e" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><div><h2>Tes skills et tes réglages</h2><p><code>skills-claude/</code> · 6 prompts</p></div></div>
+    <p class="reveal">Pour ne plus copier-coller le même prompt.</p>
+    <section class="fic reveal" id="f-prompt-en-skill">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#0f8f7e" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>prompt-en-skill.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/prompt-en-skill.md" download aria-label="Télécharger prompt-en-skill.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-50">
+        <summary class="prompt-bar"><span class="pn">50</span><span class="pt"><b>Repérer ce que tu refais</b><small>Pour savoir quel prompt mérite de devenir une skill.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> la liste de ce que tu demandes à Claude chaque semaine.</div>
+<pre>Je veux savoir quelles tâches transformer en skill, c'est-à-dire en marche à suivre que tu appliques sans que je la recolle.
+
+Voici ce que je te demande souvent : [LISTE EN VRAC]. Si tu as accès à nos anciennes conversations, regarde aussi ce qui revient.
+
+Pour chaque tâche : combien de fois par mois, le temps passé, si les étapes sont toujours les mêmes, et si je peux dire en une minute que le résultat est bon.
+
+Garde uniquement celles qui cochent tout : fréquente, stable, vérifiable. Donne-moi les 3 premières à transformer, dans l'ordre, et dis-moi celles qui doivent rester de simples prompts.</pre>
+      </details>
+      <details class="prompt pr" id="p-51">
+        <summary class="prompt-bar"><span class="pn">51</span><span class="pt"><b>Transformer un prompt en skill</b><small>Un prompt te sert toutes les semaines.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le prompt, et un résultat dont tu étais content.</div>
+<pre>Transforme ce prompt en skill : [COLLE LE PROMPT].
+Voici un résultat dont j'étais content : [COLLE UN EXEMPLE].
+
+Pose-moi d'abord les questions qui te manquent : quand dois-tu t'en servir, qu'est-ce que je te fournis, à quoi ressemble un bon résultat, qu'est-ce que tu ne dois jamais faire.
+
+Crée ensuite la skill :
+- un nom court ;
+- une description qui dit ce qu'elle fait et les phrases qui doivent la déclencher ;
+- les étapes, dans l'ordre ;
+- le format du résultat, avec l'exemple ;
+- les limites, et ce que tu me demandes quand il manque une information.
+
+Une skill, une tâche. Donne-moi le fichier prêt à installer, et explique en 3 lignes comment l'ajouter à mon compte.</pre>
+      </details>
+      <details class="prompt pr" id="p-52">
+        <summary class="prompt-bar"><span class="pn">52</span><span class="pt"><b>Tester et corriger une skill</b><small>Juste après l'avoir installée, puis dès qu'elle dérape.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le nom de la skill.</div>
+<pre>Nous allons tester la skill [NOM].
+
+1. Écris 5 demandes : 3 qui doivent la déclencher, dites de façons différentes, et 2 qui y ressemblent mais ne doivent pas la déclencher.
+2. Traite les 3 premières avec la skill, l'une après l'autre.
+3. Compare chaque résultat avec l'exemple qu'elle contient : ce qui est bon, ce qui manque, ce qui est en trop.
+4. Propose les corrections, en montrant la phrase actuelle et la nouvelle.
+
+Ne rallonge pas la skill pour couvrir un cas rare. Quand je valide, donne-moi la version corrigée, et rappelle-moi de refaire les demandes 4 et 5 dans une nouvelle conversation, pour vérifier qu'elle ne se déclenche pas.</pre>
+      </details>
+    </section>
+    <section class="fic reveal" id="f-reglages">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#0f8f7e" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>reglages.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/reglages.md" download aria-label="Télécharger reglages.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-53">
+        <summary class="prompt-bar"><span class="pn">53</span><span class="pt"><b>Les consignes d'un projet</b><small>Quand tu ouvres un projet par client ou par sujet.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le sujet du projet et ses fichiers.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Je crée un projet Claude pour : [CLIENT, CAMPAGNE OU SUJET].
+
+Pose-moi 6 questions au plus, une par une, pour écrire ses consignes. Puis rédige-les, en 300 mots au plus :
+- à quoi sert ce projet, et ce qui n'y a pas sa place ;
+- qui lira ce que tu produis ;
+- les règles d'écriture et le format par défaut ;
+- les fichiers à lire en premier, et ce que chacun contient ;
+- ce que tu dois toujours me demander avant d'agir.
+
+Écris des règles que l'on peut vérifier. Donne ensuite la liste des fichiers à ajouter au projet, et ceux qu'il vaut mieux laisser dehors.</pre>
+      </details>
+      <details class="prompt pr" id="p-54">
+        <summary class="prompt-bar"><span class="pn">54</span><span class="pt"><b>Le ménage dans la mémoire</b><small>Tous les trois mois.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> rien, si la mémoire de Claude est activée.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Affiche tout ce que tu as retenu sur moi et mon entreprise, rangé par thème.
+
+Pour chaque élément, dis s'il est encore utile, s'il est peut-être périmé (ancien prix, projet terminé, ancien client) et s'il contredit mon-contexte.md.
+
+Pose-moi les questions une par une sur ce qui est douteux. Ensuite, propose la liste de ce qu'il faut garder, corriger et oublier, et attends mon accord avant de changer quoi que ce soit.
+
+Signale à part toute donnée sensible qui n'a rien à faire là : santé, mots de passe, informations personnelles d'un client.</pre>
+      </details>
+      <details class="prompt pr" id="p-55">
+        <summary class="prompt-bar"><span class="pn">55</span><span class="pt"><b>Programmer une tâche</b><small>Quand tu lances le même prompt chaque semaine (offre payante).</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> la tâche, le jour, l'heure.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Je veux que cette tâche se fasse toute seule : [TÂCHE], chaque [JOUR] à [HEURE].
+
+Avant de la programmer, vérifie avec moi :
+1. Où trouves-tu les informations ? Boîte mail, agenda, dossier en ligne : dis-moi ce qui doit être connecté.
+2. À quoi ressemble le résultat, et où dois-je le trouver ?
+3. Que fais-tu s'il n'y a rien de nouveau ? Je préfère une ligne qui le dit à un rapport inventé.
+4. Qu'est-ce que tu ne fais jamais sans moi ? N'envoie aucun message : prépare des brouillons.
+
+Fais un essai maintenant avec les données d'aujourd'hui. Quand le résultat me convient, propose-moi la tâche planifiée à valider.</pre>
+      </details>
+    </section>
+    <p class="plus reveal">Une skill est une marche à suivre que Claude applique tout seul quand la demande s'y prête. Le mode d'emploi complet : <a href="/blog/skills-claude">les skills de Claude, expliquées</a>.</p>
+    <p class="plus reveal">Les skills et la mémoire existent aussi en gratuit. Les tâches planifiées demandent une offre payante.</p>
+    <div class="dossier reveal" id="bilan-annuel"><svg class="ic" viewBox="0 0 24 20" aria-hidden="true"><path fill="#857970" d="M2 0h7l2.5 3H22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/></svg><div><h2>Ton bilan et ton plan 2027</h2><p><code>bilan-annuel/</code> · 5 prompts</p></div></div>
+    <p class="reveal">Une heure pour regarder derrière, une heure pour décider.</p>
+    <section class="fic reveal" id="f-plan-2027">
+      <div class="fic-t"><svg class="ic f" viewBox="0 0 16 20" aria-hidden="true"><path fill="#857970" d="M1.5 0H10l6 6v12.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 18.500v-17A1.500 1.500 0 0 1 1.500 0z"/><path fill="#fff" opacity=".55" d="M10 0l6 6h-6z"/></svg><h3>plan-2027.md</h3><a href="/ressources/coffre-a-prompts-claude/fichiers/plan-2027.md" download aria-label="Télécharger plan-2027.md">Télécharger</a></div>
+      <details class="prompt pr" id="p-56">
+        <summary class="prompt-bar"><span class="pn">56</span><span class="pt"><b>Le bilan de l'année</b><small>En une heure, au calme.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> tes chiffres de l'année, et ton agenda si tu l'as sous la main.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Aide-moi à faire le bilan de mon année 2026. Voici mes chiffres : [CHIFFRE D'AFFAIRES, NOMBRE DE CLIENTS, OFFRES VENDUES, CE QUE TU AS].
+
+Interroge-moi, une question à la fois : la vente dont je suis fier, celle que j'aurais dû refuser, ce qui a amené des clients, ce qui m'a pris du temps pour rien, ce que j'ai repoussé toute l'année, le moment où j'ai failli arrêter.
+
+Relance-moi quand je reste vague.
+
+Rends ensuite une page : les faits, ce qui a marché et pourquoi, ce qui n'a pas marché et pourquoi, les 3 leçons. Appuie chaque leçon sur un chiffre ou sur une de mes réponses. Ne transforme pas un échec en réussite pour me faire plaisir.</pre>
+      </details>
+      <details class="prompt pr" id="p-57">
+        <summary class="prompt-bar"><span class="pn">57</span><span class="pt"><b>Garder, arrêter, commencer</b><small>Juste après le bilan.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le bilan, et la liste de tout ce que tu fais.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici tout ce que je fais dans mon entreprise : [OFFRES, CANAUX, OUTILS, RÉUNIONS, TÂCHES].
+
+À partir de mon bilan, range chaque ligne : garder, arrêter, confier à quelqu'un, automatiser, à trancher.
+
+Pour chacune : le temps qu'elle me prend, ce qu'elle rapporte, et ce qui se passe si je l'arrête pendant un mois.
+
+Règle : pour chaque chose que je commence, j'en arrête une. Si je n'arrête rien, dis-le-moi clairement.
+
+Termine par les 3 arrêts les plus évidents, avec le message à envoyer aux personnes concernées.</pre>
+      </details>
+      <details class="prompt pr" id="p-58">
+        <summary class="prompt-bar"><span class="pn">58</span><span class="pt"><b>Le cap 2027</b><small>Quand tu as dix objectifs, donc aucun.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> ce que tu veux, en vrac.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Ce que je voudrais en 2027 : [EN VRAC : ENVIES, CHIFFRES, CE QUE TU NE VEUX PLUS].
+
+Aide-moi à choisir un seul cap.
+
+1. Relève les contradictions : ce que je ne peux pas avoir en même temps.
+2. Propose 3 caps possibles, avec ce que chacun m'oblige à abandonner.
+3. Pose-moi les questions qui permettent de trancher.
+
+Une fois le cap choisi, écris-le en une phrase, avec un chiffre et une date. Puis fais le calcul à l'envers : combien de clients, de devis, de rendez-vous et de contacts par mois, à partir de mes vrais taux. S'il m'en manque un, utilise [À MESURER] et dis comment l'obtenir. Dis-moi si le calcul est tenable avec mes heures disponibles.</pre>
+      </details>
+      <details class="prompt pr" id="p-59">
+        <summary class="prompt-bar"><span class="pn">59</span><span class="pt"><b>La feuille de route du trimestre</b><small>Au début de chaque trimestre.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> le cap, et tes heures disponibles par semaine.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Mon cap : [CAP]. J'ai [NOMBRE] heures par semaine pour y travailler, en dehors des clients.
+
+Construis la feuille de route des 3 prochains mois :
+- 3 chantiers au plus, chacun avec un résultat que l'on peut constater ;
+- pour chaque chantier : les étapes, la durée, la première action (moins de 30 minutes) ;
+- le calendrier semaine par semaine, avec une semaine vide par mois pour les imprévus ;
+- ce que je ne fais pas ce trimestre.
+
+Additionne les heures. Si ça dépasse ce que j'ai, retire un chantier au lieu de tasser. Présente le tout dans un tableau que je peux modifier.</pre>
+      </details>
+      <details class="prompt pr" id="p-60">
+        <summary class="prompt-bar"><span class="pn">60</span><span class="pt"><b>La revue du mois</b><small>Le dernier vendredi du mois, 20 minutes.</small></span><span class="acts"><span class="voir"></span><button class="copy" type="button">Copier</button></span></summary>
+        <div class="fournir"><b>À fournir :</b> la feuille de route et tes chiffres du mois.</div>
+<pre>Lis d'abord mon-contexte.md (mon offre, mes clients, mon ton). S'il manque, demande-le-moi avant de commencer.
+
+Voici ma feuille de route et mes chiffres du mois : [COLLE OU JOINS LES DEUX].
+
+Fais la revue avec moi :
+1. Ce qui était prévu, ce qui est fait, l'écart. Sans commentaire.
+2. Pose-moi une question sur chaque écart, et attends ma réponse.
+3. Dis si le cap reste le bon, ou si un fait nouveau le remet en cause.
+4. Propose les 3 priorités du mois prochain et ce que je retire de la liste.
+
+Si un chantier est repoussé pour la deuxième fois, demande-moi si je dois le réduire, le confier ou l'abandonner. Termine par la première action de lundi matin.</pre>
+      </details>
+    </section>
+    <h2 class="reveal" id="commencer">Par où commencer</h2>
+    <p class="reveal">Pas 60 prompts : trois. Choisis ta situation, fais-les dans l'ordre.</p>
+    <div class="reveal"><table class="matrix depart">
+      <thead><tr><th>Ta situation</th><th>Tes 3 premiers prompts</th></tr></thead>
+      <tbody>
+        <tr><td>On ne comprend pas ce que je vends</td><td><span><a href="#p-1">1. À qui parle ta page d'accueil</a></span><span><a href="#p-2">2. Les mots exacts de tes clients</a></span><span><a href="#p-7">7. Trouver le contre-pied</a></span></td></tr>
+        <tr><td>Je publie, et rien ne se passe</td><td><span><a href="#p-3">3. Ton style, tiré de 5 contenus</a></span><span><a href="#p-11">11. Chaîne 1/4 : l'idée</a></span><span><a href="#p-35">35. Tes posts LinkedIn</a></span></td></tr>
+        <tr><td>J'écris à des prospects, silence</td><td><span><a href="#p-39">39. La fiche avant de contacter</a></span><span><a href="#p-40">40. Le mail à froid</a></span><span><a href="#p-42">42. La relance sans « je me permets »</a></span></td></tr>
+        <tr><td>Mes devis restent sans réponse</td><td><span><a href="#p-33">33. Tes devis en cours</a></span><span><a href="#p-47">47. Relancer un devis</a></span><span><a href="#p-5">5. La table des objections</a></span></td></tr>
+        <tr><td>Je lance une campagne</td><td><span><a href="#p-23">23. 5 angles pour la même offre</a></span><span><a href="#p-22">22. 10 accroches</a></span><span><a href="#p-8">8. L'avocat du diable</a></span></td></tr>
+        <tr><td>Je pilote au feeling</td><td><span><a href="#p-31">31. Tes ventes du mois</a></span><span><a href="#p-32">32. Ta trésorerie sur 13 semaines</a></span><span><a href="#p-37">37. Ce que chaque offre te rapporte vraiment</a></span></td></tr>
+        <tr><td>Je prépare 2027</td><td><span><a href="#p-56">56. Le bilan de l'année</a></span><span><a href="#p-58">58. Le cap 2027</a></span><span><a href="#p-59">59. La feuille de route du trimestre</a></span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout win reveal"><b>Un prompt te sert toutes les semaines ?</b> Fais-en une skill avec le <a href="#p-51">51. Transformer un prompt en skill</a>. Claude l'applique ensuite sans que tu le recolles.</div>
+    <h2 class="reveal" id="garde-fous">Ce qui reste à toi</h2>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Relire ce qui porte ton nom</h3><p>Claude sort la première version. Un mail, une pub, un devis : tu relis avant l'envoi.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Vérifier les chiffres et les faits</h3><p>Les prompts lui demandent d'écrire [À VÉRIFIER] plutôt que d'inventer. Il peut quand même se tromper : contrôle les totaux et les sources.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Protéger les données de tes clients</h3><p>Pas de mot de passe, pas de donnée de santé, pas d'information personnelle inutile. Sur une offre individuelle, regarde dans les réglages de confidentialité si tes conversations servent à entraîner les modèles.</p></div></div>
+    </div>
+    <p class="plus reveal">Tu veux un Claude moins complaisant dans toutes tes conversations ? <a href="/ressources/prompt-claude-honnete">Le prompt qui le rend honnête</a>.</p>
+    <h2 class="reveal" id="telecharger">Télécharge le coffre complet</h2>
+    <p class="reveal">Un dossier compressé, avec les 7 dossiers, le contexte à remplir, les règles et la méthode. Double-clique dessus pour le décompresser. Les fichiers en .md sont de simples textes : ils s'ouvrent avec le Bloc-notes ou TextEdit.</p>
+    <div class="packs reveal"><a class="pack" href="/ressources/coffre-a-prompts-claude/fichiers/coffre-a-prompts-noesisai.zip" download>Télécharger les 60 prompts · .zip</a><a class="pack sec" href="/ressources/coffre-a-prompts-claude/fichiers/mon-contexte.md" download>Seulement mon-contexte.md</a></div>
+    <div class="etapes reveal">
+      <div class="etape"><div class="etape-n">1</div><div><h3>Ce soir</h3><p>Remplis mon-contexte.md avec le prompt d'interview.</p></div></div>
+      <div class="etape"><div class="etape-n">2</div><div><h3>Demain</h3><p>Lance le premier prompt de ta situation, et corrige le contexte si le résultat sonne faux.</p></div></div>
+      <div class="etape"><div class="etape-n">3</div><div><h3>Dans deux semaines</h3><p>Garde les 3 prompts que tu as vraiment utilisés, et transforme le meilleur en skill.</p></div></div>
+    </div>
+    <script>
+      (function(){
+        document.querySelectorAll('.prompt .copy').forEach(function(btn){
+          btn.addEventListener('click', function(ev){
+            ev.preventDefault(); ev.stopPropagation();
+            var text = btn.closest('.prompt').querySelector('pre').textContent;
+            var done = function(){ btn.textContent = 'Copié ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = 'Copier'; btn.classList.remove('done'); }, 1700); };
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); }); }
+            else { fallback(text, done); }
+          });
+        });
+        document.querySelectorAll('.prompt .dl').forEach(function(a){ a.addEventListener('click', function(ev){ ev.stopPropagation(); }); });
+        function fallback(text, done){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+        /* un lien vers un prompt (#p-12) l'ouvre */
+        function ouvre(){ var d = /^#p-\d+$/.test(location.hash) && document.querySelector(location.hash); if (d) { d.open = true; } }
+        window.addEventListener('hashchange', ouvre); ouvre();
+      })();
+    </script>
+
+    <!-- lien service noesisai.fr -->
+    <div class="callout reveal"><b>Tu veux que ton équipe s'en serve vraiment ?</b> C'est notre métier chez NoesisAI : écrire le contexte avec toi, adapter les prompts à ton activité, former ceux qui les utilisent. <a href="/formation-ia" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Voir notre formation IA</a>.</div>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/prompt-claude-honnete" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Le prompt système qui rend Claude brutalement honnête</a></li>
+    <li><a href="/ressources/10-projets-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">10 Projets à monter dans Claude ce week-end</a></li>
+    <li><a href="/ressources/llm-council" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Force Claude à te dire la vérité, pas à te flatter</a></li>
+    <li><a href="/ressources/loop-claude-3-prompts" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Le loop Claude qui corrige son propre travail (les 3 prompts)</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0,rootMargin:'1000000px 0px 0px 0px'});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>
