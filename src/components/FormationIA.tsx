@@ -121,12 +121,12 @@ export function FormationIA() {
         <p className="text-center font-display text-sm font-medium uppercase tracking-wider text-slate-500">
           {f.referencesTitle}
         </p>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {f.references.map((r) => (
-            <li key={r.name} className="flex flex-col items-center rounded-2xl bg-[#f7f6fb] px-5 py-4 text-center">
+            <li key={r.name} className="flex flex-col items-center rounded-2xl bg-[#f7f6fb] px-4 py-4 text-center sm:last:odd:col-span-2 lg:last:odd:col-span-1">
               {r.logo ? (
                 <span className="flex h-9 items-center gap-2">
-                  <img src={r.logo} alt={r.name} className="h-9 max-w-[10rem] object-contain opacity-80 invert" />
+                  <img src={r.logo} alt={r.name} className="h-9 max-w-[8.5rem] object-contain opacity-80 invert" />
                   {r.label && <span className="font-display text-base font-semibold tracking-tight">{r.label}</span>}
                 </span>
               ) : (

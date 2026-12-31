@@ -1723,6 +1723,94 @@ export const CAS_CLIENTS: CasClient[] = [
     ],
   },
   {
+    slug: "ncmo",
+    nom: "NCMO",
+    logo: { src: `${L}/ncmo.png`, ratio: 4.09 },
+    resume:
+      "Formation à Claude d'un maître d'œuvre spécialisé dans la réparation de bâtiments fissurés : comptes rendus de chantier, dossiers de consultation, devis et e-mails préparés par l'IA, avec sa méthode et ses modèles.",
+    secteur: "Maîtrise d'œuvre",
+    pays: "France",
+    statut: "En cours",
+    site: "https://ncmo.fr/",
+    services: ["Formation IA", "Claude"],
+    outils: ["Claude", "Google Calendar", "Excel", "Word", "Dropbox"],
+    parties: [
+      {
+        type: "texte",
+        titre: "Contexte",
+        texte:
+          "NCMO est un maître d'œuvre et expert en réparation de bâtiments fissurés, dans le Var et les Alpes-Maritimes : diagnostic, suivi des fissures, dossiers de consultation et suivi de travaux.\n\nSon dirigeant utilisait déjà Claude pour ses comptes rendus et ses dossiers de consultation. Il a fait appel à NoesisAI pour **structurer cet usage** et confier à l'IA la préparation de ses documents récurrents, tout en gardant la main sur chaque envoi.",
+      },
+      {
+        type: "liste",
+        titre: "Problématique",
+        ton: "probleme",
+        points: [
+          "Plusieurs chantiers suivis dans **une même conversation**, ce qui diluait le contexte et la précision des réponses",
+          "Des documents **déplacés à la main** entre le serveur de fichiers et Claude",
+          "Des **comptes rendus de chantier** longs à produire à partir des notes manuscrites et des photos",
+          "Une méthode de travail à réexpliquer à l'IA à chaque nouvelle demande",
+        ],
+      },
+      {
+        type: "liste",
+        titre: "Format de l'accompagnement",
+        points: [
+          "Accompagnement **individuel**, en visio, démarré en décembre 2026",
+          "Chaque séance mêle **formation et mise en place**, directement sur ses dossiers réels",
+          "Une plateforme de formation dédiée pour retrouver les séances",
+        ],
+      },
+      {
+        type: "blocs",
+        titre: "Ce qui a été mis en place",
+        numerote: true,
+        blocs: [
+          {
+            titre: "Un contexte d'entreprise partagé",
+            points: [
+              "Un dossier de référence qui décrit l'activité, les méthodes et les modèles de documents",
+              "Accessible à Claude **depuis l'ordinateur, le téléphone ou la tablette**",
+            ],
+          },
+          {
+            titre: "Un projet Claude par chantier",
+            points: [
+              "Chaque projet est relié au dossier du chantier, avec une description de son arborescence",
+              "La même structure sert de modèle pour les nouveaux chantiers",
+            ],
+          },
+          {
+            titre: "Comptes rendus de chantier",
+            points: [
+              "Une **skill dédiée** récupère les notes et les photos, puis prépare le compte rendu",
+              "Elle reprend les points en suspens des réunions précédentes, prépare l'e-mail d'envoi et note la prochaine réunion dans l'agenda",
+              "Une **tâche planifiée** lance cette préparation après la réunion hebdomadaire, en phase de test",
+            ],
+          },
+          {
+            titre: "Dossiers de consultation, devis et e-mails",
+            points: [
+              "Méthode et exemples documentés pour les **CCTP** et les **DPGF**",
+              "Devis préparés dans son logiciel métier à partir de sa base d'articles : il fixe les prix et relit",
+              "Brouillons d'e-mails à son ton, avec sa signature",
+            ],
+          },
+        ],
+      },
+      {
+        type: "liste",
+        titre: "Principes de l'accompagnement",
+        ton: "resultat",
+        points: [
+          "**Rien ne part sans relecture** : les e-mails restent des brouillons, et le PDF final n'est généré qu'après validation",
+          "**Suppression de fichiers soumise à son accord**",
+          "**Construit sur ses vrais dossiers**, pas sur des exemples génériques",
+        ],
+      },
+    ],
+  },
+  {
     slug: "acces-sante",
     nom: "Accès Santé",
     logo: { src: `${L}/acces-sante.png`, ratio: 3.22, fond: "#2176ff" },

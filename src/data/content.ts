@@ -53,6 +53,8 @@ export const CLIENT_LOGOS: { name: string; src: string; label?: string }[] = [
   { name: "Abeille Assurances", src: "/logos/clients/abeille-assurances-w.png" },
   { name: "CCI Paris Île-de-France", src: "/logos/clients/cci-paris-w.png" },
   { name: "Sygma France", src: "/logos/clients/sygma-w.png", label: "Sygma" },
+  { name: "Trolem", src: "/logos/clients/trolem-w.png" },
+  { name: "NCMO", src: "/logos/clients/ncmo-w.png" },
 ];
 
 export const PROBLEM = {
@@ -241,9 +243,13 @@ export const LEAD_MAGNET = {
 
 export const TESTIMONIALS = {
   badge: "Avis clients",
-  /** Note moyenne affichée avec les étoiles. */
-  /** Note publique vérifiable : la fiche Sortlist (4,95/5, 8 avis au 29/12/2026). À remplacer par la note Google dès qu'elle existe. */
-  rating: { value: 4.9, outOf: 5, label: "8 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
+  /** Notes moyennes affichées avec les étoiles, publiques et vérifiables :
+      fiche Google (5/5, 3 avis au 31/12/2026) et fiche Sortlist (4,95/5, 8 avis au 29/12/2026).
+      À mettre à jour ici quand la note ou le nombre d'avis change. */
+  ratings: [
+    { value: 5, outOf: 5, label: "3 avis clients sur Google", source: "https://www.google.com/maps?cid=14826319970365708272", plateforme: "Google" },
+    { value: 4.9, outOf: 5, label: "8 avis clients sur Sortlist", source: "https://www.sortlist.fr/agency/noesisai", plateforme: "Sortlist" },
+  ],
   /** Badges à lauriers (texte libre ; la partie `strong` est en gras). */
   badges: [
     { text: "Plus de 40 projets", strong: "IA livrés" },
@@ -554,6 +560,7 @@ export const FORMATION = {
     { name: "Abeille Assurances", detail: "Cockpit IA d'une agence générale", logo: "/logos/clients/abeille-assurances-w.png", label: "" },
     { name: "CCI Paris Île-de-France", detail: "Journée « L'IA en usage professionnel »", logo: "/logos/clients/cci-paris-w.png", label: "" },
     { name: "Sygma France", detail: "Coaching de l'équipe de direction sur Claude", logo: "/logos/clients/sygma-w.png", label: "Sygma France" },
+    { name: "NCMO", detail: "Accompagnement d'un maître d'œuvre sur Claude", logo: "/logos/clients/ncmo-w.png", label: "" },
   ],
   formats: {
     title: "Deux façons de vous former",
@@ -729,6 +736,19 @@ export const PROJETS = {
         "Classification IA des mails, matching IA sur le vivier, préqualification par agent vocal, CRM et ATS en Kanban, veille marché, le tout hébergé au Canada et conforme à la Loi 25.",
     },
     {
+      client: "Trolem",
+      network: ["/apps/twenty.svg", "/apps/n8n.svg", "/apps/openai.svg"],
+      sector: "E-commerce · chariots de golf électriques",
+      country: "France",
+      logo: "/logos/clients/trolem-w.png",
+      categories: ["Automatisation"],
+      tags: ["E-commerce", "CRM IA", "n8n"],
+      summary: "Un CRM où les prospects et clients de chaque canal arrivent tout seuls, triés par l'IA, avec des relances automatiques.",
+      before: "Des prospects et des clients arrivant par plusieurs canaux, à réunir au même endroit sans ressaisie.",
+      solution:
+        "Un CRM Twenty structuré autour de l'activité de Trolem et des automatisations n8n sur un serveur dédié : l'IA trie les e-mails et les formulaires, les contacts de chaque canal remontent dans le CRM et les relances partent automatiquement.",
+    },
+    {
       client: "ASG Domotique",
       network: ["/apps/phone.svg", "/apps/n8n.svg", "/apps/pennylane.svg", "/apps/google-calendar.svg"],
       sector: "Domotique & bornes de recharge",
@@ -789,6 +809,19 @@ export const PROJETS = {
       before: "Reportings et analyses de coûts faits à la main, à partir d'extractions et de fichiers Excel.",
       solution:
         "Accompagnement individuel à distance : cadrage des cas d'usage, Projects et Skills (dont une skill d'analyse des taux de change), ateliers sur ses données réelles.",
+    },
+    {
+      client: "NCMO",
+      network: ["/apps/claude.svg", "/apps/google-calendar.svg", "/apps/microsoft-excel.svg"],
+      sector: "Maîtrise d'œuvre",
+      country: "France",
+      logo: "/logos/clients/ncmo-w.png",
+      categories: ["Formation"],
+      tags: ["Accompagnement individuel", "Claude", "BTP"],
+      summary: "Un maître d'œuvre formé à Claude pour préparer ses comptes rendus de chantier, ses dossiers de consultation et ses devis.",
+      before: "Un usage de Claude déjà installé mais éparpillé, et des comptes rendus de chantier longs à produire.",
+      solution:
+        "Accompagnement individuel en cours, en visio : un contexte d'entreprise partagé, un projet Claude par chantier et des skills pour les comptes rendus, les dossiers de consultation et les devis, toujours relus avant envoi.",
     },
     {
       client: "Abeille Assurances",

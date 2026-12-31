@@ -265,27 +265,44 @@ const AVATAR_LOGOS = ["Muller", "Sygma France", "Abeille Assurances", "ISCI Inte
   .map((n) => CLIENT_LOGOS.find((l) => l.name === n))
   .filter((l): l is (typeof CLIENT_LOGOS)[number] => Boolean(l));
 
-/** Petit badge d'avis (pastilles clients + étoiles + note), cliquable vers la section avis. */
+/** Logo « G » de Google, aux couleurs d'origine. */
+function GoogleG({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden>
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+    </svg>
+  );
+}
+
+/** Petit badge d'avis (pastilles clients + étoiles + notes Google et Sortlist), cliquable vers la section avis.
+    Sur téléphone, les pastilles disparaissent pour laisser la place aux deux notes. */
 export function RatingPill() {
-  const r = TESTIMONIALS.rating;
   return (
     <a
       href="#avis"
-      className="group inline-flex items-center gap-3 rounded-full border border-black/5 bg-white/80 py-1.5 pl-1.5 pr-4 shadow-[0_10px_30px_-16px_rgba(76,29,149,0.45)] backdrop-blur transition-transform hover:-translate-y-0.5"
+      className="group inline-flex items-center gap-3 rounded-full border border-black/5 bg-white/80 py-2 pl-4 pr-4 sm:py-1.5 sm:pl-1.5 shadow-[0_10px_30px_-16px_rgba(76,29,149,0.45)] backdrop-blur transition-transform hover:-translate-y-0.5"
     >
-      <span className="flex -space-x-1.5">
+      <span className="hidden -space-x-1.5 sm:flex">
         {AVATAR_LOGOS.slice(0, 4).map((l) => (
           <span key={l.name} className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white shadow-[0_4px_10px_-4px_rgba(30,20,60,0.35)] ring-1 ring-black/5">
             <img src={l.src} alt={`Logo ${l.name}`} className="h-5 w-5 object-contain opacity-85 invert" />
           </span>
         ))}
       </span>
-      <span className="flex flex-col items-start leading-tight">
-        <Stars value={r.value} outOf={r.outOf} className="text-sm" />
-        <span className="mt-0.5 font-display text-xs text-slate-600">
-          <strong className="font-semibold text-[#0b0b0f]">{r.value.toLocaleString("fr-FR")}/{r.outOf}</strong> · avis {r.plateforme}
+      {TESTIMONIALS.ratings.map((r, i) => (
+        <span key={r.plateforme} className={`flex items-center gap-2 ${i > 0 ? "border-l border-black/10 pl-3" : ""}`}>
+          {r.plateforme === "Google" && <GoogleG className="h-5 w-5 shrink-0" />}
+          <span className="flex flex-col items-start leading-tight">
+            <Stars value={r.value} outOf={r.outOf} className="text-sm" />
+            <span className="mt-0.5 whitespace-nowrap font-display text-xs text-slate-600">
+              <strong className="font-semibold text-[#0b0b0f]">{r.value.toLocaleString("fr-FR")}/{r.outOf}</strong> · avis {r.plateforme}
+            </span>
+          </span>
         </span>
-      </span>
+      ))}
     </a>
   );
 }
@@ -309,7 +326,7 @@ export function TestimonialsSection({ headingAs }: { headingAs?: "h1" | "h2" } =
 
       {/* Note globale + distinctions */}
       <Reveal className="mt-10 flex flex-col items-center gap-6">
-        <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-5">
+        <div className="flex flex-col items-center gap-5 lg:flex-row lg:gap-8">
           {/* Pastilles rondes des clients, façon Trustpilot */}
           <div className="flex -space-x-2.5">
             {AVATAR_LOGOS.map((l) => (
@@ -325,15 +342,23 @@ export function TestimonialsSection({ headingAs }: { headingAs?: "h1" | "h2" } =
               +{Math.max(0, CLIENT_LOGOS.length - AVATAR_LOGOS.length)}
             </span>
           </div>
-          <span className="font-display text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">
-            {t.rating.value.toLocaleString("fr-FR")}
-            <span className="text-2xl text-slate-400 sm:text-3xl"> / {t.rating.outOf}</span>
-          </span>
-          <div className="flex flex-col items-center sm:items-start">
-            <Stars value={t.rating.value} outOf={t.rating.outOf} className="text-2xl" />
-            <a href={t.rating.source} target="_blank" rel="noopener noreferrer" className="mt-1 text-sm text-slate-500 underline decoration-black/20 underline-offset-4 hover:text-[#0b0b0f] hover:decoration-brand-600">
-              {t.rating.label}
-            </a>
+          {/* Une note par plateforme, Google en premier */}
+          <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-8">
+            {t.ratings.map((r, i) => (
+              <div key={r.plateforme} className={`flex items-center gap-4 ${i > 0 ? "sm:border-l sm:border-black/10 sm:pl-8" : ""}`}>
+                <span className="whitespace-nowrap font-display text-5xl font-semibold tracking-[-0.04em]">
+                  {r.value.toLocaleString("fr-FR")}
+                  <span className="text-2xl text-slate-400"> / {r.outOf}</span>
+                </span>
+                <div className="flex flex-col items-start">
+                  <Stars value={r.value} outOf={r.outOf} className="text-2xl" />
+                  <a href={r.source} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 whitespace-nowrap text-sm text-slate-500 underline decoration-black/20 underline-offset-4 hover:text-[#0b0b0f] hover:decoration-brand-600">
+                    {r.plateforme === "Google" && <GoogleG className="h-3.5 w-3.5 shrink-0" />}
+                    {r.label}
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
         {filled(t.badges) && (

@@ -28,7 +28,7 @@ const DEPUIS_PROJETS = { retour: "/projets" };
 type Filter = ProjectCategory;
 const FILTERS: Filter[] = PROJECT_CATEGORIES;
 /** Nombre maximum de projets affichés par catégorie. */
-const MAX_PER_CATEGORY: Record<ProjectCategory, number> = { Applications: 4, Automatisation: 3, Formation: 3 };
+const MAX_PER_CATEGORY: Record<ProjectCategory, number> = { Applications: 4, Automatisation: 4, Formation: 4 };
 
 const COVER_STYLE: Record<ProjectCategory, { bg: string; icon: string }> = {
   Applications: { bg: "from-[#ede9fe] via-[#f5f3ff] to-[#e0e7ff]", icon: "▦" },
