@@ -1847,19 +1847,19 @@ export const CAS_CLIENTS: CasClient[] = [
     nom: "Trolem",
     logo: { src: `${L}/trolem.png`, ratio: 4.78 },
     resume:
-      "Accompagnement de bout en bout : installation d'un serveur (VPS) et de N8N, mise en place d'un CRM Twenty et automatisations qui font remonter tous les prospects et clients de chaque canal, avec relances automatiques.",
-    secteur: "Équipement de golf",
+      "Un CRM IA pour un e-commerçant : les prospects et clients de chaque canal arrivent tout seuls dans un CRM Twenty, l'IA trie et résume leurs demandes, et les relances partent automatiquement.",
+    secteur: "E-commerce · Golf",
     pays: "France",
     statut: "Livré",
     site: "https://trolem.fr/",
-    services: ["Intégration CRM", "Automatisation N8N"],
-    outils: ["Twenty", "N8N", "VPS"],
+    services: ["CRM IA", "Automatisation N8N"],
+    outils: ["Twenty", "N8N", "OpenAI", "VPS"],
     parties: [
       {
         type: "texte",
         titre: "Contexte",
         texte:
-          "Trolem conçoit et commercialise des chariots de golf électriques (gammes eTITAN, eLITE, NOX…). Prospects et clients arrivent par plusieurs canaux : l'enjeu est de tout réunir au même endroit, sans ressaisie, et de ne laisser aucun contact sans suite.",
+          "Trolem conçoit et commercialise des chariots de golf électriques (gammes eTITAN, eLITE, NOX…), avec des boutiques en ligne et un réseau de revendeurs. Prospects et clients arrivent par plusieurs canaux : l'enjeu est de tout réunir au même endroit, sans ressaisie, et de ne laisser aucun contact sans suite.",
       },
       {
         type: "blocs",
@@ -1879,6 +1879,15 @@ export const CAS_CLIENTS: CasClient[] = [
             points: [
               "Mise en place d'un **CRM Twenty**, structuré autour de l'activité de Trolem",
               "Un seul endroit pour suivre chaque prospect et chaque client",
+            ],
+          },
+          {
+            titre: "Tri par l'IA",
+            points: [
+              "Les **e-mails** et les **formulaires du site** sont lus par l'IA, qui écarte les publicités et les notifications",
+              "Chaque demande est **classée** (prospect, demande client, commande) et les formulaires sont **résumés**, qu'ils soient en français, anglais, allemand, espagnol ou italien",
+              "Les fiches existantes sont complétées **sans doublon et sans rien écraser**",
+              "**Ni nom ni coordonnées** ne sont transmis à l'IA pour ce tri",
             ],
           },
           {
