@@ -527,7 +527,7 @@ export const FORMATION = {
   titleAccent: "et récupérez jusqu'à 10 h par semaine.",
   subtitle:
     "Un accompagnement de 3 mois, en présentiel ou à distance, pour maîtriser les bases, automatiser vos tâches avec des skills et construire le second cerveau de votre entreprise.",
-  chips: ["3 mois d'accompagnement", "Présentiel ou distanciel", "Sur vos cas réels"],
+  chips: ["3 mois d'accompagnement", "Présentiel ou distanciel", "Sur vos cas réels", "Finançable par votre OPCO"],
   toolsTitle: "Les outils IA sur lesquels nous vous formons",
   tools: [
     { name: "Claude", logo: "/outils/claude.svg" },
@@ -1102,11 +1102,15 @@ export const PAGES: Record<"logiciel" | "automatisation" | "formation", ServiceP
     rules: { title: "", subtitle: "", items: [] },
     projects: { title: "Ils se sont formés avec nous", subtitle: "Formations et accompagnements réalisés." },
     faq: {
-      title: "Vos questions sur la formation",
+      title: "Formation IA pour PME et dirigeants : vos questions",
       items: [
         {
           q: "À qui s'adresse le Cockpit IA ?",
           a: "Aux dirigeants, managers et équipes qui veulent utiliser l'IA au quotidien sans être techniciens : direction, finance, commercial, administratif, RH… Nous l'avons déjà mené avec un directeur financier, une dirigeante d'agence d'assurance ou l'équipe de direction d'une entreprise de conseil.",
+        },
+        {
+          q: "Comment financer la formation ?",
+          a: "Le Cockpit IA est finançable par l'OPCO de votre entreprise : la formation est portée par un organisme de formation, ce qui permet de demander sa prise en charge. Le montant pris en charge dépend de votre OPCO et de la taille de votre entreprise : nous faisons le point sur votre cas dès le premier échange.",
         },
         {
           q: "Faut-il des connaissances techniques ?",
