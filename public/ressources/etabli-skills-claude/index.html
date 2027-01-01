@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- gtm:debut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem("noesis_consentement")); } catch (e) {}
+    var ok = c && c.v === 1 && Date.now() - c.t < 15724800000;
+    var m = ok && c.mesure ? "granted" : "denied";
+    var p = ok && c.pub ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: m, ad_storage: p, ad_user_data: p, ad_personalization: p, wait_for_update: 500 });
+    gtag("set", "ads_data_redaction", true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWWDS7TL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script defer src="/consentement.js"></script>
+<!-- gtm:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://noesisai.fr/ressources/etabli-skills-claude">
+<meta name="robots" content="noindex, follow">
+<title>L'établi Claude : plus de 65 000 skills gratuites, rangées par métier - NoesisAI</title>
+<meta name="description" content="Plus de 65 000 skills Claude gratuites rangées par métier, avec recherche en français, auteur, licence et zip. Et 24 à installer d&#x27;abord.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="L&#x27;établi Claude : plus de 65 000 skills gratuites, rangées par métier">
+<meta property="og:description" content="Plus de 65 000 skills Claude gratuites rangées par métier, avec recherche en français, auteur, licence et zip. Et 24 à installer d&#x27;abord.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  /* Swappe ces 2 valeurs pour changer tout l'accent (ex: orange) */
+  --accent-a:#7c3aed;
+  --accent-b:#8B5CF6;
+  --grad:linear-gradient(135deg,var(--accent-a) 0%,var(--accent-b) 100%);
+
+  --bg:#070A12;
+  --bg-soft:#0C1120;
+  --card:#10172A;
+  --card-2:#151D33;
+  --line:#222C44;
+  --line-soft:#1a2236;
+  --ink:#EAEEF7;
+  --ink-2:#9AA6BE;
+  --ink-3:#6B768D;
+  --green:#34D399;
+  --cyan:#22D3EE;
+  --rose:#FB7185;
+
+  --maxprose:720px;
+  --maxwide:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif;line-height:1.15;letter-spacing:-0.02em;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxprose);margin:0 auto;padding:0 24px}
+.wide{max-width:var(--maxwide);margin:0 auto;padding:0 24px}
+
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.back{color:var(--ink-3);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--ink-2)}
+
+/* ---------- hero / header ---------- */
+.head{position:relative;padding:64px 0 36px}
+.head::before{
+  content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:760px;height:380px;max-width:120vw;
+  background:radial-gradient(closed,ellipse);
+  background:radial-gradient(60% 60% at 50% 40%,rgba(124,58,237,.16),rgba(139,92,246,.10) 45%,transparent 70%);
+  filter:blur(8px);pointer-events:none;z-index:0;
+}
+.head .wrap{position:relative;z-index:1}
+.doc-ico{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.doc-ico svg{width:24px;height:24px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5.2vw,46px);margin-bottom:18px}
+.head .sub{font-size:19px;color:var(--ink-2);max-width:600px}
+.byline{margin-top:26px;display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.byline .av{width:34px;height:34px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);font-weight:600}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- prose (la ressource) ---------- */
+.resource{padding:18px 0 8px}
+.resource h2{font-size:27px;margin:48px 0 16px}
+.resource h3{font-size:19px;margin:30px 0 8px;color:var(--ink)}
+.resource p{color:var(--ink-2);margin:14px 0}
+.resource strong{color:var(--ink);font-weight:600}
+.resource ul{margin:14px 0 14px 2px;list-style:none}
+.resource ul li{position:relative;padding-left:24px;color:var(--ink-2);margin:9px 0}
+.resource ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.lead{font-size:19px;color:var(--ink)!important}
+
+.numtag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-right:12px;vertical-align:middle}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-a);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--ink-2);font-size:15.5px}
+.callout b{color:var(--ink)}
+.callout.warn{border-left-color:var(--rose)}
+.callout.win{border-left-color:var(--green)}
+
+table.matrix{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+table.matrix th,table.matrix td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+table.matrix th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+table.matrix td{color:var(--ink-2)}
+table.matrix td:first-child{color:var(--ink);font-weight:500}
+.star{color:var(--accent-a)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0}
+.tscroll table.matrix{margin:0}
+@media (max-width:480px){.tscroll table.matrix{font-size:13.5px}
+.tscroll table.matrix th,.tscroll table.matrix td{padding:10px 6px}}
+
+/* ---------- the seam (signature: free -> paid) ---------- */
+.seam{position:relative;margin:72px 0 0;height:2px;background:var(--grad);opacity:.9}
+.seam::after{content:"";position:absolute;inset:-60px 0;background:radial-gradient(50% 100% at 50% 0,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+
+/* ---------- pitch ---------- */
+.pitch{padding:60px 0 10px;text-align:center}
+.pitch h2{font-size:clamp(28px,4.8vw,40px);max-width:760px;margin:0 auto 20px}
+.pitch p{color:var(--ink-2);max-width:620px;margin:0 auto;font-size:18px}
+.stats{margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* placeholder visuals */
+.ph{border:1px dashed #3a4straté;border:1px dashed #3a4a6a;background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 14px,transparent 14px 28px);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-3);font-size:14px;padding:28px}
+.ph .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-a);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.platform{position:relative;max-width:1000px;margin:46px auto 0;height:540px}.platform-glow{position:absolute;inset:-40px 8% 0;background:radial-gradient(60% 60% at 50% 30%,rgba(124,58,237,.14),rgba(139,92,246,.10) 50%,transparent 75%);filter:blur(10px);pointer-events:none}.shot{position:absolute;width:64%;border-radius:14px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}.shot-back{top:0;left:0;transform:rotate(-3deg)}.shot-front{bottom:0;right:0;transform:rotate(2.5deg);z-index:2}@media(max-width:720px){.platform{height:auto}.shot{position:static;width:100%;transform:none;margin-bottom:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.8)}.platform-glow{display:none}}
+
+/* ---------- section heads ---------- */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec .sec-sub{color:var(--ink-2);margin-bottom:30px}
+.center{text-align:center}
+
+/* pains */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.pain .x{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(251,113,133,.12);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.pain p{color:var(--ink-2);font-size:15.5px}
+
+/* outcomes */
+.outcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;border-top:2px solid var(--accent-a)}
+.outcome:nth-child(2){border-top-color:var(--violet)}
+.outcome:nth-child(3){border-top-color:var(--green)}
+.outcome:nth-child(4){border-top-color:var(--cyan)}
+.outcome h3{font-size:18px;margin-bottom:8px}
+.outcome p{color:var(--ink-2);font-size:15px}
+
+/* included */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:21px;height:21px;stroke:var(--accent-a)}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{color:var(--ink-2);font-size:14.5px}
+
+/* social proof */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#fff;line-height:0}.tcard img{width:100%;height:auto;display:block}.videos{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:22px}.vid{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 54px -30px rgba(0,0,0,.75);background:#0b0f1a;background-size:cover;background-position:center;cursor:pointer}.vid iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.15),rgba(8,11,20,.55));transition:background .2s}.vid:hover::before{background:linear-gradient(180deg,rgba(8,11,20,.05),rgba(8,11,20,.4))}.vid.playing::before,.vid.playing .vid-play,.vid.playing .vid-tag{display:none}.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s}.vid:hover .vid-play{transform:translate(-50%,-50%) scale(1.08)}.vid-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}.vid-tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;color:#fff;background:rgba(8,11,20,.6);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.vid-vert{max-width:300px;aspect-ratio:9/16}.vid-wide{max-width:620px;aspect-ratio:16/9}
+
+/* author */
+.author{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:22px;align-items:flex-start}
+.author .pic{flex:0 0 auto;width:92px;height:92px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;text-align:center;padding:8px}
+.author h3{font-size:20px;margin-bottom:3px}
+.author .role{color:var(--accent-a);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.author p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.price.feature{border-color:transparent;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent}
+.badge{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px}
+.price .plan{font-size:15px;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.price .amt{font-family:'Poppins';font-weight:700;font-size:40px}
+.price .amt span{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .note{color:var(--ink-3);font-size:14px;margin-top:8px}.amt .old{font-size:22px;color:var(--ink-3);text-decoration:line-through;margin-right:8px;font-weight:600}.scarcity{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--rose);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.32);padding:7px 13px;border-radius:999px}
+
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;margin-top:20px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 16px 40px -12px rgba(139,92,246,.6)}
+.cta-btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.cta-btn.ghost:hover{border-color:var(--ink-3);transform:none}
+.reassure{text-align:center;color:var(--ink-3);font-size:13px;margin-top:16px}
+
+/* FAQ */
+.faq{max-width:var(--maxprose);margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:0 0 auto;transition:transform .25s;color:var(--ink-3)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final cta */
+.final{margin:70px 0;padding:48px 28px;text-align:center;border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(70% 120% at 50% 0,rgba(139,92,246,.16),transparent 60%),
+   var(--card);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.2vw,36px);margin-bottom:14px}
+.final p{color:var(--ink-2);max-width:520px;margin:0 auto 8px}
+.final .cta-btn{width:auto;padding:16px 34px;margin-top:24px}
+
+footer{border-top:1px solid var(--line-soft);padding:34px 0 60px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .grid2,.grid3,.proof,.prices{grid-template-columns:1fr}
+  .author{flex-direction:column}
+  .head{padding:44px 0 28px}
+}
+
+/* ---------- expertises (figé) ---------- */
+.expertise{padding:58px 0 8px;text-align:center}
+.expertise .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;color:var(--ink-2);font-weight:500;margin-bottom:22px}
+.expertise .eyebrow-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-b)}
+.expertise h2{font-size:clamp(28px,4.8vw,42px);max-width:760px;margin:0 auto 16px}
+.expertise .lead-sub{color:var(--ink-2);max-width:680px;margin:0 auto 44px;font-size:18px}
+.exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left}
+.exp-col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.exp-col>h3{display:flex;align-items:center;gap:14px;font-size:23px;margin-bottom:22px}
+.exp-col>h3::before{content:"";flex:0 0 auto;width:5px;height:24px;border-radius:3px;background:var(--grad)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exp-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:14px;padding:18px}
+.exp-card h4{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.exp-card p{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin:0}
+
+/* ---------- trust marquee (figé) ---------- */
+.trust{padding:48px 0 8px;text-align:center}
+.trust .lbl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:28px}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;gap:60px;animation:scroll-x 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.logo-chip{flex:0 0 auto;height:36px;display:flex;align-items:center;color:var(--ink-2);opacity:.6;font-weight:700;font-size:18px;white-space:nowrap;transition:opacity .2s}
+.logo-chip:hover{opacity:1}
+.logo-chip img{height:36px;width:auto;opacity:.9}
+.logo-chip.wordmark{font-size:23px;letter-spacing:.01em}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:36px 60px}}
+@media(max-width:860px){.exp-cols{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+
+/* ---------- lead gate (formulaire de contact au scroll ~48%) ---------- */
+#lead-gate{position:fixed;inset:0;z-index:9999;display:none;opacity:0;transition:opacity .35s ease;
+  align-items:flex-end;justify-content:center;padding:0 20px 8vh;
+  background:linear-gradient(to bottom,rgba(7,10,18,0) 0%,rgba(7,10,18,.55) 12%,var(--bg) 34%,var(--bg) 100%)}
+body.gate-on{overflow:hidden}
+body.gate-on #lead-gate{display:flex;opacity:1}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:26px 24px 22px;transform:translateY(14px);transition:transform .35s ease;
+  box-shadow:0 -10px 60px -20px rgba(0,0,0,.9),0 30px 70px -30px rgba(0,0,0,.85)}
+body.gate-on .gate-card{transform:none}
+.gate-lock{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+  justify-content:center;font-size:20px;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(124,58,237,.5)}
+.gate-card h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.gate-card .gate-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.gate-field{margin-bottom:12px}
+.gate-field label{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:6px;font-weight:600}
+.gate-field input{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;color:var(--ink);font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.gate-field input:focus{outline:none;border-color:var(--accent-a)}
+.gate-field input::placeholder{color:var(--ink-3)}
+.gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-height:700px){.gate-card{padding:18px 22px 16px}.gate-lock{display:none}
+  .gate-card .gate-sub{margin-bottom:12px}.gate-field{margin-bottom:8px}}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.gate-submit{width:100%;margin-top:6px;background:var(--grad);color:#fff;font-weight:600;font-size:16px;border:none;
+  border-radius:12px;padding:15px 22px;cursor:pointer;font-family:inherit;
+  transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 12px 34px -12px rgba(124,58,237,.55)}
+.gate-submit:hover{transform:translateY(-1px)}
+.gate-submit:disabled{opacity:.6;cursor:default;transform:none}
+.gate-err{font-size:13.5px;color:var(--rose);margin-top:10px;min-height:18px;text-align:center}
+.gate-note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;line-height:1.5}
+@media (max-width:520px){.gate-card{max-width:none}#lead-gate{padding-bottom:5vh}}
+</style>
+<link rel="icon" type="image/png" href="/logos/noesis-mark.png">
+<link rel="stylesheet" href="/ressources/theme.css">
+
+<!-- seo:debut -->
+<meta property="og:url" content="https://noesisai.fr/ressources/etabli-skills-claude">
+<meta property="og:site_name" content="NoesisAI">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://noesisai.fr/ressources/og/etabli-skills-claude.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L&#x27;établi Claude : plus de 65 000 skills gratuites, rangées par métier">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="L&#x27;établi Claude : plus de 65 000 skills gratuites, rangées par métier">
+<meta name="twitter:description" content="Plus de 65 000 skills Claude gratuites rangées par métier, avec recherche en français, auteur, licence et zip. Et 24 à installer d&#x27;abord.">
+<meta name="twitter:image" content="https://noesisai.fr/ressources/og/etabli-skills-claude.jpg">
+<!-- seo:fin -->
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wide">
+    <a href="/" class="brand-link" aria-label="NoesisAI, accueil"><img src="/logos/noesis-mark.png" alt="" width="32" height="32"><span>Noesis<b>AI</b></span></a>
+    <a href="/ressources" class="back">← Toutes les ressources</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="head">
+  <div class="wrap">
+    <div class="doc-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <span class="eyebrow">Ressource gratuite · NoesisAI</span>
+    <h1>L'établi Claude : plus de 65 000 skills gratuites, rangées par métier</h1>
+    <p class="sub">Écris ce que tu veux faire, ou ouvre un tiroir : vendre, encaisser, recruter, publier. Chaque skill a son auteur, sa licence et presque toujours son zip.</p>
+    <div class="byline">
+      <span class="av">US</span>
+      <span>Par <b>Ugo Sartini</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LA RESSOURCE (valeur gratuite) ============ -->
+<main class="resource">
+  <div class="wrap">
+    <style>
+      /* --- spécifique à cette ressource --- */
+      main.resource .wrap p a,main.resource .callout a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .resource h2,.rayon,.outil{scroll-margin-top:24px}
+      .resource .plus{font-size:14.5px;line-height:1.65}
+      .resource code{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--ink-3);background:none;padding:0;border:0}
+      .plaque{display:inline-block;background:#fff;border:1.5px solid var(--ink);border-radius:5px;padding:4px 12px;font-family:'Poppins','Inter',sans-serif;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--ink)}
+      #reserve{margin:20px 0 26px;scroll-margin-top:20px}
+      .chercher label{display:block;font-weight:600;font-size:16px;color:var(--ink);margin:0 0 8px}
+      .chercher input{width:100%;box-sizing:border-box;height:54px;padding:0 18px;font:400 17px 'Inter',sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:12px;outline:0}
+      .chercher input:focus{border-color:var(--accent-a);box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+      .chercher input::placeholder{color:#6f6c7d}
+      .meuble{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 0;padding:10px;background:#2b2540;border-radius:14px 14px 0 0}
+      .tiroir{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px;min-height:66px;padding:10px 12px 9px;background:#ece8f8;border:0;border-radius:6px;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;color:var(--ink);transition:transform .16s,box-shadow .16s,background .16s}
+      .resource .meuble .famille{grid-column:1/-1;margin:10px 2px 1px;font-size:14px;font-weight:600;line-height:1.3;color:#e4def5}
+      .resource .meuble .famille:first-child{margin-top:2px}
+      .tiroir span{font-weight:600;font-size:14.5px;line-height:1.28}
+      .tiroir small{font-size:13px;color:#4f4a63;font-variant-numeric:tabular-nums}
+      .tiroir::after{content:"";position:absolute;right:12px;bottom:12px;width:26px;height:7px;border-radius:0 0 7px 7px;background:var(--accent-a)}
+      .tiroir:hover,.tiroir:focus-visible{transform:translateY(3px);box-shadow:0 10px 16px -8px rgba(0,0,0,.6)}
+      .tiroir:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+      .tiroir[aria-pressed=true]{background:#fff;transform:translateY(5px);box-shadow:0 12px 18px -8px rgba(0,0,0,.7)}
+      .sortie{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:16px 18px 18px;background:#fff;scroll-margin-top:12px;min-height:420px}
+      #reserve.cherche .meuble{display:none}
+      #reserve.cherche .sortie{margin-top:12px;border-top:1px solid var(--line);border-radius:14px}
+      .sortie-t{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+      .resource .sortie .compte{margin:0;font-weight:600;font-size:16px;line-height:1.4;color:var(--ink)}
+      .effacer,.voir-plus,.sujets button,.res .zip{font-family:'Inter',sans-serif;cursor:pointer}
+      .effacer{flex:0 0 auto;min-height:40px;padding:0 4px;border:0;background:none;color:var(--ink-2);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+      .effacer[hidden],.voir-plus[hidden]{display:none}
+      .sujets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+      .sujets button{min-height:36px;padding:6px 13px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13.5px;color:var(--ink-2)}
+      .sujets button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+      .resource ul.res{list-style:none;margin:8px 0 0;padding:0}
+      .resource ul.res li{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:12px 0;border-top:1px solid var(--line-soft)}
+      .resource ul.res li::before{content:none}
+      .res .quoi{min-width:0}
+      .res .quoi b{display:block;font-weight:600;font-size:15.5px;line-height:1.4;color:var(--ink)}
+      .res .en{display:block;margin-top:2px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+      .res .meta{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:var(--ink-3);overflow-wrap:anywhere}
+      .res .act{flex:0 0 auto;display:flex;align-items:center;gap:12px}
+      html body main.resource .res .src-l{font-size:13.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+      .res .zip{min-width:58px;min-height:40px;padding:0 13px;border:0;border-radius:8px;background:var(--accent-a);color:#fff;font-size:13.5px;font-weight:600}
+      .res .zip:hover{background:var(--accent-b)} .res .zip.ok{background:var(--green)}
+      .voir-plus{display:block;width:100%;min-height:46px;margin:10px 0 0;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font-size:15px;font-weight:600;color:var(--ink)}
+      .voir-plus:hover{background:var(--card)}
+      .resource ol.pas{list-style:none;counter-reset:pas;margin:18px 0 22px;padding:0;display:grid;gap:10px}
+      .resource ol.pas li{counter-increment:pas;position:relative;margin:0;padding:13px 16px 13px 56px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:15.5px;line-height:1.6}
+      .resource ol.pas li::before{content:counter(pas);position:absolute;left:16px;top:13px;width:27px;height:27px;border-radius:7px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;line-height:27px;text-align:center}
+      .adresses{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 18px}
+      .adr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px}
+      .adr+.adr{border-top:1px solid var(--line-soft)}
+      .adr>div{min-width:0}
+      .resource .adr code{display:block;font-size:14px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+      .adr small{font-size:13px;line-height:1.5;color:var(--ink-3)}
+      .copier{flex:0 0 auto;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#fff;background:var(--accent-a);border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+      .copier:hover{background:var(--accent-b)}
+      .copier.ok{background:var(--green)}
+      .rayon{margin:44px 0 14px}
+      .rayon-t{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:13px;border-bottom:3px solid #2b2540;margin-bottom:12px}
+      .rayon-t .plaque{font-size:19px;padding:6px 16px}
+      .resource .rayon-t p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink-2);flex:1 1 260px}
+      .outil{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:#fff}
+      .outil.une{padding:18px 20px 16px;background:var(--card);border-color:rgba(124,58,237,.38)}
+      .a-prendre{display:block;font-size:12.5px;font-weight:600;color:var(--accent-b);margin-bottom:5px}
+      .resource .outil h3{margin:0 0 2px;font-size:20px;line-height:1.3}
+      .resource .outil p{margin:10px 0;font-size:15.5px;line-height:1.62}
+      .outil summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px;cursor:pointer;list-style:none}
+      .outil summary::-webkit-details-marker{display:none}
+      .outil summary b{display:block;font-size:16.5px;line-height:1.35;color:var(--ink)}
+      .outil summary em{flex:0 0 auto;width:10px;height:10px;border-right:2px solid var(--accent-a);border-bottom:2px solid var(--accent-a);transform:rotate(45deg) translate(-3px,-3px);transition:transform .18s}
+      .outil[open] summary em{transform:rotate(225deg) translate(-3px,-3px)}
+      .outil .in{padding:0 20px 14px}
+      .dire{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;margin:12px 0}
+      .dire-t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 9px 8px 15px;border-bottom:1px solid var(--line-soft);font-size:13.5px;font-weight:600;color:var(--ink-2)}
+      .resource .dire pre{margin:0;padding:13px 15px 15px;background:none;border:0;font-family:'Inter',sans-serif;font-size:15px;line-height:1.62;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+      .resource .outil p.savoir{font-size:14.5px;color:var(--ink-2)}
+      .resource .outil p.src{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--ink-3)}
+      .resource .outil p.src b{font-weight:600;color:var(--ink-2)}
+      .ecart{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+      .ecart>div{border:1.5px dashed rgba(11,11,15,.22);border-radius:12px;padding:15px 17px}
+      .ecart b{display:block;font-size:16px;color:var(--ink)}
+      .resource .ecart p{margin:8px 0 0;font-size:14.5px;line-height:1.58}
+      .depart{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:18px 0 22px}
+      html body main.resource .depart a{display:block;padding:14px 17px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none}
+      html body main.resource .depart a:hover{border-color:var(--accent-a)}
+      .depart span{display:block;font-size:14px;color:var(--ink-3);margin-bottom:2px}
+      .depart b{font-size:16px;line-height:1.35;color:var(--ink)}
+      @media(max-width:600px){
+        .meuble{grid-template-columns:repeat(2,1fr);padding:7px;gap:5px}
+        .tiroir{min-height:52px;padding:7px 10px;gap:2px}
+        .tiroir span{font-size:14px;line-height:1.2}
+        .tiroir::after{right:10px;bottom:9px;width:20px;height:6px}
+        .sortie{padding:12px 13px 14px}
+        .sujets{flex-wrap:nowrap;overflow-x:auto;margin-right:-13px;padding:2px 13px 6px 0;scrollbar-width:none}
+        .sujets button{flex:0 0 auto;min-height:40px}
+        .resource ul.res li{align-items:flex-start;gap:12px}
+        .res .act{flex-direction:column-reverse;gap:2px}
+        .ecart,.depart{grid-template-columns:1fr}
+        .outil.une{padding:16px 14px 14px}
+        .outil summary{padding:14px}
+        .outil .in{padding:0 14px 14px}
+        .copier{min-height:40px}
+        .resource .adr code{font-size:12.5px;letter-spacing:-.02em}
+        .adr{padding:12px;gap:10px}
+      }
+      @media(prefers-reduced-motion:reduce){.tiroir,.outil summary em{transition:none!important}}
+    </style>
+    <p class="lead reveal">Des skills pour Claude, il s'en publie tous les jours, presque toutes en anglais et en vrac. J'en ai rangé 65 180, gratuites, dans 38 tiroirs : un par métier ou par besoin, avec l'auteur, la licence et presque toujours le zip.</p>
+    <p class="reveal">Une skill, c'est une méthode que Claude suit tout seul quand ta demande s'y prête. Écris ce que tu veux faire, ou ouvre un tiroir.</p>
+    <h2 class="reveal" id="chercher"><span class="numtag">1</span>Cherche dans la réserve</h2>
+    <section id="reserve" aria-label="La réserve de skills">
+      <div class="chercher"><label for="cherche">Qu'est-ce que tu veux faire ?</label>
+        <input id="cherche" type="search" autocomplete="off" spellcheck="false" placeholder="relancer une facture, devis, Instagram..."></div>
+      <div class="meuble">
+        <p class="famille">Gagner des clients</p>
+        <button type="button" class="tiroir" data-t="vendre" aria-pressed="false"><span>Vendre</span><small>1 008</small></button>
+        <button type="button" class="tiroir" data-t="marketing" aria-pressed="false"><span>Marketing</span><small>1 936</small></button>
+        <button type="button" class="tiroir" data-t="pub" aria-pressed="false"><span>Publicité</span><small>910</small></button>
+        <button type="button" class="tiroir" data-t="seo" aria-pressed="false"><span>Être trouvé sur Google</span><small>1 279</small></button>
+        <button type="button" class="tiroir" data-t="reseaux" aria-pressed="false"><span>Réseaux sociaux</span><small>1 647</small></button>
+        <button type="button" class="tiroir" data-t="presse" aria-pressed="false"><span>Presse et communication</span><small>74</small></button>
+        <button type="button" class="tiroir" data-t="clients" aria-pressed="false"><span>Répondre aux clients</span><small>257</small></button>
+        <button type="button" class="tiroir" data-t="boutique" aria-pressed="false"><span>Boutique en ligne</span><small>497</small></button>
+        <p class="famille">Tenir l'entreprise</p>
+        <button type="button" class="tiroir" data-t="diriger" aria-pressed="false"><span>Diriger son entreprise</span><small>1 596</small></button>
+        <button type="button" class="tiroir" data-t="encaisser" aria-pressed="false"><span>Encaisser</span><small>340</small></button>
+        <button type="button" class="tiroir" data-t="compta" aria-pressed="false"><span>Compta et finance</span><small>1 381</small></button>
+        <button type="button" class="tiroir" data-t="recruter" aria-pressed="false"><span>Recruter et manager</span><small>543</small></button>
+        <button type="button" class="tiroir" data-t="organiser" aria-pressed="false"><span>S'organiser</span><small>1 592</small></button>
+        <button type="button" class="tiroir" data-t="auto" aria-pressed="false"><span>Automatiser</span><small>226</small></button>
+        <button type="button" class="tiroir" data-t="donnees" aria-pressed="false"><span>Chiffres et données</span><small>1 152</small></button>
+        <button type="button" class="tiroir" data-t="droit" aria-pressed="false"><span>Contrats et droit</span><small>506</small></button>
+        <button type="button" class="tiroir" data-t="conformite" aria-pressed="false"><span>Conformité et risques</span><small>888</small></button>
+        <button type="button" class="tiroir" data-t="logistique" aria-pressed="false"><span>Achats et logistique</span><small>97</small></button>
+        <p class="famille">Écrire et créer</p>
+        <button type="button" class="tiroir" data-t="ecrire" aria-pressed="false"><span>Écrire</span><small>1 599</small></button>
+        <button type="button" class="tiroir" data-t="documents" aria-pressed="false"><span>Documents</span><small>1 156</small></button>
+        <button type="button" class="tiroir" data-t="powerpoint" aria-pressed="false"><span>PowerPoint et présentations</span><small>542</small></button>
+        <button type="button" class="tiroir" data-t="excel" aria-pressed="false"><span>Excel et tableurs</span><small>133</small></button>
+        <button type="button" class="tiroir" data-t="images" aria-pressed="false"><span>Images et identité</span><small>1 271</small></button>
+        <button type="button" class="tiroir" data-t="video" aria-pressed="false"><span>Vidéo et son</span><small>2 860</small></button>
+        <button type="button" class="tiroir" data-t="animation" aria-pressed="false"><span>Animation et 3D</span><small>1 075</small></button>
+        <button type="button" class="tiroir" data-t="site" aria-pressed="false"><span>Créer son site</span><small>1 826</small></button>
+        <p class="famille">Apprendre et chercher</p>
+        <button type="button" class="tiroir" data-t="cv" aria-pressed="false"><span>CV et carrière</span><small>271</small></button>
+        <button type="button" class="tiroir" data-t="formation" aria-pressed="false"><span>Apprendre et former</span><small>555</small></button>
+        <button type="button" class="tiroir" data-t="veille" aria-pressed="false"><span>Se renseigner</span><small>1 256</small></button>
+        <button type="button" class="tiroir" data-t="science" aria-pressed="false"><span>Recherche et sciences</span><small>2 755</small></button>
+        <p class="famille">Ton secteur</p>
+        <button type="button" class="tiroir" data-t="batiment" aria-pressed="false"><span>Immobilier et bâtiment</span><small>162</small></button>
+        <button type="button" class="tiroir" data-t="sante" aria-pressed="false"><span>Santé et bien-être</span><small>352</small></button>
+        <button type="button" class="tiroir" data-t="tourisme" aria-pressed="false"><span>Tourisme et restauration</span><small>128</small></button>
+        <button type="button" class="tiroir" data-t="industrie" aria-pressed="false"><span>Industrie et énergie</span><small>91</small></button>
+        <button type="button" class="tiroir" data-t="associations" aria-pressed="false"><span>Associations et public</span><small>12</small></button>
+        <p class="famille">Claude et le code</p>
+        <button type="button" class="tiroir" data-t="claude" aria-pressed="false"><span>Mieux utiliser Claude</span><small>3 950</small></button>
+        <button type="button" class="tiroir" data-t="produit" aria-pressed="false"><span>Concevoir un produit</span><small>788</small></button>
+        <button type="button" class="tiroir" data-t="dev" aria-pressed="false"><span>Développer</span><small>28 469</small></button>
+      </div>
+      <div class="sortie">
+        <div class="sortie-t"><p class="compte" role="status">Ouvre un tiroir ou écris ce que tu cherches.</p><button type="button" class="effacer" hidden>Tout refermer</button></div>
+        <div class="sujets" role="group" aria-label="Sujets du tiroir"></div>
+        <ul class="res"></ul>
+        <button type="button" class="voir-plus" hidden>Voir 20 skills de plus</button>
+      </div>
+      <noscript><p>La réserve a besoin de JavaScript. Les 24 skills choisies plus bas s'affichent sans lui.</p></noscript>
+    </section>
+    <div class="callout reveal"><b>Comment la réserve est faite.</b> Je suis parti des dépôts publics de GitHub : licence libre, au moins 10 étoiles, doublons et recueils recopiés retirés. Le tri est automatique, à partir des fiches des auteurs, et il se trompe parfois. 7 334 skills ont une ligne en français, placées en haut des tiroirs. Les autres gardent la description de l'auteur, en anglais. <b>Je n'ai pas testé ces skills une par une</b> : passe le <a href="#controle">contrôle en 5 questions</a> avant d'en installer une. Et si elle collecte des contacts, <a href="https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel" target="_blank" rel="noopener">la règle de la CNIL</a> s'applique.</div>
+    <h2 class="reveal" id="installer"><span class="numtag">2</span>Installe ce que tu as choisi</h2>
+    <p class="reveal"><b>Avec un zip de la réserve.</b> Le fichier est assemblé à partir de la source, avec la licence de l'auteur dedans. Ça marche aussi avec l'offre gratuite.</p>
+    <ol class="pas reveal">
+      <li><b>Autorise les fichiers.</b> Dans Paramètres, Capacités, active « Créer et modifier des fichiers ».</li>
+      <li><b>Télécharge le zip</b> et ne l'ouvre pas : Claude le lit tel quel.</li>
+      <li><b>Donne-le à Claude.</b> Clique sur Plugins, puis Ajouter (Add) et « Upload plugin ». Si tu vois Personnaliser (Customize) : Skills, le bouton +, « Create skill », puis « Upload a skill ».</li>
+    </ol>
+    <p class="reveal"><b>Avec un plug-in, pour en prendre plusieurs d'un coup.</b> Celui d'Anthropic pour les petites entreprises, <b>small-business</b>, contient à lui seul 12 des 24 skills que je te conseille plus bas.</p>
+    <ol class="pas reveal">
+      <li><b>Ouvre les plug-ins.</b> Dans la barre de gauche, clique sur Plugins. Si tu vois Personnaliser (Customize), ouvre-le, puis l'onglet Plugins.</li>
+      <li><b>Ajoute la source.</b> Clique sur Ajouter (Add), puis « Add marketplace » et « Add from a repository ». Colle la première adresse ci-dessous.</li>
+      <li><b>Choisis small-business</b> dans la liste et ajoute-le. Il suit ton compte sur le web, sur ordinateur et dans Claude Code.</li>
+    </ol>
+    <div class="adresses reveal">
+      <div class="adr"><div><code>anthropics/knowledge-work-plugins</code><small>Anthropic · 19 skills ici · à ajouter : small-business, puis sales, customer-support, human-resources, marketing, data ou operations selon le tiroir</small></div><button class="copier" type="button" data-t="anthropics/knowledge-work-plugins">Copier</button></div>
+      <div class="adr"><div><code>romainsimon/paperasse</code><small>Romain Simon · 3 skills ici · à ajouter : paperasse</small></div><button class="copier" type="button" data-t="romainsimon/paperasse">Copier</button></div>
+      <div class="adr"><div><code>sergebulaev/linkedin-skills</code><small>Sergey Bulaev · 1 skill ici · à ajouter : linkedin-skills</small></div><button class="copier" type="button" data-t="sergebulaev/linkedin-skills">Copier</button></div>
+      <div class="adr"><div><code>coreyhaines31/marketingskills</code><small>Corey Haines · 1 skill ici · à ajouter : marketing-skills</small></div><button class="copier" type="button" data-t="coreyhaines31/marketingskills">Copier</button></div>
+    </div>
+    <p class="plus reveal">Les boutons changent de nom d'une version à l'autre. Si tu ne retrouves pas le tien, voici l'aide officielle : <a href="https://support.claude.com/en/articles/13837440-use-plugins-in-claude" target="_blank" rel="noopener">les plug-ins</a> et <a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener">les skills</a>. En vidéo : <a href="https://www.loom.com/share/c44ccf397f0d4e7082aa0ca3f5546884" target="_blank" rel="noopener">Claude qui travaille sur de vrais fichiers</a>.</p>
+    <h2 class="reveal" id="cadre"><span class="numtag">3</span>Donne-lui le cadre français</h2>
+    <p class="reveal">Presque toutes ces skills sont écrites en anglais, avec des outils et des habitudes d'ailleurs. Colle ce texte dans les instructions de ton projet Claude : il corrige le tir pour toutes à la fois.</p>
+    <div class="reveal"><div class="dire"><div class="dire-t"><span>Le cadre à coller une fois</span><button class="copier" type="button">Copier</button></div><pre>Mon entreprise est en France. Garde ces règles pour toutes les skills.
+
+- Réponds en français, avec des mots simples.
+- Montants en euros, au format 1 250,00 €. Sépare toujours HT, TVA et TTC.
+- Dates au format jour/mois/année. Exercice clos le [DATE DE CLÔTURE].
+- Mes outils : [FACTURATION], [COMPTA], [MESSAGERIE]. Si une skill demande un outil que je n'ai pas, propose-moi un fichier à exporter à la place.
+- Applique le droit français. Si une règle vient d'un autre pays, dis-le et ne l'applique pas.
+- N'envoie, ne publie et ne paie rien sans mon accord écrit dans la conversation.
+- Si une information manque, écris [À VÉRIFIER] au lieu de l'inventer.</pre></div></div>
+    <h2 class="reveal" id="selection"><span class="numtag">4</span>Les 24 à prendre d'abord</h2>
+    <p class="reveal">Tu ne sais pas par où commencer ? Voici huit besoins et trois skills pour chacun, choisies en lisant leurs fiches, avec la demande à copier. Remplace les [CROCHETS] avant d'envoyer.</p>
+    <section class="rayon reveal" id="vendre">
+      <div class="rayon-t"><span class="plaque">Vendre</span><p>Le devis part le jour du rendez-vous, pas la semaine d'après.</p></div>
+      <article class="outil une" id="s-proposal-builder"><span class="a-prendre">À installer en premier</span><h3>Passer des notes au devis rédigé</h3><code>proposal-builder</code><p>Tu lui donnes tes notes de visite, des photos ou un cahier des charges. Elle te rend une proposition en Word et en PDF, et te signale à part les risques que le client n'a pas à lire.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici mes notes du rendez-vous avec [CLIENT] et un ancien devis du même genre. Prépare la proposition en reprenant ma présentation et mes prix. Liste à part ce qui manque et ce qui te paraît risqué. Prix HT, TVA et total TTC sur des lignes séparées.</pre></div><p class="savoir"><b>À savoir :</b> Donne-lui un vrai devis passé. Sans lui, elle n'a aucun moyen de connaître tes prix.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/proposal-builder" target="_blank" rel="noopener">voir la source</a></p></article>
+      <details class="outil" id="s-call-prep"><summary><span><b>Préparer un rendez-vous client</b><code>call-prep</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle rassemble ce que tu sais de l'entreprise et de la personne, puis propose un déroulé et des questions.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Je vois [NOM], [FONCTION] chez [ENTREPRISE], mardi à 10 h. Voici nos derniers échanges. Prépare une page : où on en est, ce qu'il faut obtenir, 5 questions à poser.</pre></div><p class="savoir"><b>À savoir :</b> Colle tes mails si ta messagerie n'est pas branchée : ça suffit.</p><p class="src">Plug-in <b>sales</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/sales/skills/call-prep" target="_blank" rel="noopener">voir la source</a></p></div></details>
+      <details class="outil" id="s-outreach-composer"><summary><span><b>Écrire à un prospect avec ta voix</b><code>outreach-composer</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle étudie des mails que tu as déjà envoyés, puis écrit un premier message et ses relances dans ce style.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici trois mails dont je suis content. Écris un premier message à [PROSPECT] en partant de ce fait précis : [FAIT]. Puis deux relances courtes. Ne m'envoie rien, je relis.</pre></div><p class="savoir"><b>À savoir :</b> Le message doit concerner son métier et permettre de refuser simplement : c'est la règle de la CNIL entre professionnels.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/outreach-composer" target="_blank" rel="noopener">voir la source</a></p></div></details>
+    </section>
+    <p class="plus reveal">La règle pour écrire à un professionnel : <a href="https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel" target="_blank" rel="noopener">la page de la CNIL</a>.</p>
+    <section class="rayon reveal" id="encaisser">
+      <div class="rayon-t"><span class="plaque">Encaisser</span><p>L'argent déjà gagné, mais pas encore sur le compte.</p></div>
+      <article class="outil une" id="s-invoice-chase"><span class="a-prendre">À installer en premier</span><h3>Relancer les factures en retard</h3><code>invoice-chase</code><p>Elle classe les retards et rédige une relance par client. Le ton reste doux pour un bon payeur, et se durcit pour un habitué du retard.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici l'export de mes factures impayées au [DATE]. Classe-les par montant et par retard, puis rédige une relance par client. Montre-moi chaque mail avant envoi. Ne parle de pénalités que si je te le demande.</pre></div><p class="savoir"><b>À savoir :</b> Un simple export CSV de ton logiciel de facturation suffit, aucun branchement nécessaire.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/invoice-chase" target="_blank" rel="noopener">voir la source</a></p></article>
+      <details class="outil" id="s-cash-flow-snapshot"><summary><span><b>Voir ta trésorerie à 90 jours</b><code>cash-flow-snapshot</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle projette tes encaissements et tes dépenses à 30, 60 et 90 jours, et nomme ce qui peut coincer.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici mes factures à encaisser, mes factures à payer et mes charges fixes. Solde en banque aujourd'hui : [MONTANT] €. Projette ma trésorerie à 30, 60 et 90 jours et dis-moi quelle semaine surveiller.</pre></div><p class="savoir"><b>À savoir :</b> Ajoute à la main la TVA et les cotisations à venir : elle ne les devinera pas.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/cash-flow-snapshot" target="_blank" rel="noopener">voir la source</a></p></div></details>
+      <details class="outil" id="s-ap-processor"><summary><span><b>Trier les factures fournisseurs</b><code>ap-processor</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle lit des PDF ou des photos de factures et en sort un tableau : fournisseur, montant, échéance, affectation.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici les factures fournisseurs du mois. Fais un tableau : fournisseur, numéro, HT, TVA, TTC, échéance, chantier ou service. Signale les doublons et les écarts avec les bons de commande joints.</pre></div><p class="savoir"><b>À savoir :</b> Contrôle les totaux avant de payer, surtout sur une photo.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/ap-processor" target="_blank" rel="noopener">voir la source</a></p></div></details>
+    </section>
+    <section class="rayon reveal" id="comptabilite">
+      <div class="rayon-t"><span class="plaque">Compta et impôts</span><p>Le seul tiroir écrit pour la France, règle par règle.</p></div>
+      <article class="outil une" id="s-comptable"><span class="a-prendre">À installer en premier</span><h3>Comprendre et préparer ta compta</h3><code>comptable</code><p>Elle connaît le plan comptable, la TVA, la clôture, les mentions de facture et la facturation électronique.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Ma société est une [FORME JURIDIQUE], au régime de TVA [RÉGIME]. Explique-moi comment enregistrer cette dépense, avec le compte à utiliser et la règle de TVA. Cite le texte et dis-moi ce que je dois faire valider.</pre></div><p class="savoir"><b>À savoir :</b> Elle prépare le travail avec ton expert-comptable, elle ne le remplace pas.</p><p class="src">Plug-in <b>paperasse</b> · Romain Simon · licence MIT · <a href="https://github.com/romainsimon/paperasse/tree/HEAD/comptable" target="_blank" rel="noopener">voir la source</a></p></article>
+      <details class="outil" id="s-controleur-fiscal"><summary><span><b>Passer un contrôle fiscal à blanc</b><code>controleur-fiscal</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle relit tes comptes comme le ferait un vérificateur et classe les points fragiles par niveau de risque.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici mon fichier des écritures comptables et ma liasse. Joue le vérificateur : quels sont les 5 points que tu regarderais en premier, pour quel montant, et avec quel justificatif je peux répondre ?</pre></div><p class="savoir"><b>À savoir :</b> C'est un exercice, pas un avis. Apporte la liste obtenue à ton cabinet.</p><p class="src">Plug-in <b>paperasse</b> · Romain Simon · licence MIT · <a href="https://github.com/romainsimon/paperasse/tree/HEAD/controleur-fiscal" target="_blank" rel="noopener">voir la source</a></p></div></details>
+      <details class="outil" id="s-fiscaliste"><summary><span><b>Y voir clair sur tes impôts de dirigeant</b><code>fiscaliste</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle couvre ta fiscalité personnelle : impôt sur le revenu, dividendes, revenus fonciers, épargne retraite.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici ma situation : [PARTS], [SALAIRE], [DIVIDENDES], [AUTRES REVENUS]. Estime mon impôt, montre le calcul ligne par ligne et donne les cases de la déclaration concernées.</pre></div><p class="savoir"><b>À savoir :</b> Pour arbitrer entre salaire et dividendes, c'est la skill « comptable » qu'il faut prendre.</p><p class="src">Plug-in <b>paperasse</b> · Romain Simon · licence MIT · <a href="https://github.com/romainsimon/paperasse/tree/HEAD/fiscaliste" target="_blank" rel="noopener">voir la source</a></p></div></details>
+    </section>
+    <p class="plus reveal">Installation pas à pas et exemples : <a href="/ressources/paperasse-claude">Paperasse sur Claude en 5 minutes</a>.</p>
+    <section class="rayon reveal" id="clients">
+      <div class="rayon-t"><span class="plaque">Répondre aux clients</span><p>Une réponse claire, même quand la nouvelle est mauvaise.</p></div>
+      <article class="outil une" id="s-draft-response"><span class="a-prendre">À installer en premier</span><h3>Répondre à un message délicat</h3><code>draft-response</code><p>Retard, réclamation, refus : elle rédige la réponse et te liste à côté ce qu'il faut vérifier avant d'envoyer.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Un client fidèle se plaint de [PROBLÈME]. Ce qui s'est passé : [FAITS]. Ce que je peux proposer : [GESTE]. Rédige la réponse, sans excuse creuse et sans promettre autre chose.</pre></div><p class="savoir"><b>À savoir :</b> Dis-lui ce que tu peux offrir. Sinon elle risque de proposer un geste à ta place.</p><p class="src">Plug-in <b>customer-support</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/customer-support/skills/draft-response" target="_blank" rel="noopener">voir la source</a></p></article>
+      <details class="outil" id="s-review-reputation"><summary><span><b>Répondre à tes avis en ligne</b><code>review-reputation</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle regroupe tes avis par sujet, prépare une réponse à chacun et repère les clients devenus silencieux.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici nos 30 derniers avis Google. Quels sont les 3 sujets qui reviennent ? Rédige une réponse à chaque avis, différente à chaque fois. Rien n'est publié sans mon accord.</pre></div><p class="savoir"><b>À savoir :</b> Ne cite jamais dans une réponse publique un détail que le client n'a pas donné lui-même.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/review-reputation" target="_blank" rel="noopener">voir la source</a></p></div></details>
+      <details class="outil" id="s-inbox-manager"><summary><span><b>Vider une boîte mail pleine</b><code>inbox-manager</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle trie tes messages : ceux qui ont besoin de toi, ceux dont la réponse est prête, ceux qui sont réglés.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici les mails reçus depuis lundi. Trie-les : à traiter par moi, réponse prête, rien à faire. Sors aussi les promesses et les dates cachées dans les longs échanges.</pre></div><p class="savoir"><b>À savoir :</b> Commence par un copier-coller. Tu brancheras ta messagerie quand le tri te conviendra.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/inbox-manager" target="_blank" rel="noopener">voir la source</a></p></div></details>
+    </section>
+    <section class="rayon reveal" id="recruter">
+      <div class="rayon-t"><span class="plaque">Recruter</span><p>De l'annonce au premier jour, sans repartir de zéro.</p></div>
+      <article class="outil une" id="s-job-post-builder"><span class="a-prendre">À installer en premier</span><h3>Écrire l'annonce et le dossier qui va avec</h3><code>job-post-builder</code><p>À partir du besoin, elle rédige l'annonce, la grille d'entretien et un modèle de lettre d'embauche.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Je recrute un [POSTE] à [VILLE], en [CONTRAT], pour [SALAIRE]. Les 3 tâches qui comptent : [TÂCHES]. Écris l'annonce, puis la grille d'entretien. Ton direct, pas de jargon RH.</pre></div><p class="savoir"><b>À savoir :</b> La lettre d'embauche suit un modèle étranger. Garde l'annonce et la grille, et fais le contrat avec ton conseil.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/job-post-builder" target="_blank" rel="noopener">voir la source</a></p></article>
+      <details class="outil" id="s-interview-prep"><summary><span><b>Poser les mêmes questions à tout le monde</b><code>interview-prep</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle bâtit un entretien structuré : compétences, questions, notes de 1 à 4 avec ce que chaque note veut dire.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Prépare l'entretien pour un [POSTE]. 4 compétences, 2 questions par compétence, et une grille de notes que deux personnes rempliraient pareil.</pre></div><p class="savoir"><b>À savoir :</b> Retire toute question sur la famille, la santé ou l'origine. C'est toi qui décides, pas la grille.</p><p class="src">Plug-in <b>human-resources</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/human-resources/skills/interview-prep" target="_blank" rel="noopener">voir la source</a></p></div></details>
+      <details class="outil" id="s-onboarding"><summary><span><b>Réussir la première semaine</b><code>onboarding</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle prépare la liste d'avant l'arrivée, le premier jour, la première semaine et les objectifs à 30, 60 et 90 jours.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>[PRÉNOM] arrive le [DATE] comme [POSTE]. Prépare la liste avant l'arrivée, le programme des 5 premiers jours et 3 objectifs à un mois. Indique qui fait quoi.</pre></div><p class="savoir"><b>À savoir :</b> Ajoute les obligations françaises, comme la déclaration d'embauche et la visite médicale.</p><p class="src">Plug-in <b>human-resources</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/human-resources/skills/onboarding" target="_blank" rel="noopener">voir la source</a></p></div></details>
+    </section>
+    <section class="rayon reveal" id="se-faire-connaitre">
+      <div class="rayon-t"><span class="plaque">Se faire connaître</span><p>Publier et être trouvé, sans sonner comme tout le monde.</p></div>
+      <article class="outil une" id="s-linkedin-post-writer"><span class="a-prendre">À installer en premier</span><h3>Transformer une idée en post LinkedIn</h3><code>linkedin-post-writer</code><p>Elle propose plusieurs accroches à partir d'une note ou d'un enregistrement, puis rédige et attend ton accord.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici ce que j'ai raconté à un client ce matin : [NOTE]. Propose 3 accroches sur 3 idées différentes, puis écris le post en français à partir de celle que je choisis.</pre></div><p class="savoir"><b>À savoir :</b> La publication automatique demande un service en plus. Copier le texte marche très bien.</p><p class="src">Plug-in <b>linkedin-skills</b> · Sergey Bulaev · licence MIT · <a href="https://github.com/sergebulaev/linkedin-skills/tree/HEAD/skills/linkedin-post-writer" target="_blank" rel="noopener">voir la source</a></p></article>
+      <details class="outil" id="s-copywriting"><summary><span><b>Réécrire ta page d'accueil</b><code>copywriting</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle part de ton texte, trouve ce qui bloque et ne change que ça. Elle demande une preuve pour chaque promesse.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici le texte de ma page d'accueil et qui je veux convaincre : [CLIENT TYPE]. Dis-moi d'abord ce qui n'est pas clair, puis propose un nouveau haut de page. En français, avec les mots de mes clients.</pre></div><p class="savoir"><b>À savoir :</b> Ses exemples sont en anglais. Précise « en français » à chaque demande.</p><p class="src">Plug-in <b>marketing-skills</b> · Corey Haines · licence MIT · <a href="https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/copywriting" target="_blank" rel="noopener">voir la source</a></p></div></details>
+      <details class="outil" id="s-seo-ai-visibility"><summary><span><b>Être trouvé sur Google et par les IA</b><code>seo-ai-visibility</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle contrôle les deux : ta place dans la recherche classique, et ce que les assistants IA peuvent lire de ton site.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Audite [SITE] pour un client qui cherche [RECHERCHE] à [VILLE]. Donne 5 corrections classées par effet, avec le texte exact à changer.</pre></div><p class="savoir"><b>À savoir :</b> Sur un site Wix ou Shopify branché, elle peut appliquer les changements après ton accord. Ailleurs, elle te donne les textes.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/seo-ai-visibility" target="_blank" rel="noopener">voir la source</a></p></div></details>
+    </section>
+    <p class="plus reveal">Le pack LinkedIn en détail : <a href="/ressources/linkedin-skills-claude">ce que fait vraiment chaque skill</a>.</p>
+    <section class="rayon reveal" id="piloter">
+      <div class="rayon-t"><span class="plaque">Piloter</span><p>Le même tableau chaque mois, sans le refaire.</p></div>
+      <article class="outil une" id="s-report-builder"><span class="a-prendre">À installer en premier</span><h3>Obtenir le même rapport chaque mois</h3><code>report-builder</code><p>Tu décris le rapport une fois. Elle fixe les calculs, le produit en Excel et garde la recette pour le mois suivant.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Chaque mois, je veux le chiffre d'affaires par activité, la marge et les devis signés, comparés au mois d'avant. Voici les exports. Confirme tes calculs avec moi avant de produire le rapport.</pre></div><p class="savoir"><b>À savoir :</b> Vérifie le premier rapport à la main. Les suivants reprendront les mêmes calculs.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/report-builder" target="_blank" rel="noopener">voir la source</a></p></article>
+      <details class="outil" id="s-build-dashboard"><summary><span><b>Transformer un tableur en tableau de bord</b><code>build-dashboard</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle fait d'un fichier de données une page avec chiffres clés, graphiques et filtres, qui s'ouvre dans ton navigateur.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici mes ventes de l'année. Fais un tableau de bord : 4 chiffres clés, l'évolution par mois, le top 10 des clients, un filtre par commercial.</pre></div><p class="savoir"><b>À savoir :</b> La page est une photo à l'instant T. Elle ne se met pas à jour toute seule.</p><p class="src">Plug-in <b>data</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/data/skills/build-dashboard" target="_blank" rel="noopener">voir la source</a></p></div></details>
+      <details class="outil" id="s-competitive-brief"><summary><span><b>Regarder tes concurrents en face</b><code>competitive-brief</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle compare ce que disent tes concurrents et fait ressortir la place que personne n'occupe.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Compare-nous à [CONCURRENT 1] et [CONCURRENT 2] : promesse, offre, preuves. Cite la page pour chaque affirmation. Termine par ce que nous sommes les seuls à pouvoir dire.</pre></div><p class="savoir"><b>À savoir :</b> Exige une source par affirmation, et écarte celles qui n'en ont pas.</p><p class="src">Plug-in <b>marketing</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/marketing/skills/competitive-brief" target="_blank" rel="noopener">voir la source</a></p></div></details>
+    </section>
+    <section class="rayon reveal" id="organiser">
+      <div class="rayon-t"><span class="plaque">Organiser</span><p>Ce qui n'existe que dans une tête, enfin écrit.</p></div>
+      <article class="outil une" id="s-process-doc"><span class="a-prendre">À installer en premier</span><h3>Écrire une procédure que l'équipe suit</h3><code>process-doc</code><p>Tu racontes comment tu fais. Elle écrit les étapes, qui s'en occupe et quoi faire quand ça déraille.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Je t'explique comment on traite une commande, de l'appel à la livraison. Pose-moi tes questions une par une, puis écris la procédure sur une page, avec les cas particuliers.</pre></div><p class="savoir"><b>À savoir :</b> Fais-la relire par la personne qui fait vraiment le travail.</p><p class="src">Plug-in <b>operations</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/operations/skills/process-doc" target="_blank" rel="noopener">voir la source</a></p></article>
+      <details class="outil" id="s-contract-review"><summary><span><b>Lire un contrat avant de signer</b><code>contract-review</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Elle repère les clauses inhabituelles, les explique simplement et dit lesquelles montrer à un avocat.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Voici un contrat fournisseur de droit français. Explique les 5 clauses qui m'engagent le plus, ce qu'elles me coûtent si ça tourne mal, et les questions à poser avant de signer.</pre></div><p class="savoir"><b>À savoir :</b> C'est une lecture de dirigeant, pas un avis juridique. Ses repères viennent surtout des contrats américains.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/contract-review" target="_blank" rel="noopener">voir la source</a></p></div></details>
+      <details class="outil" id="s-build-agent"><summary><span><b>Fabriquer la skill qui te manque</b><code>build-agent</code></span><em aria-hidden="true"></em></summary><div class="in"><p>Tu lui montres une tâche que tu refais sans cesse. Elle en fait une skill à ton nom, avec des pauses pour ta validation.</p><div class="dire"><div class="dire-t"><span>Dis-lui</span><button class="copier" type="button">Copier</button></div><pre>Chaque vendredi, je fais [TÂCHE]. Je te la décris étape par étape. Repère ce qui change et ce qui reste fixe, puis crée la skill et teste-la sur l'exemple de la semaine dernière.</pre></div><p class="savoir"><b>À savoir :</b> Choisis une tâche dont tu connais déjà le bon résultat, pour pouvoir comparer.</p><p class="src">Plug-in <b>small-business</b> · Anthropic · licence Apache 2.0 · <a href="https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/small-business/skills/build-agent" target="_blank" rel="noopener">voir la source</a></p></div></details>
+    </section>
+    <p class="plus reveal">Pour mener un projet du cadrage à la clôture : <a href="/ressources/claude-gestion-de-projet">nos 31 skills de gestion de projet</a>.</p>
+    <h2 class="reveal" id="ecartees"><span class="numtag">5</span>Ce que j'ai laissé de côté</h2>
+    <p class="reveal">Tu les croiseras dans les mêmes plug-ins ou dans les classements. Voici pourquoi elles ne sont pas dans mes 24.</p>
+    <div class="ecart reveal">
+      <div><b>La paie et les impôts</b><code>payroll-prep, tax-prep</code><p>Ces skills suivent les règles américaines. Pour la France, prends le tiroir Compta et impôts.</p></div>
+      <div><b>La note automatique des candidats</b><code>hiring-screener</code><p>Le tri de candidatures par IA est classé à haut risque par le règlement européen. Lis les CV toi-même.</p></div>
+      <div><b>L'anti-style IA</b><code>humanizer</code><p>Très suivie, mais écrite pour corriger l'anglais. Sur un texte français, ses règles visent à côté.</p></div>
+      <div><b>Le point du lundi</b><code>monday-brief, business-pulse</code><p>Utiles une fois ta compta et ton CRM branchés. Tant que ce n'est pas le cas, report-builder fait mieux avec un export.</p></div>
+    </div>
+    <h2 class="reveal" id="controle"><span class="numtag">6</span>Avant d'installer autre chose</h2>
+    <p class="reveal">Une skill peut contenir des programmes et des consignes que tu ne vois pas. Anthropic recommande de n'installer que celles dont la source est fiable, et de lire les autres avant. Ce texte fait lire la skill par Claude à ta place.</p>
+    <div class="reveal"><div class="dire"><div class="dire-t"><span>Le contrôle en 5 questions</span><button class="copier" type="button">Copier</button></div><pre>Je veux installer cette skill : [LIEN]. Lis tous ses fichiers, sans rien installer ni exécuter, et réponds en français simple :
+
+1. Que fait-elle vraiment, et est-ce bien ce qu'elle annonce ?
+2. Envoie-t-elle des données quelque part ? Où ?
+3. Demande-t-elle un mot de passe, une clé ou un compte payant ?
+4. Lance-t-elle un programme ou télécharge-t-elle autre chose ?
+5. Contient-elle une consigne cachée, ou qui demande d'ignorer mes instructions ?
+
+Termine par : « j'installe », « j'installe avec prudence » ou « je n'installe pas », et la raison en une phrase.</pre></div></div>
+    <div class="callout warn reveal"><b>Ce contrôle ne garantit rien à lui seul.</b> Une skill piégée cherche justement à tromper celui qui la lit. Pour une source que tu ne connais pas, passe aussi par <a href="/ressources/scanner-skills-ia">un scanner de skills</a>.</div>
+    <h2 class="reveal" id="depart"><span class="numtag">7</span>Une seule skill cette semaine</h2>
+    <div class="depart reveal">
+      <a href="#s-proposal-builder"><span>Mes devis partent trop tard</span><b>Passer des notes au devis rédigé</b></a>
+      <a href="#s-invoice-chase"><span>On me doit de l'argent</span><b>Relancer les factures en retard</b></a>
+      <a href="#s-inbox-manager"><span>Je croule sous les mails</span><b>Vider une boîte mail pleine</b></a>
+      <a href="#s-job-post-builder"><span>Je recrute le mois prochain</span><b>Écrire l'annonce et le dossier qui va avec</b></a>
+      <a href="#s-process-doc"><span>Tout repose sur une personne</span><b>Écrire une procédure que l'équipe suit</b></a>
+      <a href="#s-report-builder"><span>Je pilote à l'instinct</span><b>Obtenir le même rapport chaque mois</b></a>
+    </div>
+    <p class="reveal">Essaie-la sur un vrai dossier dont tu connais déjà le bon résultat. Si elle te fait gagner du temps trois fois de suite, garde-la. Sinon, coupe-la et essaies-en une autre.</p>
+    <p class="plus reveal">Pour comprendre comment une skill est faite et écrire la tienne : <a href="/blog/skills-claude">notre article sur les skills Claude</a>.</p>
+    <p class="plus reveal">Réserve et sélection faites le 1er janvier 2027. Chaque skill appartient à son auteur et garde sa licence. NoesisAI n'est lié à aucun d'eux.</p>
+    <script>
+      (function(){
+        document.querySelectorAll('.copier').forEach(function(b){
+          b.addEventListener('click', function(){
+            var t = b.dataset.t || b.closest('.dire').querySelector('pre').textContent;
+            var ok = function(){ b.textContent = 'Copié'; b.classList.add('ok'); setTimeout(function(){ b.textContent = 'Copier'; b.classList.remove('ok'); }, 1600); };
+            var secours = function(){ var z = document.createElement('textarea'); z.value = t; z.style.position = 'fixed'; z.style.opacity = '0'; document.body.appendChild(z); z.select(); try { if (document.execCommand('copy')) ok(); } catch(e) {} z.remove(); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, secours); else secours();
+          });
+        });
+        function ouvre(){ var d = /^#s-[a-z-]+$/.test(location.hash) && document.querySelector(location.hash); if (d && d.tagName === 'DETAILS') d.open = true; }
+        window.addEventListener('hashchange', ouvre); ouvre();
+      })();
+    </script>
+    <script>
+(function(){
+  var R=document.getElementById('reserve'); if(!R) return;
+  var BASE='/ressources/etabli-skills-claude/donnees/', PAS=20, D=null, etat={t:null,s:null,q:'',n:PAS}, attente=null;
+  var champ=R.querySelector('#cherche'), liste=R.querySelector('.res'), compte=R.querySelector('.compte'), sujets=R.querySelector('.sujets'), plus=R.querySelector('.voir-plus'), effacer=R.querySelector('.effacer');
+  var meubles=[].slice.call(R.querySelectorAll('.meuble button'));
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function plat(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+  function nb(n){ return String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f'); }
+  function k(n){ return n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',').replace(',0','')+'\u00a0k':String(n); }
+  function joli(s){ s=s.split(/[:/]/).pop().replace(/[-_]+/g,' ').trim(); return s.charAt(0).toUpperCase()+s.slice(1); }
+  // base.json : tiroirs, licences, dépôts. t-<tiroir>.json : la liste d'un tiroir. b-<tiroir>-<n>.json : le détail par paquet de 50.
+  function lis(f){ return fetch(BASE+f).then(function(r){ if(!r.ok) throw new Error(f); return r.json(); }); }
+  var promB=null, promT=[], L=[], paquets={};
+  function base(){ return promB||(promB=lis('base.json').then(function(j){ D=j; return j; }).catch(function(e){ promB=null; compte.textContent='La liste n\u2019a pas pu se charger. Recharge la page.'; throw e; })); }
+  function tiroir(i){ return promT[i]||(promT[i]=base().then(function(){ return lis('t-'+D.t[i][0]+'.json'); }).then(function(l){
+    L[i]={m:null,l:l,h:l.map(function(x){ return ' '+plat((x[3]||'')+' '+x[0]); }),s:D.t[i][2].map(function(s){ return ' '+plat(D.t[i][1]+' '+s); })}; return L[i]; }).catch(function(e){ promT[i]=null; throw e; })); }
+  var promM=[]; function motsDe(i){ return promM[i]||(promM[i]=lis('m-'+D.t[i][0]+'.json').then(function(s){ return s.split('\n').map(function(x){ return ' '+x; }); }).catch(function(e){ promM[i]=null; throw e; })); }
+  var TA; function tout(){ return base().then(function(){ D.t.forEach(function(_,i){ if(L[i]&&L[i].m) return; Promise.all([tiroir(i),motsDe(i)]).then(function(z){ z[0].m=z[1]; if(etat.q){ clearTimeout(TA); TA=setTimeout(rendu,60); } },function(){}); }); }); }
+  function paquet(i,k){ var c='b-'+D.t[i][0]+'-'+Math.floor(k/50); return (paquets[c]||(paquets[c]=lis(c+'.json').catch(function(e){ paquets[c]=null; throw e; }))).then(function(p){ return p[k%50]; }); }
+  function racine(m){ return m.length>7?m.slice(0,-2):(m.length>5?m.replace(/(es|er|s|x)$/,''):m); }
+  // Les skills sans ligne en français n'ont qu'un nom anglais : chaque groupe relie les mots français à leur équivalent.
+  var SYN=[['embauche','recrut','candidat','hiring','hire','recruit','candidate'],['entretien','interview'],['impaye','relanc','retard','overdue','dunning','follow up'],['factur','invoic','billing'],['devis','propos','quote','proposal','estimate'],['mail','email','courriel','inbox','gmail','outlook'],['pub','publicit','annonce','ads','advertis'],['site','web','landing','website'],['cv','curriculum','candidature','>resume','>cover letter'],['compta','comptab','accounting','bookkeep','ledger'],['tresorerie','cash','treasury'],['rdv','rendez','reunion','meeting','calendar'],['compte rendu','meeting notes','minutes'],['photo','image','picture'],['insta','instagram'],['presentation','powerpoint','diapo','slide','pptx','deck'],['tableur','excel','spreadsheet','xlsx'],['seo','referencement'],['contrat','contract','nda'],['juridique','droit','legal','law'],['client','customer'],['prospect','lead','outreach'],['traduire','traduct','translat'],['rgpd','gdpr','privacy','donnees personnelles'],['blog','article'],['chantier','batiment','construction','bim','contractor','jobsite'],['immobilier','real estate','property'],['montage','monter','edit'],['post','publication','publier'],['salarie','employe','equipe','employee','team'],['impot','fiscal','tax'],['banque','bancaire','rapproch','bank','reconcil'],['logo','identite','charte','brand'],['marque','brand'],['budget','depens','expense'],['stock','inventaire','inventory'],['fournisseur','achat','supplier','vendor','procurement'],['livraison','transport','shipping','logistic'],['boutique','ecommerce','shop','store','shopify'],['produit','product'],['prix','tarif','pricing','price'],['strategi','strategy'],['concurren','competit'],['marche','market'],['etude','research'],['sante','medical','health','clinical','patient'],['recette','cuisine','restaurant','recipe','cook','menu'],['voyage','travel','trip','hotel','flight'],['association','don','nonprofit','donor','grant'],['subvention','grant'],['formation','cours','course','training','lesson'],['apprendre','learn','study','tutor'],['resume','synthese','summar'],['rapport','report'],['tableau de bord','dashboard','kpi'],['graphique','chart','visuali'],['donnees','data'],['automatis','automat','workflow'],['son','voix','audio','voice'],['musique','music'],['sous titre','transcri','subtitle','caption'],['animation','motion','animat'],['avis','review','testimonial'],['presse','journaliste','press release','journalist','media'],['lettre','letter'],['livre','roman','book','novel','story'],['tache','task','todo'],['projet','project'],['risque','risk'],['assurance','insurance','claim'],['usine','industri','manufactur'],['energie','energy','solar'],['agricole','agriculture','ferme','farm'],['voiture','vehicule','vehicle','automotive'],['sport','musculation','fitness','workout'],['nutrition','repas','meal','diet'],['newsletter','emailing','email campaign'],['telephone','appel','call'],['evenement','event'],['decision','decider','decide'],['paie','salaire','payroll','salary','bulletin'],['travail','employment','hr','employe'],['poste','job description'],['retraite','retirement','pension'],['mariage','wedding'],['enfant','kids','parent'],['jardin','garden'],['dessin','illustrat','drawing'],['affiche','poster','flyer'],['menu','carte'],['planning','calendrier','schedule','gantt','calendar'],['emploi','job','career'],['vendre','vente','commercial','sales','sell'],['negoci','negotiat'],['ecrire','rediger','redaction','writ'],['corriger','relire','orthograph','proofread','copyedit','grammar'],['bilan','balance sheet','financial statement'],['comptable','accountant','accounting'],['prospection','outbound','cold email'],['artisan','plombier','electricien','contractor'],['architect','floor plan','bim'],['medecin','infirm','doctor','nurs','clinical'],['avocat','lawyer','attorney'],['coach','coaching'],['photographe','photograph'],['brevet','patent','trademark'],['notaire','notary'],['ecole','professeur','eleve','teacher','school','student'],['levee','investisseur','fundrais','investor','pitch']];
+  function echappe(x){ return x.replace(/ /g,' ')+(x.length<4?'(?= |$)':''); }
+  function formes(m){ var o=[]; SYN.forEach(function(g){ if(g.some(function(x){ return x[0]==='>'?false:x===m||(m.length>3&&x.indexOf(m)===0)||(x.length>3&&m.indexOf(x)===0); })) o=o.concat(g.map(function(x){ return x.replace('>',''); })); }); return [new RegExp(' '+(m.length<5?m+'[sx]?(?= |$)':m)),o.length?new RegExp(' (?:'+o.map(echappe).join('|')+')'):null]; }
+  var proche=false;
+  function filtre(){ proche=false; var o=chasse(true); if(!o.length&&etat.q){ o=chasse(false); proche=o.length>0; } return o; }
+  function chasse(tous){
+    var mots=plat(etat.q).split(' ').filter(function(m){ return m.length>1&&!/^(un|une|des|les|le|la|de|du|mes|mon|ma|pour|et|en|sur|avec|faire|au|aux|ou|dans|fiche|skill|skills|claude)$/.test(m); }).map(racine).map(formes), o=[];
+    for(var t=0;t<D.t.length;t++){ var Z=L[t]; if(!Z||(etat.t!=null&&t!==etat.t)) continue;
+      var notes=Z.s.map(function(s){ return mots.map(function(f){ return f[0].test(s)?2:f[1]&&f[1].test(s)?1:0; }); });
+      for(var i=0;i<Z.l.length;i++){ var x=Z.l[i]; if(etat.s!=null&&x[2]!==etat.s) continue;
+        if(!mots.length){ o.push([t,i,0]); continue; }
+        var n=0, vus=0; for(var j=0;j<mots.length;j++){ var f=mots[j], h=Z.h[i], v=(f[0].test(h)?5:f[1]&&f[1].test(h)?3:Z.m&&(f[0].test(Z.m[i])||(f[1]&&f[1].test(Z.m[i])))?1.5:0)+1.5*notes[x[2]][j]; if(v){ vus++; n+=v; } }
+        if(tous?vus===mots.length:vus>0) o.push([t,i,n+(x[3]?.5:0)]); } }
+    if(mots.length) o.sort(function(a,b){ return b[2]-a[2]||a[0]-b[0]||a[1]-b[1]; });
+    return o;
+  }
+  function ligne(t,i){
+    var x=L[t].l[i], d=D.d[x[1]], li=el('li'), g=el('div','quoi'), ac=el('div','act');
+    g.appendChild(el('b','',x[3]||joli(x[0]))); var en=null; if(!x[3]){ en=el('span','en','\u00a0'); en.lang='en'; g.appendChild(en); }
+    var m=el('span','meta'); m.appendChild(el('code','',x[0])); var fin=document.createTextNode(' '+D.t[t][2][x[2]]+' · '+d[0].split('/')[0]+' · ★\u00a0'+k(d[1])); m.appendChild(fin); g.appendChild(m);
+    var a=el('a','src-l','Source'); a.href='https://github.com/'+d[0]; a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label','Source de '+x[0]+' sur GitHub'); ac.appendChild(a);
+    li.appendChild(g); li.appendChild(ac);
+    paquet(t,i).then(function(p){
+      a.href='https://github.com/'+d[0]+'/tree/'+d[2]+(p[0]?'/'+p[0].split('/').map(encodeURIComponent).join('/'):''); if(en) en.textContent=p[2]; fin.data+=' · '+D.l[p[1]];
+      if(p[3]){ var z=el('button','zip','Zip'); z.type='button'; z.title=nb(p[3])+' Ko avant compression'; z.setAttribute('aria-label','Télécharger '+x[0]+' en zip'); z.addEventListener('click',function(){ demande([t,i],z); }); ac.appendChild(z); }
+    }).catch(function(){ if(en) en.remove(); });
+    return li;
+  }
+  function rendu(){
+    if(!D) return; var attend=etat.t!=null?!L[etat.t]:D.t.some(function(_,i){ return !L[i]||!L[i].m; }), o=filtre();
+    R.classList.toggle('cherche',!!etat.q);
+    meubles.forEach(function(b,i){ b.setAttribute('aria-pressed',etat.t===i?'true':'false'); });
+    sujets.textContent='';
+    if(etat.t!=null){ [null].concat(D.t[etat.t][2].map(function(_,i){ return i; })).forEach(function(s){
+      if(s!=null&&!D.t[etat.t][3][s]) return;
+      var b=el('button','',s==null?'Tout le tiroir':D.t[etat.t][2][s]); b.type='button'; b.setAttribute('aria-pressed',etat.s===s?'true':'false');
+      b.addEventListener('click',function(){ etat.s=s; etat.n=PAS; rendu(); }); sujets.appendChild(b); }); }
+    compte.textContent=!o.length&&attend?'Je cherche...':proche?'Rien avec tous ces mots. Voici les plus proches :':o.length?nb(o.length)+(o.length>1?' skills':' skill')+(etat.t!=null?' dans «\u00a0'+D.t[etat.t][1]+'\u00a0»':' dans toute la réserve'):'Rien avec ces mots. Essaie un mot plus court, ou ouvre un tiroir.';
+    effacer.hidden=!(etat.q||etat.t!=null);
+    liste.textContent=''; var f=document.createDocumentFragment(); o.slice(0,etat.n).forEach(function(r){ f.appendChild(ligne(r[0],r[1])); }); liste.appendChild(f);
+    plus.hidden=o.length<=etat.n;
+  }
+  function ouvre(i){ etat.t=i; etat.s=null; etat.q=''; champ.value=''; etat.n=PAS; base().then(rendu).catch(function(){}); if(i!=null) tiroir(i).then(rendu).catch(function(){ compte.textContent='Ce tiroir n\u2019a pas pu se charger. Réessaie.'; }); }
+  var T; champ.addEventListener('focus',function(){ tout().catch(function(){}); },{once:true});
+  champ.addEventListener('input',function(){ tout().catch(function(){}); clearTimeout(T); T=setTimeout(function(){ etat.q=champ.value.trim(); etat.t=null; etat.s=null; etat.n=PAS; rendu(); },140); });
+  meubles.forEach(function(b,i){ b.addEventListener('click',function(){ var f=etat.t===i; ouvre(f?null:i); if(!f) R.querySelector('.sortie').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }); });
+  plus.addEventListener('click',function(){ etat.n+=PAS; rendu(); });
+  effacer.addEventListener('click',function(){ etat={t:null,s:null,q:'',n:PAS}; champ.value=''; liste.textContent=''; rendu(); champ.focus(); });
+  // Le zip demande le même formulaire que le reste de la page, une seule fois.
+  function ouvert(){ var g=document.getElementById('lead-gate'); try{ if(localStorage.getItem('noesis_lead_ok')==='1') return true; }catch(e){} return !g||g.style.display==='none'; }
+  function demande(i,z){
+    if(ouvert()) return zip(i,z);
+    attente=[i,z]; document.body.classList.add('gate-on'); var f=document.getElementById('gate-firstname'); if(f) setTimeout(function(){ f.focus(); },300);
+  }
+  new MutationObserver(function(){ if(attente&&!document.body.classList.contains('gate-on')&&ouvert()){ var a=attente; attente=null; zip(a[0],a[1]); } }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  var CRC=null; function crc(b){ if(!CRC){ CRC=[]; for(var n=0;n<256;n++){ var c=n; for(var q=0;q<8;q++) c=c&1?0xEDB88320^(c>>>1):c>>>1; CRC[n]=c>>>0; } } var r=-1; for(var i=0;i<b.length;i++) r=CRC[(r^b[i])&255]^(r>>>8); return (r^-1)>>>0; }
+  function archive(F){ var enc=new TextEncoder(), p=[], cd=[], off=0, dt=new Date(), h=(dt.getHours()<<11)|(dt.getMinutes()<<5), j=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate();
+    F.forEach(function(f){ var n=enc.encode(f[0]), c=crc(f[1]), t=f[1].length, a=new DataView(new ArrayBuffer(30)), e=new DataView(new ArrayBuffer(46));
+      a.setUint32(0,0x04034b50,true); a.setUint16(4,20,true); a.setUint16(6,0x800,true); a.setUint16(10,h,true); a.setUint16(12,j,true); a.setUint32(14,c,true); a.setUint32(18,t,true); a.setUint32(22,t,true); a.setUint16(26,n.length,true);
+      e.setUint32(0,0x02014b50,true); e.setUint16(4,20,true); e.setUint16(6,20,true); e.setUint16(8,0x800,true); e.setUint16(12,h,true); e.setUint16(14,j,true); e.setUint32(16,c,true); e.setUint32(20,t,true); e.setUint32(24,t,true); e.setUint16(28,n.length,true); e.setUint32(42,off,true);
+      p.push(a.buffer,n,f[1]); cd.push(e.buffer,n); off+=30+n.length+t; });
+    var tc=cd.reduce(function(s,b){ return s+b.byteLength; },0), z=new DataView(new ArrayBuffer(22)); z.setUint32(0,0x06054b50,true); z.setUint16(8,F.length,true); z.setUint16(10,F.length,true); z.setUint32(12,tc,true); z.setUint32(16,off,true);
+    return new Blob(p.concat(cd,[z.buffer]),{type:'application/zip'}); }
+  function zip(i,z){
+    if(z.disabled) return; var x=L[i[0]].l[i[1]], d=D.d[x[1]]; z.disabled=true; z.textContent='…'; paquet(i[0],i[1]).then(function(P){ assemble(x,d,P,z); }).catch(function(){ z.disabled=false; z.textContent='Zip'; });
+  }
+  function assemble(x,d,P,z){
+    var raw='https://raw.githubusercontent.com/'+d[0]+'/'+d[2]+'/', pre=P[0]?P[0]+'/':'', nom=(P[0].split('/').pop()||x[0]).replace(/[^A-Za-z0-9._-]+/g,'-').toLowerCase();
+    var lit=function(c){ return fetch(raw+c.split('/').map(encodeURIComponent).join('/')).then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function(b){ return new Uint8Array(b); }); };
+    Promise.resolve().then(function(){
+      var A=P[4].slice(), F=[], note='Skill : '+x[0]+'\nAuteur : '+d[0].split('/')[0]+'\nLicence annoncée : '+D.l[P[1]]+'\nSource : https://github.com/'+d[0]+'/tree/'+d[2]+'/'+P[0]+'\n\nFichiers pris tels quels à la source. NoesisAI n\'en est pas l\'auteur et ne les a pas testés.\n';
+      var suite=function(){ var c=A.shift(); if(c==null) return; return lit(pre+c).then(function(b){ F.push([nom+'/'+c,b]); return suite(); }); };
+      return Promise.all([suite(),suite(),suite(),suite()]).then(function(){ return lit(d[3]); }).then(function(b){
+        if(!F.some(function(f){ return f[0]===nom+'/LICENSE-DU-DEPOT.txt'; })) F.push([nom+'/LICENSE-DU-DEPOT.txt',b]);
+        F.push([nom+'/SOURCE.txt',new TextEncoder().encode(note)]); return archive(F); });
+    }).then(function(b){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=nom+'.zip'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },4000); z.textContent='Prêt'; z.classList.add('ok'); setTimeout(function(){ z.textContent='Zip'; z.classList.remove('ok'); z.disabled=false; },1800);
+    }).catch(function(){ z.textContent='Échec'; z.title='GitHub n\u2019a pas répondu. Passe par le lien Source.'; setTimeout(function(){ z.textContent='Zip'; z.disabled=false; },2500); });
+  }
+  function adresse(){ var m=/^#tiroir-([a-z]+)$/.exec(location.hash), i=m?meubles.findIndex(function(b){ return b.dataset.t===m[1]; }):-1; if(i>=0) ouvre(i); return i>=0; }
+  window.addEventListener('hashchange',adresse);
+  if(!adresse()){ etat.t=0; if('IntersectionObserver' in window) new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){ o.disconnect(); if(!etat.q) ouvre(etat.t==null?0:etat.t); } },{rootMargin:'600px'}).observe(R); else ouvre(0); }
+})();
+    </script>
+    <div class="callout reveal"><b>Tu veux les skills de ton entreprise, pas celles de tout le monde ?</b> C'est notre métier chez NoesisAI : choisir avec toi, adapter à tes outils et former ton équipe. <a href="/formation-ia">Voir notre formation IA</a>.</div>
+  </div>
+</main>
+
+<!-- ============ À LIRE AUSSI : maillage interne ============ -->
+<nav class="resource" aria-label="À lire aussi"><div class="wrap">
+  <h2>À lire aussi</h2>
+  <ul>
+    <li><a href="/ressources/prompt-claude-honnete" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Le prompt système qui rend Claude brutalement honnête</a></li>
+    <li><a href="/ressources/10-projets-claude" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">10 Projets à monter dans Claude ce week-end</a></li>
+    <li><a href="/ressources/llm-council" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Force Claude à te dire la vérité, pas à te flatter</a></li>
+    <li><a href="/ressources/loop-claude-3-prompts" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Le loop Claude qui corrige son propre travail (les 3 prompts)</a></li>
+  </ul>
+  <p><a href="/ressources" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Toutes les ressources NoesisAI →</a></p>
+</div></nav>
+<!-- ============ /À LIRE AUSSI ============ -->
+
+
+
+
+
+
+
+<!-- ============ SEAM : ressource -> appel ============ -->
+<div class="seam" role="separator" aria-hidden="true"></div>
+
+<!-- ============ CE QUE NOUS CONCEVONS (figé) ============ -->
+<section class="expertise">
+  <div class="wide">
+    <span class="eyebrow-pill reveal">Nos expertises</span>
+    <h2 class="reveal">Ce que nous concevons pour vous</h2>
+    <p class="lead-sub reveal">De l'application métier sur-mesure aux systèmes d'IA les plus avancés : nous couvrons toute la chaîne, du produit digital à l'intelligence artificielle.</p>
+    <div class="exp-cols">
+      <div class="exp-col reveal">
+        <h3>Produits digitaux</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Logiciel métier</h4><p>Des outils internes sur-mesure qui digitalisent vos processus spécifiques.</p></div>
+          <div class="exp-card"><h4>Application web &amp; SaaS</h4><p>Plateformes web performantes, du MVP au produit SaaS multi-utilisateurs.</p></div>
+          <div class="exp-card"><h4>Automatisation</h4><p>Workflows n8n / Make qui connectent vos outils et éliminent les tâches manuelles.</p></div>
+          <div class="exp-card"><h4>API &amp; microservices</h4><p>Architectures modulaires et intégrations robustes entre vos systèmes.</p></div>
+        </div>
+      </div>
+      <div class="exp-col reveal">
+        <h3>Solutions IA</h3>
+        <div class="exp-grid">
+          <div class="exp-card"><h4>Agents autonomes &amp; multi-agents</h4><p>Des agents IA qui exécutent des tâches complexes et collaborent entre eux.</p></div>
+          <div class="exp-card"><h4>Agentic Workflows</h4><p>Des chaînes de décision intelligentes orchestrant IA, outils et données.</p></div>
+          <div class="exp-card"><h4>AI Engineering</h4><p>Intégration de LLM, RAG et fine-tuning au cœur de vos applications.</p></div>
+          <div class="exp-card"><h4>Computer Vision</h4><p>Analyse d'images et de vidéos pour automatiser le contrôle et la détection.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILS NOUS FONT CONFIANCE (figé) ============ -->
+<!-- 🖼️ LOGOS : remplacer chaque pastille texte par <span class="logo-chip"><img src="data:image/png;base64,…" alt="Nom"></span> dès que les fichiers sont fournis. GARDER les deux jeux identiques (set 1 + set 2) : le défilement sans couture en dépend. -->
+<section class="trust">
+  <div class="wide">
+    <div class="lbl reveal">Ils nous font confiance</div>
+    <div class="marquee reveal">
+      <div class="track">
+        <!-- set 1 -->
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark">FastParts</span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+        <!-- set 2 (copie pour la boucle) -->
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/8418921106b6.png" alt="Homelok"></span>
+        <span class="logo-chip wordmark" aria-hidden="true">FastParts</span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/92ae38f2395e.png" alt="BT Propre"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/67e044be4937.png" alt="Bungazur"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/81db2c4b8841.png" alt="NRGY UP"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/3aae3b1fa2f7.png" alt="Bunker Game"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/db4fdf9b1c0d.png" alt="ISCI"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/20bba4f74955.png" alt="Muller"></span>
+        <span class="logo-chip" aria-hidden="true"><img loading="lazy" decoding="async" src="/ressources/img/9516e3d16127.png" alt="Client à confirmer"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA COURT (LinkedIn) ============ -->
+<!-- Bloc figé : ne pas le réécrire à chaque ressource. -->
+<section class="sec center">
+  <div class="wrap">
+    <h2 class="reveal">Tu veux appliquer ça dans ton activité ?</h2>
+    <p class="reveal" style="color:var(--ink-2);max-width:560px;margin:14px auto 0;font-size:18px">
+      On fait le point sur ta situation et sur les endroits où l'IA peut concrètement te faire gagner du temps. Sans engagement.
+    </p>
+    <!-- 🔗 LIEN APPEL — change UNIQUEMENT cette URL iClosed si LinkedIn doit pointer vers un autre événement (ex. appel d'audit B2B dédié). -->
+    <a class="cta-btn reveal" style="width:auto;padding:16px 34px" href="https://app.iclosed.io/e/NoesisAI/30min">Réserver un appel →</a>
+    <div class="reassure reveal">Échange 1:1 avec Ugo Sartini · sans engagement</div>
+  </div>
+</section>
+
+<footer>
+  Ressource produite par NoesisAI, agence d'implémentation IA. Paris · Bruxelles · Genève · Montréal.
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<!-- ===== LEAD GATE : formulaire de contact au scroll (~48% de la ressource) ===== -->
+<div id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="lead-form" novalidate>
+    <div class="gate-lock" aria-hidden="true">🔒</div>
+    <h3 id="gate-title">La suite est réservée</h3>
+    <p class="gate-sub">Il te reste la moitié à découvrir. Dis-moi qui tu es et où te joindre, et je débloque le reste tout de suite.</p>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="gate-firstname">Ton prénom</label>
+        <input id="gate-firstname" name="firstName" type="text" autocomplete="given-name" placeholder="Marie" required>
+      </div>
+      <div class="gate-field">
+        <label for="gate-lastname">Ton nom</label>
+        <input id="gate-lastname" name="lastName" type="text" autocomplete="family-name" placeholder="Dupont" required>
+      </div>
+    </div>
+    <div class="gate-field">
+      <label for="gate-email">Ton email</label>
+      <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom@entreprise.com" required>
+    </div>
+    <div class="gate-field">
+      <label for="gate-phone">Ton téléphone</label>
+      <input id="gate-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+    </div>
+    <input class="gate-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="gate-submit" type="submit">Débloquer la suite →</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+    <p class="gate-note">En validant, tu acceptes d'être recontacté·e par NoesisAI. Pas de spam, désinscription à tout moment.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='noesis_lead_ok';
+  var gate=document.getElementById('lead-gate');
+  var form=document.getElementById('lead-form');
+  var errBox=document.getElementById('gate-err');
+  var article=document.querySelector('main.resource');
+  if(!gate||!form||!article) return;
+
+  // Déjà inscrit une fois : on ne regate plus.
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+
+  var triggered=false;
+  function trigger(){
+    if(triggered) return; triggered=true;
+    document.body.classList.add('gate-on');
+    var f=document.getElementById('gate-firstname');
+    if(f){ setTimeout(function(){ try{f.focus();}catch(e){} },400); }
+  }
+  // Sentinelle placée à ~48% de la ressource, détectée via IntersectionObserver
+  // (robuste quel que soit le conteneur de scroll).
+  function placeSentinel(){
+    var content=article.querySelector('.wrap')||article;
+    var kids=Array.prototype.slice.call(content.children);
+    var target=article.getBoundingClientRect().top+window.pageYOffset+article.offsetHeight*0.48;
+    var s=document.createElement('div');
+    s.setAttribute('aria-hidden','true'); s.style.cssText='width:1px;height:1px;pointer-events:none';
+    for(var i=0;i<kids.length;i++){
+      if(kids[i].getBoundingClientRect().top+window.pageYOffset>=target){ content.insertBefore(s,kids[i]); return s; }
+    }
+    content.appendChild(s); return s;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ trigger(); io.disconnect(); } });
+    },{root:null,threshold:0,rootMargin:'1000000px 0px 0px 0px'});
+    io.observe(placeSentinel());
+  } else {
+    var tp=article.offsetTop+article.offsetHeight*0.48;
+    var onScroll=function(){ if(window.scrollY+window.innerHeight*0.5>=tp){ trigger(); window.removeEventListener('scroll',onScroll);} };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  function unlock(persist){
+    if(persist){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+    document.body.classList.remove('gate-on');
+    gate.style.display='none';
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    errBox.textContent='';
+    var firstName=(form.firstName.value||'').trim();
+    var lastName=(form.lastName.value||'').trim();
+    var email=(form.email.value||'').trim();
+    var phone=(form.phone.value||'').trim();
+    if(firstName.length<2){ errBox.textContent='Il me faut ton prénom.'; return; }
+    if(lastName.length<2){ errBox.textContent='Il me faut ton nom.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errBox.textContent='Ton email n’a pas l’air valide.'; return; }
+    if(phone.replace(/[^\d]/g,'').length<6){ errBox.textContent='Ton numéro n’a pas l’air valide.'; return; }
+    var btn=form.querySelector('.gate-submit');
+    btn.disabled=true; btn.textContent='Envoi…';
+    var payload={
+      firstName:firstName, lastName:lastName,
+      email:email, phone:phone,
+      company:(form.company.value||''),
+      ressource:(document.title||'').replace(/\s*[—-]\s*NoesisAI.*$/i,'').trim(),
+      source:'LinkedIn'
+    };
+    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(){ unlock(true); })
+      .catch(function(){ unlock(false); }); // souci backend : on ne bloque pas le visiteur, mais on pourra le re-capter
+  });
+})();
+</script>
+</body>
+</html>

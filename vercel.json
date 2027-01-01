@@ -38,6 +38,10 @@
     {
       "source": "/ressources/coffre-a-prompts-claude/fichiers/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/ressources/etabli-skills-claude/donnees/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ],
   "redirects": [{ "source": "/agents-vocaux", "destination": "/automatisation", "permanent": true }],
